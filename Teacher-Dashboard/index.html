@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7C4DFF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="متابعة الطلاب">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>لوحة متابعة الطلاب — Grade 4 Revision</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;color:#1B2F4A;padding:20px 14px 44px;
+ font-family:ui-rounded,"SF Pro Rounded","Baloo 2",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ background:linear-gradient(135deg,#DCEBFF,#F3E2FF 45%,#FFE7D6)}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.55) 2.6px,transparent 3.2px);background-size:34px 34px;pointer-events:none}
+main{position:relative;max-width:680px;margin:0 auto}
+.badge{display:inline-block;color:#fff;font-weight:800;letter-spacing:.06em;font-size:13px;padding:8px 16px;border-radius:999px;background:linear-gradient(90deg,#2F7CFF,#7C4DFF 48%,#E83E8C 82%,#F97316)}
+h1{font-size:32px;margin:14px 0 4px}
+.sub{color:#52667E;margin:0 0 14px;font-size:15px;line-height:1.7}
+.conn{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(255,255,255,.92);border-radius:16px;padding:10px 14px;box-shadow:0 8px 24px rgba(27,47,74,.12);font-weight:700;font-size:14px}
+.dot{width:11px;height:11px;border-radius:50%;background:#CBD5E1;display:inline-block;vertical-align:middle}
+.dot.on{background:#16A34A;box-shadow:0 0 0 4px rgba(22,163,74,.18)}
+.dot.off{background:#DC2626}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.counter{background:rgba(255,255,255,.95);border-radius:18px;padding:14px 8px;text-align:center;box-shadow:0 8px 24px rgba(27,47,74,.12)}
+.counter b{display:block;font-size:30px;line-height:1.1}
+.counter span{color:#52667E;font-weight:700;font-size:14px}
+.card{background:rgba(255,255,255,.96);border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 10px 28px rgba(27,47,74,.13);border:2px solid transparent;transition:border-color .4s,transform .4s}
+.card.flash{border-color:#F59E0B;transform:scale(1.015)}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.name{font-size:21px;font-weight:900;word-break:break-word}
+.pill{font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.pill.solving{background:#DCFCE7;color:#166534}
+.pill.finished{background:#DBEAFE;color:#1D4ED8}
+.pill.entered{background:#FEF3C7;color:#92400E}
+.pill.offline{background:#F1F5F9;color:#64748B}
+.meta{color:#52667E;font-size:14px;margin-top:6px;line-height:1.8}
+.bar{height:12px;background:#E5EAF3;border-radius:999px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2F7CFF,#7C4DFF 55%,#E83E8C);transition:width .5s}
+.empty{background:rgba(255,255,255,.92);border-radius:20px;padding:26px 18px;text-align:center;color:#52667E;box-shadow:0 8px 24px rgba(27,47,74,.12);line-height:1.9}
+h2{margin:24px 0 6px;font-size:21px}
+.fin{background:rgba(255,255,255,.95);border-radius:16px;padding:12px 16px;margin:8px 0;box-shadow:0 6px 18px rgba(27,47,74,.10);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.fin .score{color:#1D4ED8;font-weight:900}
+button.clean{border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;background:#EEF3FF;color:#1B2F4A;cursor:pointer;margin-top:16px}
+.note{color:#52667E;font-size:13px;line-height:1.9;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<span class="badge">GRADE 4 REVISION · LIVE</span>
+<h1>👨‍🏫 لوحة متابعة الطلاب</h1>
+<p class="sub">مين دخل اللعبة، ومين بيحل دلوقتي، ومين خلّص — بتتحدث لحظيًا لوحدها من غير ما تعمل تحديث للصفحة.</p>
+
+<div class="conn">
+  <span id="connDot" class="dot"></span>
+  <span id="connText">جاري الاتصال…</span>
+  <span id="connDetail" style="color:#52667E;font-weight:600"></span>
+</div>
+
+<div class="counters">
+  <div class="counter"><b id="cSolving">0</b><span>🟢 بيحلوا دلوقتي</span></div>
+  <div class="counter"><b id="cEntered">0</b><span>⚪ دخلوا ومش بيحلوا</span></div>
+  <div class="counter"><b id="cFinished">0</b><span>✅ خلّصوا النهاردة</span></div>
+</div>
+
+<div id="cards"></div>
+<div id="empty" class="empty">لسه مفيش طالب ظاهر.<br>أول ما طالب يفتح رابط اللعبة (GitHub) ويكتب اسمه، هيظهر هنا على طول.</div>
+
+<h2>🏁 اللي خلّصوا النهاردة</h2>
+<div id="finishedList"></div>
+<div id="finishedEmpty" class="empty" style="padding:16px">مفيش حد خلّص النهاردة لسه.</div>
+
+<button class="clean" id="cleanBtn" type="button">🧹 مسح الجلسات القديمة المنقطعة</button>
+<p class="note">
+ملحوظة: اللوحة بتشوف الطلاب اللي فاتحين <b>رابط GitHub</b> للعبة ومتصلين بالنت وكتبوا اسمهم.
+رابط tiiny مش بيبعت حضور. آخر حالة لكل طالب محفوظة، فلو قفلت اللوحة وفتحتها هتلاقي آخر وضع معروف،
+واللي انقطع من أكتر من دقيقة بيظهر «خرج / انقطع». متشاركش رابط اللوحة دي مع الطلاب.
+</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+"use strict";
+const TOPIC = "karam-g4rev-dcc78d435d666af1b0076885";
+const BROKERS = ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"];
+const OFFLINE_MS = 60000;
+const sessions = new Map();   // sessionId -> payload (latest by ts)
+const connState = [false, false];
+const clients = [];
+const flashed = new Set();
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function isToday(ts){const d=new Date(ts),n=new Date();return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate();}
+function ago(ts){
+  const s=Math.max(0,Math.round((Date.now()-ts)/1000));
+  if(s<5)return "دلوقتي";
+  if(s<60)return "من "+s+" ثانية";
+  const m=Math.round(s/60);
+  if(m<60)return "من "+m+" دقيقة";
+  const h=Math.round(m/60);
+  return "من "+h+" ساعة";
+}
+function timeStr(ts){try{return new Date(ts).toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});}catch(e){return "";}}
+function statusOf(p){
+  if(Date.now()-p.ts>OFFLINE_MS && p.status!=="finished")return "offline";
+  return p.status;
+}
+const STATUS_UI={
+  solving:{pill:"solving",label:"🟢 بيحل دلوقتي"},
+  finished:{pill:"finished",label:"✅ خلّص"},
+  entered:{pill:"entered",label:"⚪ دخل ومش بيحل"},
+  exited:{pill:"offline",label:"🔴 خرج"},
+  offline:{pill:"offline",label:"🔴 خرج / انقطع"}
+};
+const ORDER={solving:0,entered:1,finished:2,exited:3,offline:4};
+
+function render(){
+  const now=Date.now();
+  const list=[...sessions.values()]
+    .filter(p=>p && p.name && now-p.ts<24*3600*1000)
+    .sort((a,b)=>{
+      const oa=ORDER[statusOf(a)]??5, ob=ORDER[statusOf(b)]??5;
+      return oa-ob || b.ts-a.ts;
+    });
+  let solving=0,entered=0;
+  const finishedToday=list.filter(p=>p.status==="finished"&&isToday(p.ts));
+  const cardsHtml=list.map(p=>{
+    const st=statusOf(p);
+    if(st==="solving")solving++;
+    if(st==="entered")entered++;
+    const ui=STATUS_UI[st]||STATUS_UI.entered;
+    const total=p.total||0, done=p.done||0;
+    const pct=total?Math.min(100,Math.round(done/total*100)):0;
+    const modeLabel=p.mode==="train"?"تدريب بنك الأخطاء":"الاختبار الكامل";
+    let meta=esc(p.subject||"")+" · "+modeLabel;
+    if(st==="solving"||st==="offline"&&p.done>0)
+      meta+="<br>وصل للسؤال <b>"+Math.min((p.q||done+1),total||p.q||0)+"</b> من <b>"+total+"</b> · جاوب "+done+" · صح لحد دلوقتي: <b>"+(p.correct||0)+"</b>";
+    if(p.status==="finished")
+      meta+="<br>الدرجة: <b>"+(p.score==null?"—":p.score)+" / "+total+"</b>"+
+        (total&&p.score!=null?" ("+Math.round(p.score/total*100)+"%)":"");
+    if(p.startedAt)meta+="<br>بدأ: "+timeStr(p.startedAt);
+    meta+="<br>آخر ظهور: "+ago(p.ts);
+    return '<div class="card'+(flashed.has(p.sessionId)?" flash":"")+'" data-sid="'+esc(p.sessionId)+'">'+
+      '<div class="top"><span class="name">'+esc(p.name)+'</span>'+
+      '<span class="pill '+ui.pill+'">'+ui.label+'</span></div>'+
+      '<div class="meta">'+meta+'</div>'+
+      (total?'<div class="bar"><i style="width:'+pct+'%"></i></div>':'')+
+      '</div>';
+  }).join("");
+  document.getElementById("cards").innerHTML=cardsHtml;
+  document.getElementById("empty").style.display=list.length?"none":"block";
+  document.getElementById("cSolving").textContent=solving;
+  document.getElementById("cEntered").textContent=entered;
+  document.getElementById("cFinished").textContent=finishedToday.length;
+  document.getElementById("finishedList").innerHTML=finishedToday
+    .sort((a,b)=>b.ts-a.ts)
+    .map(p=>'<div class="fin"><span>'+esc(p.name)+' · '+esc(p.subject||"")+'</span>'+
+      '<span class="score">'+(p.score==null?"—":p.score)+" / "+(p.total||"—")+'</span>'+
+      '<span style="color:#52667E">'+timeStr(p.ts)+'</span></div>').join("");
+  document.getElementById("finishedEmpty").style.display=finishedToday.length?"none":"block";
+}
+
+function renderConn(){
+  const up=connState.filter(Boolean).length;
+  const dot=document.getElementById("connDot");
+  const txt=document.getElementById("connText");
+  const det=document.getElementById("connDetail");
+  if(up>0){dot.className="dot on";txt.textContent="متصل — لايف 🟢";}
+  else{dot.className="dot off";txt.textContent="الاتصال مقطوع — بحاول أوصل تاني أوتوماتيك…";}
+  det.textContent="("+up+" من "+BROKERS.length+" قنوات)";
+}
+
+function onMessage(topic, payloadBuf){
+  try{
+    const text=payloadBuf.toString();
+    const sid=topic.split("/").pop();
+    if(!text){sessions.delete(sid);render();return;}
+    const p=JSON.parse(text);
+    if(!p||!p.sessionId||!p.name)return;
+    const prev=sessions.get(p.sessionId);
+    if(prev&&prev.ts>=p.ts)return;           // dedupe dual-broker copies
+    const isNew=!prev;
+    sessions.set(p.sessionId,p);
+    if(isNew&&Date.now()-p.ts<OFFLINE_MS){
+      flashed.add(p.sessionId);
+      setTimeout(()=>{flashed.delete(p.sessionId);render();},4000);
+    }
+    render();
+  }catch(e){}
+}
+
+function connectAll(){
+  if(!window.mqtt){
+    document.getElementById("connText").textContent="مكتبة الاتصال ما اتحملتش — اعمل تحديث للصفحة";
+    return;
+  }
+  BROKERS.forEach((url,i)=>{
+    try{
+      const c=window.mqtt.connect(url,{
+        clientId:"g4dash-"+Math.random().toString(36).slice(2,12)+"-"+i,
+        connectTimeout:8000, reconnectPeriod:3000, clean:true
+      });
+      clients.push(c);
+      c.on("connect",()=>{connState[i]=true;renderConn();c.subscribe(TOPIC+"/+",{qos:1});});
+      c.on("reconnect",()=>{connState[i]=false;renderConn();});
+      c.on("close",()=>{connState[i]=false;renderConn();});
+      c.on("offline",()=>{connState[i]=false;renderConn();});
+      c.on("error",()=>{connState[i]=false;renderConn();});
+      c.on("message",onMessage);
+    }catch(e){connState[i]=false;}
+  });
+  renderConn();
+}
+
+document.getElementById("cleanBtn").onclick=()=>{
+  const now=Date.now();
+  [...sessions.values()]
+    .filter(p=>now-p.ts>2*3600*1000)
+    .forEach(p=>{
+      clients.forEach(c=>{try{if(c.connected)c.publish(TOPIC+"/"+p.sessionId,"",{retain:true,qos:1});}catch(e){}});
+      sessions.delete(p.sessionId);
+    });
+  render();
+};
+
+connectAll();
+render();
+setInterval(render,1000);   // ago/offline ticking; live updates arrive by MQTT push
+</script>
+</body>
+</html>
