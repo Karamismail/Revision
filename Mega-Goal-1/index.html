@@ -104,13 +104,14 @@ textarea:focus{box-shadow:0 0 0 5px rgba(124,77,255,.16)}
 .reviewarrow:active{transform:scale(.96)}
 .reviewarrow:disabled{opacity:.32;cursor:default;box-shadow:none}
 .reviewhint{flex:1;text-align:center;font-size:.85rem;font-weight:700;color:#52667E}
+.sectionpicker{margin:18px 0 4px;text-align:left}.sectionpicker h3{margin:0 0 10px;font-size:1.05rem}.sectionchips{display:flex;flex-wrap:wrap;gap:9px}.sectionchip{border:2px solid #C7B9FF;background:#fff;color:var(--ink);border-radius:999px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(27,47,74,.10)}.sectionchip small{opacity:.75;font-weight:700}.sectionchip.active{background:var(--grad);color:#fff;border-color:transparent}.sectionchip:active{transform:scale(.97)}
 </style>
 </head>
 <body><div class="wrap">
 <header id="homeHeader">
 <div class="toprow"><div class="badge">Mega Goal 1 · Final Study Guide · Units 1–6 · v6</div><button class="soundbtn" id="soundBtn" type="button">♪ Sound: On</button></div>
 <h1>Mega Goal 1</h1>
-<p class="subtitle">78 questions from the Mega Goal 1 Final Study Guide (Units 1–6): Reading, Grammar, Vocabulary and Picture Vocabulary. Tap an answer to move on — get it right and the next question appears by itself. Get it wrong and you will see the correct answer and a short explanation. Works offline after your first visit. <b>Version 6</b></p>
+<p class="subtitle">78 questions from the Mega Goal 1 Final Study Guide (Units 1–6): Reading, Grammar, Vocabulary and Picture Vocabulary. Tap an answer to move on — get it right and the next question appears by itself. Get it wrong and you will see the correct answer and a short explanation. Works offline after your first visit. <b>Version 7</b></p>
 </header>
 
 <section id="startScreen">
@@ -131,6 +132,7 @@ textarea:focus{box-shadow:0 0 0 5px rgba(124,77,255,.16)}
 <div class="stat pink"><div class="emoji">🧠</div><b id="bankCount">0</b><span>In Mistake Bank</span></div>
 <div class="stat green"><div class="emoji">⭐</div><b id="masteredCount">0</b><span>Mastered</span></div>
 </div>
+<div class="sectionpicker" id="sectionPicker"><h3>🎯 Choose: Full Test or one section</h3><div class="sectionchips" id="sectionChips"></div></div>
 <button class="btn primary" id="startBtn" type="button">▶ Start Full Test</button>
 <button class="btn outline hidden" id="newBtn" type="button">Start a New Full Test</button>
 <button class="btn orange" id="trainBtnStart" type="button" disabled>🧠 Train Mistake Bank (empty)</button>
@@ -180,7 +182,7 @@ textarea:focus{box-shadow:0 0 0 5px rgba(124,77,255,.16)}
 <h2>Attempt History</h2><div id="historyEnd"></div>
 </div>
 </section>
-<p class="version">Mega Goal 1 · Version 3 · Works offline after first visit</p>
+<p class="version">Mega Goal 1 · Version 7 · Works offline after first visit</p>
 </div>
 <script>
 const RESULT_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLScn8kdwuVQVYBq7ZHrqrD5BbCRaeReAy3FrVEcEyiGA2J079Q/formResponse";
@@ -190,6 +192,25 @@ const QUESTIONS = [{"id": 1, "section": "Reading 1 of 3 · The Sandwich Story", 
 const $ = id => document.getElementById(id);
 let studentName="", mode="full", queue=[], idx=0, score=0, answers=[], writingAnswers=[], locked=false, answeredCurrent=false, trainAnswered=0, lastResult=null, resultCodeText="";
 let viewIdx=0, sessionAnswers=[], autoTimer=null;
+/* ===== Section picker: Full Test (الكل) or one section ===== */
+const SECTION_GROUP_OF = {"1": "Reading", "2": "Reading", "3": "Reading", "4": "Reading", "5": "Reading", "6": "Reading", "7": "Reading", "8": "Reading", "9": "Reading", "10": "Reading", "11": "Reading", "12": "Reading", "13": "Reading", "14": "Reading", "15": "Reading", "16": "Reading", "17": "Reading", "18": "Reading", "19": "Reading", "20": "Reading", "21": "Reading", "22": "Reading", "23": "Reading", "24": "Reading", "25": "Grammar", "26": "Grammar", "27": "Grammar", "28": "Grammar", "29": "Grammar", "30": "Grammar", "31": "Grammar", "32": "Grammar", "33": "Grammar", "34": "Grammar", "35": "Grammar", "36": "Grammar", "37": "Grammar", "38": "Grammar", "39": "Grammar", "40": "Grammar", "41": "Grammar", "42": "Grammar", "43": "Grammar", "44": "Grammar", "45": "Grammar", "46": "Grammar", "47": "Grammar", "48": "Grammar", "49": "Grammar", "50": "Vocabulary", "51": "Vocabulary", "52": "Vocabulary", "53": "Vocabulary", "54": "Vocabulary", "55": "Vocabulary", "56": "Vocabulary", "57": "Vocabulary", "58": "Vocabulary", "59": "Vocabulary", "60": "Vocabulary", "61": "Vocabulary", "62": "Vocabulary", "63": "Vocabulary", "64": "Vocabulary", "65": "Vocabulary", "66": "Vocabulary", "67": "Picture Vocabulary", "68": "Picture Vocabulary", "69": "Picture Vocabulary", "70": "Picture Vocabulary", "71": "Picture Vocabulary", "72": "Picture Vocabulary", "73": "Picture Vocabulary", "74": "Picture Vocabulary", "75": "Picture Vocabulary", "76": "Picture Vocabulary", "77": "Picture Vocabulary", "78": "Picture Vocabulary"};
+const SECTION_ORDER = ["Reading", "Grammar", "Vocabulary", "Picture Vocabulary"];
+let selectedSection = "__full__";
+function sectionGroupOf(q){return SECTION_GROUP_OF[q.id]||"Other";}
+function sectionCounts(){const c={};QUESTIONS.forEach(q=>{const g=sectionGroupOf(q);c[g]=(c[g]||0)+1;});return c;}
+function selectedLabel(){return selectedSection==="__full__"?"Full Test":selectedSection;}
+function modeKey(){return selectedSection==="__full__"?"full":"section:"+selectedSection;}
+function progressFor(p){if(!p)return null;const by=p.progressByMode||{};let prog=by[modeKey()]||null;
+ if(!prog&&selectedSection==="__full__")prog=p.progress||null;
+ const total=selectedSection==="__full__"?QUESTIONS.length:QUESTIONS.filter(q=>sectionGroupOf(q)===selectedSection).length;
+ return (prog&&prog.idx>0&&prog.idx<total)?prog:null;}
+function renderSectionPicker(){const box=$("sectionChips");if(!box)return;const counts=sectionCounts();
+ const items=[["__full__","⭐ Full Test (الكل)",QUESTIONS.length]].concat(SECTION_ORDER.filter(g=>counts[g]).map(g=>[g,g,counts[g]]));
+ box.innerHTML="";items.forEach(it=>{const b=document.createElement("button");b.type="button";
+  b.className="sectionchip"+(selectedSection===it[0]?" active":"");
+  b.innerHTML=esc(it[1])+" <small>"+it[2]+" questions</small>";
+  b.onclick=()=>{selectedSection=it[0];refreshStart();};box.appendChild(b);});}
+
 let soundOn = true;
 try{soundOn = localStorage.getItem("mg1:sound") !== "off";}catch(e){}
 const SECTION_SHORT = {};
@@ -204,19 +225,19 @@ function savedIdentity(){try{let s=JSON.parse(localStorage.getItem("mg1:student"
 function setIdentity(name){studentName=name;try{localStorage.setItem("mg1:student",JSON.stringify({name:name}));localStorage.setItem("mg1:student",JSON.stringify({name:name}));}catch(e){}}
 function currentProfile(){const n=$("nameInput").value.trim();if(n){studentName=n;return loadProfile();}const saved=savedIdentity();if(saved&&saved.name){studentName=saved.name;return loadProfile();}return null;}
 function historyHTML(p){if(!p||!p.attempts.length)return "No finished tests yet. Your results will appear here.";
- return p.attempts.slice().reverse().map(a=>'<div class="historyitem">'+esc(new Date(a.date).toLocaleString())+" — <b>"+esc(a.score)+"/78</b> ("+esc(a.percent)+"%) · "+esc(a.mistakes)+" mistake(s)</div>").join("");}
+ return p.attempts.slice().reverse().map(a=>'<div class="historyitem">'+esc(new Date(a.date).toLocaleString())+" — <b>"+esc(a.score)+"/78</b> ("+esc(a.percent)+"%) · "+esc(a.mistakes)+" mistake(s)"+(a.section?" · "+esc(a.section):"")+"</div>").join("");}
 function refreshStart(){const p=currentProfile();const bank=p?Object.keys(p.mistakeBank||{}):[];
  $("bankCount").textContent=bank.length;$("masteredCount").textContent=p?(p.masteredIds||[]).length:0;
- if(p&&p.attempts.length){const last=p.attempts[p.attempts.length-1];$("lastScore").textContent=last.score+"/78";$("bestScore").textContent=Math.max.apply(null,p.attempts.map(a=>a.score))+"/78";}
+ if(p&&p.attempts.length){const last=p.attempts[p.attempts.length-1];$("lastScore").textContent=last.score+"/"+(last.total||78);const best=p.attempts.slice().sort((x,y)=>(y.percent||0)-(x.percent||0))[0];$("bestScore").textContent=best.score+"/"+(best.total||78);}
  else{$("lastScore").textContent="—";$("bestScore").textContent="—";}
  const hist=historyHTML(p);$("historyStart").innerHTML=hist;$("historyStart").classList.toggle("center",!(p&&p.attempts.length));
  if(bank.length){$("bankHome").classList.remove("center");$("bankHome").innerHTML=bank.map(id=>{const q=QUESTIONS.find(x=>x.id===Number(id));const streak=(p.mistakeBank[id]||{}).streak||0;
    return '<div class="bankitem">'+esc(q?q.question:("Question "+id))+"<small>"+esc(q?shortSection(q.section):"")+" · Correct in a row: "+streak+" / 3</small></div>";}).join("");}
  else{$("bankHome").classList.add("center");$("bankHome").textContent="Your Mistake Bank is empty. Take the full test, and any question you miss will wait for you here.";}
  const train=$("trainBtnStart");train.disabled=!bank.length;train.textContent=bank.length?("🧠 Train Mistake Bank ("+bank.length+")"):"🧠 Train Mistake Bank (empty)";
- const prog=p&&p.progress&&p.progress.idx>0&&p.progress.idx<QUESTIONS.length?p.progress:null;
- if(prog){const done=(prog.answers||[]).length;$("startBtn").textContent="▶ Continue Test ("+done+" of 78 answered)";$("newBtn").classList.remove("hidden");}
- else{$("startBtn").textContent="▶ Start Full Test";$("newBtn").classList.add("hidden");}
+ const prog=progressFor(p);
+ renderSectionPicker();const selTotal=selectedSection==="__full__"?QUESTIONS.length:QUESTIONS.filter(q=>sectionGroupOf(q)===selectedSection).length;if(prog){const done=(prog.answers||[]).length;$("startBtn").textContent="▶ Continue "+selectedLabel()+" ("+done+" of "+selTotal+" answered)";$("newBtn").classList.remove("hidden");$("newBtn").textContent="Start a New "+selectedLabel();}
+ else{$("startBtn").textContent="▶ Start "+selectedLabel()+" ("+selTotal+" questions)";$("newBtn").classList.add("hidden");}
  updateSoundBtn();}
 function updateSoundBtn(){$("soundBtn").textContent=soundOn?"♪ Sound: On":"♪ Sound: Off";}
 $("soundBtn").onclick=()=>{soundOn=!soundOn;try{localStorage.setItem("mg1:sound",soundOn?"on":"off");}catch(e){}updateSoundBtn();if(soundOn)beep(true);};
@@ -228,37 +249,37 @@ function beep(correct){if(!soundOn)return;try{audioCtx=audioCtx||new (window.Aud
 function show(id){["startScreen","quizScreen","endScreen"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
  $("homeHeader").classList.toggle("hidden",id!=="startScreen");window.scrollTo(0,0);}
 function showSavedStudent(){const s=savedIdentity();if(!s||!s.name)return false;$("nameInput").value=s.name;studentName=s.name;$("playingPill").textContent="★ Playing as: "+s.name;$("playingPill").classList.remove("hidden");$("playerFields").classList.remove("hidden");$("changeBtn").classList.remove("hidden");return true;}
-function saveStudent(){const n=$("nameInput").value.trim();if(!n){$("startMsg").textContent="Please write your name first. 😊";$("nameInput").focus();return false;}setIdentity(n);$("startMsg").textContent="";showSavedStudent();refreshStart();flushQueue();if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(function(){});}return true;}
+function saveStudent(){const n=$("nameInput").value.trim();if(!n){$("startMsg").textContent="Please write your name first. 😊";$("nameInput").focus();return false;}setIdentity(n);$("startMsg").textContent="";showSavedStudent();refreshStart();presenceSet({status:"entered",event:"entered"});flushQueue();if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(function(){});}return true;}
 $("saveBtn").onclick=saveStudent;
 $("changeBtn").onclick=()=>{try{localStorage.removeItem("mg1:student");localStorage.removeItem("mg1:student");}catch(e){}studentName="";
  $("nameInput").value="";$("playingPill").classList.add("hidden");$("changeBtn").classList.add("hidden");
  $("playerFields").classList.remove("hidden");$("startMsg").textContent="";refreshStart();$("nameInput").focus();};
 function requireStudent(){const n=$("nameInput").value.trim();const s=savedIdentity();if(s&&s.name&&(!n||n===s.name)){studentName=s.name;return true;}return saveStudent();}
-function saveProgress(nextIdx){if(mode!=="full")return;const p=loadProfile();
- p.progress={idx:nextIdx,score:score,answers:answers,writingAnswers:writingAnswers,updatedAt:new Date().toISOString()};saveProfile(p);}
-function clearProgress(){const p=loadProfile();p.progress=null;saveProfile(p);}
-function startFull(resume){if(!requireStudent())return;mode="full";queue=QUESTIONS.slice();trainAnswered=0;
- const p=loadProfile();const prog=resume&&p.progress?p.progress:null;
+function saveProgress(nextIdx){if(mode!=="full"&&mode!=="section")return;const p=loadProfile();p.progressByMode=p.progressByMode||{};p.progressByMode[modeKey()]={idx:nextIdx,score:score,answers:answers,writingAnswers:writingAnswers,updatedAt:new Date().toISOString(),section:selectedLabel(),total:queue.length};if(mode==="full")p.progress=p.progressByMode.full;saveProfile(p);}
+function clearProgress(){const p=loadProfile();p.progressByMode=p.progressByMode||{};delete p.progressByMode[modeKey()];if(selectedSection==="__full__")p.progress=null;saveProfile(p);}
+function startFull(resume){if(!requireStudent())return;mode=selectedSection==="__full__"?"full":"section";queue=selectedSection==="__full__"?QUESTIONS.slice():QUESTIONS.filter(q=>sectionGroupOf(q)===selectedSection);trainAnswered=0;
+ const p=loadProfile();const prog=resume?progressFor(p):null;
  if(prog){idx=prog.idx||0;score=prog.score||0;answers=prog.answers||[];writingAnswers=prog.writingAnswers||[];}
  else{idx=0;score=0;answers=[];writingAnswers=[];clearProgress();}
  sessionAnswers=answers.map((a,i)=>({chosenIndex:queue[i]?queue[i].options.indexOf(a.chosen):-1,isCorrect:a.isCorrect}));viewIdx=idx;
- show("quizScreen");renderQuestion();}
+ show("quizScreen");renderQuestion();presenceSet({status:"solving",event:"started",section:selectedLabel(),q:idx+1,done:answers.length,total:queue.length,correct:score,score:null,startedAt:Date.now()});}
 function startTraining(){if(!requireStudent())return;const p=loadProfile();const ids=Object.keys(p.mistakeBank||{}).map(Number);
  queue=QUESTIONS.filter(q=>ids.includes(q.id));if(!queue.length){$("startMsg").textContent="Your Mistake Bank is empty. Take the full test first! 🎉";refreshStart();return;}
- mode="train";idx=0;score=0;answers=[];writingAnswers=[];trainAnswered=0;sessionAnswers=[];viewIdx=0;show("quizScreen");renderQuestion();}
+ mode="train";idx=0;score=0;answers=[];writingAnswers=[];trainAnswered=0;sessionAnswers=[];viewIdx=0;show("quizScreen");renderQuestion();presenceSet({status:"solving",event:"started",section:"Mistake Bank",q:1,done:0,total:queue.length,correct:0,score:null,startedAt:Date.now()});}
 function renderQuestion(){viewIdx=idx;renderView();}
 function renderView(){const q=queue[viewIdx];const total=queue.length;locked=!!sessionAnswers[viewIdx];answeredCurrent=!!sessionAnswers[idx];
  $("sectionText").textContent=shortSection(q.section);
  if(mode==="train"){$("progressText").textContent="Training Question "+(viewIdx+1)+" of "+total;$("doneText").textContent=trainAnswered+" done";$("progressFill").style.width=(idx/total*100)+"%";}
 
+ else if(mode==="section"){$("progressText").textContent=selectedSection+" · Question "+(viewIdx+1)+" of "+total;$("doneText").textContent=answers.length+" done";$("progressFill").style.width=(idx/total*100)+"%";}
  else{$("progressText").textContent="Question "+q.id+" of 78";$("doneText").textContent=answers.length+" done";$("progressFill").style.width=((q.id-1)/78*100)+"%";}
  $("questionText").textContent=q.question;const pb=$("passageBox");if(q.passage){pb.classList.remove("hidden");pb.open=true;$("passageText").textContent=q.passage;}else pb.classList.add("hidden");const qi=$("questionImage");if(q.image){qi.src=q.image;qi.classList.remove("hidden");}else{qi.removeAttribute("src");qi.classList.add("hidden");}
  $("feedback").className="feedback";$("feedback").innerHTML="";$("nextBtn").classList.add("hidden");
  const opts=$("options");opts.innerHTML="";
- $("questionPill").textContent="Question "+(mode==="train"?(viewIdx+1):q.id);
+ $("questionPill").textContent="Question "+(mode==="full"?q.id:(viewIdx+1));
  q.options.forEach((opt,i)=>{const b=document.createElement("button");b.type="button";b.className="opt opt"+(i%4);
   b.innerHTML='<span class="chip">'+"ABCDEFG"[i]+'</span><span>'+renderOptionText(opt)+'</span><span class="mark"></span>';
-  b.onclick=()=>choose(i,b);opts.appendChild(b);});const rec=sessionAnswers[viewIdx];if(rec){const buttons=Array.from($("options").children);buttons.forEach(b=>b.disabled=true);buttons[q.correctIndex].classList.add("correct");buttons[q.correctIndex].querySelector(".mark").textContent="✓";if(!rec.isCorrect&&buttons[rec.chosenIndex]){buttons[rec.chosenIndex].classList.add("wrong");buttons[rec.chosenIndex].querySelector(".mark").textContent="✗";}buttons.forEach((b,j)=>{if(j!==q.correctIndex&&j!==rec.chosenIndex)b.classList.add("faded");});const fb=$("feedback");if(rec.isCorrect){fb.className="feedback good";fb.innerHTML="<b>Correct! Great job!</b> "+esc(q.explanation||"");}else{fb.className="feedback bad";fb.innerHTML="<b>Not quite — the correct answer is "+renderOptionText(q.options[q.correctIndex])+".</b><br>"+esc(q.explanation||"");}if(viewIdx===idx&&(!rec.isCorrect||!autoTimer)){$("nextBtn").classList.remove("hidden");$("nextBtn").textContent=(idx===queue.length-1?(mode==="full"?"See my result 🏁":"Finish training 🏁"):"Next →");}}updateArrows();}
+  b.onclick=()=>choose(i,b);opts.appendChild(b);});const rec=sessionAnswers[viewIdx];if(rec){const buttons=Array.from($("options").children);buttons.forEach(b=>b.disabled=true);buttons[q.correctIndex].classList.add("correct");buttons[q.correctIndex].querySelector(".mark").textContent="✓";if(!rec.isCorrect&&buttons[rec.chosenIndex]){buttons[rec.chosenIndex].classList.add("wrong");buttons[rec.chosenIndex].querySelector(".mark").textContent="✗";}buttons.forEach((b,j)=>{if(j!==q.correctIndex&&j!==rec.chosenIndex)b.classList.add("faded");});const fb=$("feedback");if(rec.isCorrect){fb.className="feedback good";fb.innerHTML="<b>Correct! Great job!</b> "+esc(q.explanation||"");}else{fb.className="feedback bad";fb.innerHTML="<b>Not quite — the correct answer is "+renderOptionText(q.options[q.correctIndex])+".</b><br>"+esc(q.explanation||"");}if(viewIdx===idx&&(!rec.isCorrect||!autoTimer)){$("nextBtn").classList.remove("hidden");$("nextBtn").textContent=(idx===queue.length-1?(mode!=="train"?"See my result 🏁":"Finish training 🏁"):"Next →");}}updateArrows();}
 function confetti(){const card=$("questionCard");["⭐","🎉","✨","🌟","💫"].forEach((s,i)=>{const el=document.createElement("span");el.className="star";el.textContent=s;el.style.left=(15+i*17)+"%";el.style.top="55%";card.appendChild(el);setTimeout(()=>el.remove(),950);});}
 function choose(i,btn){if(locked||viewIdx!==idx)return;locked=true;answeredCurrent=true;const q=queue[idx];const correct=i===q.correctIndex;
  const buttons=Array.from($("options").children);buttons.forEach(b=>b.disabled=true);
@@ -268,19 +289,19 @@ function choose(i,btn){if(locked||viewIdx!==idx)return;locked=true;answeredCurre
  beep(correct);
  const rec={id:q.id,section:q.section,question:q.question,chosen:q.options[i],correct:q.options[q.correctIndex],isCorrect:correct};
  sessionAnswers[idx]={chosenIndex:i,isCorrect:correct};updateArrows();
- if(mode==="full"){answers.push(rec);if(correct)score++;saveProgress(idx+1);}
+ if(mode==="full"||mode==="section"){answers.push(rec);if(correct)score++;saveProgress(idx+1);}
  if(mode==="train"){trainAnswered++;const p=loadProfile();const entry=p.mistakeBank[q.id]||{streak:0};
    if(correct){score++;entry.streak=(entry.streak||0)+1;
      if(entry.streak>=3){delete p.mistakeBank[q.id];if(!p.masteredIds.includes(q.id))p.masteredIds.push(q.id);}
      else p.mistakeBank[q.id]=entry;}
    else{entry.streak=0;p.mistakeBank[q.id]=entry;}
    saveProfile(p);}
- $("doneText").textContent=(mode==="full"?answers.length:trainAnswered)+" done";
+ $("doneText").textContent=(mode!=="train"?answers.length:trainAnswered)+" done";presenceSet({status:"solving",event:"answered",section:selectedLabel(),q:Math.min(idx+2,queue.length),done:(mode!=="train"?answers.length:trainAnswered),total:queue.length,correct:score});
  const fb=$("feedback");
  if(correct){fb.className="feedback good";fb.innerHTML="<b>Correct! Great job!</b> "+esc(q.explanation||"");confetti();autoTimer=setTimeout(nextQuestion,900);}
  else{fb.className="feedback bad";fb.innerHTML="<b>Not quite — the correct answer is "+renderOptionText(q.options[q.correctIndex])+".</b><br>"+esc(q.explanation||"");
-  $("nextBtn").classList.remove("hidden");$("nextBtn").textContent=(idx===queue.length-1?(mode==="full"?"See my result 🏁":"Finish training 🏁"):"Next →");}}
-function nextQuestion(){if(autoTimer){clearTimeout(autoTimer);autoTimer=null;}if(viewIdx<idx){viewIdx++;renderView();return;}idx++;if(idx>=queue.length){mode==="full"?finishFull():finishTraining();}else renderQuestion();}
+  $("nextBtn").classList.remove("hidden");$("nextBtn").textContent=(idx===queue.length-1?(mode!=="train"?"See my result 🏁":"Finish training 🏁"):"Next →");}}
+function nextQuestion(){if(autoTimer){clearTimeout(autoTimer);autoTimer=null;}if(viewIdx<idx){viewIdx++;renderView();return;}idx++;if(idx>=queue.length){mode==="train"?finishTraining():finishFull();}else renderQuestion();}
 function updateArrows(){const pb=$("prevBtn"),nb=$("nextArrowBtn");if(pb)pb.disabled=viewIdx<=0;if(nb)nb.disabled=viewIdx>=idx;}
 function navBack(){if(viewIdx<=0)return;if(autoTimer){clearTimeout(autoTimer);autoTimer=null;}viewIdx--;renderView();window.scrollTo(0,0);}
 function navForward(){if(viewIdx>=idx)return;viewIdx++;renderView();window.scrollTo(0,0);}
@@ -289,11 +310,12 @@ let swipeX=null,swipeY=null;const qcardEl=$("questionCard");
 qcardEl.addEventListener("touchstart",e=>{const t=e.changedTouches[0];swipeX=t.clientX;swipeY=t.clientY;},{passive:true});
 qcardEl.addEventListener("touchend",e=>{if(swipeX===null)return;const t=e.changedTouches[0];const dx=t.clientX-swipeX,dy=t.clientY-swipeY;swipeX=null;swipeY=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6){if(dx>0)navBack();else navForward();}},{passive:true});
 $("nextBtn").onclick=nextQuestion;
-$("exitBtn").onclick=()=>{if(autoTimer){clearTimeout(autoTimer);autoTimer=null;}if(mode==="full")saveProgress(idx+(answeredCurrent?1:0));refreshStart();show("startScreen");};
+$("exitBtn").onclick=()=>{if(autoTimer){clearTimeout(autoTimer);autoTimer=null;}if(mode!=="train")saveProgress(idx+(answeredCurrent?1:0));presenceSet({status:"entered",event:"exited-test",section:selectedLabel(),done:(mode!=="train"?answers.length:trainAnswered),correct:score});refreshStart();show("startScreen");};
 function makeResultCode(result){const json=JSON.stringify(result);const bytes=new TextEncoder().encode(json);let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));return "MG1RESULT:"+btoa(bin);}
 function resultEntries(result){
-  const mistakesText=result.mistakes.length?result.mistakes.map(m=>"Q"+m.id+": "+m.question+"\nStudent answer: "+m.chosen+"\nCorrect answer: "+m.correct).join("\n\n"):"No mistakes";
-  const answersText=result.answers.map(a=>"Q"+a.id+": "+a.question+"\nStudent answer: "+a.chosen+"\nCorrect answer: "+a.correct+"\n"+(a.isCorrect?"Correct":"Wrong")).join("\n\n");
+  const headText="Section: "+(result.section||"Full Test")+" ("+(result.total||78)+" questions) · Score: "+result.score+"/"+(result.total||78)+"\n\n";
+  const mistakesText=headText+(result.mistakes.length?result.mistakes.map(m=>"Q"+m.id+": "+m.question+"\nStudent answer: "+m.chosen+"\nCorrect answer: "+m.correct).join("\n\n"):"No mistakes");
+  const answersText=headText+result.answers.map(a=>"Q"+a.id+": "+a.question+"\nStudent answer: "+a.chosen+"\nCorrect answer: "+a.correct+"\n"+(a.isCorrect?"Correct":"Wrong")).join("\n\n");
   const e={};e[RESULT_FIELDS.name]=result.name;e[RESULT_FIELDS.className]=(result.className||"");
   e[RESULT_FIELDS.score]=String(result.score);e[RESULT_FIELDS.percent]=String(result.percent);
   e[RESULT_FIELDS.mistakes]=mistakesText;e[RESULT_FIELDS.answers]=answersText;
@@ -319,16 +341,16 @@ async function submitResult(result){resultCodeText=makeResultCode(result);$("res
   $("sendStatus").innerHTML="📴 You are offline. Your result is saved on this device and will be sent to your teacher automatically next time you open the test with internet.";
   $("copyBox").classList.add("hidden");}
 window.addEventListener("online",flushQueue);
-function finishFull(){const mistakes=answers.filter(a=>!a.isCorrect);const percent=Math.round(score/78*100);
+function finishFull(){presenceSet({status:"finished",event:"finished",section:selectedLabel(),q:queue.length,done:queue.length,total:queue.length,correct:score,score:score});const mistakes=answers.filter(a=>!a.isCorrect);const percent=Math.round(score/queue.length*100);
  const p=loadProfile();mistakes.forEach(m=>{p.mistakeBank[m.id]={streak:0};p.masteredIds=p.masteredIds.filter(id=>id!==m.id);});
- p.attempts.push({date:new Date().toISOString(),score:score,percent:percent,mistakes:mistakes.length});p.progress=null;saveProfile(p);
- lastResult={name:studentName,className:"",score:score,total:78,percent:percent,answers:answers,mistakes:mistakes,writing:writingAnswers,finishedAt:new Date().toISOString(),mode:RESULT_MODE};
- $("finalScore").textContent=score+" / 78";$("finalPercent").textContent=percent+"% · "+mistakes.length+" mistake(s) to train";
+ p.attempts.push({date:new Date().toISOString(),score:score,total:queue.length,section:selectedLabel(),percent:percent,mistakes:mistakes.length});p.progressByMode=p.progressByMode||{};delete p.progressByMode[modeKey()];if(mode==="full")p.progress=null;saveProfile(p);
+ lastResult={name:studentName,className:"",score:score,total:queue.length,section:selectedLabel(),percent:percent,answers:answers,mistakes:mistakes,writing:writingAnswers,finishedAt:new Date().toISOString(),mode:RESULT_MODE};
+ $("finalScore").textContent=score+" / "+queue.length;$("finalPercent").textContent=selectedLabel()+" · "+percent+"% · "+mistakes.length+" mistake(s) to train";
  $("mistakesList").innerHTML=mistakes.length?mistakes.map(m=>{const q=QUESTIONS.find(x=>x.id===m.id);return '<div class="mistake"><b>'+esc(m.question)+'</b><br>Your answer: '+esc(m.chosen)+'<br>Correct answer: <b>'+renderOptionText(m.correct)+'</b><br>'+esc(q?q.explanation:"")+'</div>';}).join(""):"<p class='sub'>No mistakes — amazing! 🌟</p>";
 
  $("historyEnd").innerHTML=historyHTML(p);$("trainBtnEnd").disabled=!mistakes.length&&!Object.keys(p.mistakeBank).length;
  show("endScreen");submitResult(lastResult);}
-function finishTraining(){const p=loadProfile();const left=Object.keys(p.mistakeBank||{}).length;
+function finishTraining(){presenceSet({status:"finished",event:"finished",section:"Mistake Bank",q:queue.length,done:queue.length,total:queue.length,correct:score,score:score});const p=loadProfile();const left=Object.keys(p.mistakeBank||{}).length;
  $("finalScore").textContent=score+" / "+queue.length;
  $("finalPercent").textContent=left?("Mistake Bank remaining: "+left+" question(s). Answer each one correctly 3 times in a row to master it!"):("Your Mistake Bank is empty — you mastered them all! 🎉");
  $("sendStatus").textContent="";$("copyBox").classList.add("hidden");
@@ -337,15 +359,74 @@ function finishTraining(){const p=loadProfile();const left=Object.keys(p.mistake
 $("copyBtn").onclick=async()=>{if(!resultCodeText&&lastResult)resultCodeText=makeResultCode(lastResult);$("resultCode").value=resultCodeText;$("copyBox").classList.remove("hidden");
  try{await navigator.clipboard.writeText(resultCodeText);$("sendStatus").textContent="✅ Copied! Now send it to your teacher.";}
  catch(e){$("resultCode").select();document.execCommand("copy");$("sendStatus").textContent="✅ Copied! Now send it to your teacher.";}};
-$("startBtn").onclick=()=>{const p=currentProfile();startFull(!!(p&&p.progress&&p.progress.idx>0));};
-$("newBtn").onclick=()=>{if(confirm("Start a new full test? Your saved progress in this test will be cleared."))startFull(false);};
+$("startBtn").onclick=()=>{const p=currentProfile();startFull(!!progressFor(p));};
+$("newBtn").onclick=()=>{if(confirm("Start a new "+selectedLabel()+"? Your saved progress in it will be cleared."))startFull(false);};
 $("trainBtnStart").onclick=startTraining;$("trainBtnEnd").onclick=startTraining;
 $("againBtn").onclick=()=>startFull(false);
-$("homeBtn").onclick=()=>{refreshStart();show("startScreen");};
+$("homeBtn").onclick=()=>{presenceSet({status:"entered",event:"entered"});refreshStart();show("startScreen");};
 $("resetBtn").onclick=()=>{if(!requireStudent())return;if(!confirm("Reset your Mistake Bank and Attempt History?"))return;
- const p=loadProfile();p.attempts=[];p.mistakeBank={};p.masteredIds=[];p.progress=null;saveProfile(p);refreshStart();};
+ const p=loadProfile();p.attempts=[];p.mistakeBank={};p.masteredIds=[];p.progress=null;p.progressByMode={};saveProfile(p);refreshStart();};
 $("nameInput").addEventListener("input",refreshStart);
-showSavedStudent();refreshStart();flushQueue();if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(function(){});}
+/* ===== Live presence for teacher dashboard (MQTT, best-effort) =====
+   Publishes name/subject/progress only. Game works fully if broker/CDN unreachable. */
+const PRESENCE_TOPIC = "karam-g4rev-dcc78d435d666af1b0076885";
+const PRESENCE_SUBJECT = "Mega Goal 1";
+const PRESENCE_TOTAL = 78;
+let presenceSession = "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+let presenceState = {status:"entered", event:"entered", q:0, done:0, total:PRESENCE_TOTAL, correct:0, score:null, startedAt:null};
+let presenceClients = [];
+function presencePayload(){
+  return {sessionId:presenceSession, name:(studentName||"").trim(), subject:PRESENCE_SUBJECT, group:"boys", grade:"Mega Goal 1",
+    status:presenceState.status, event:presenceState.event, mode:mode, section:presenceState.section||selectedLabel(),
+    q:presenceState.q, done:presenceState.done, total:presenceState.total,
+    correct:presenceState.correct, score:presenceState.score,
+    startedAt:presenceState.startedAt, ts:Date.now()};
+}
+function presencePublish(){
+  try{
+    if(!studentName || !studentName.trim()) return;
+    const msg = JSON.stringify(presencePayload());
+    presenceClients.forEach(c=>{ try{ if(c && c.connected) c.publish(PRESENCE_TOPIC+"/"+presenceSession, msg, {retain:true, qos:1}); }catch(e){} });
+  }catch(e){}
+}
+function presenceSet(patch){ try{ Object.assign(presenceState, patch); presencePublish(); }catch(e){} }
+function presenceInit(){
+  try{
+    const brokers = ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"];
+    const connectAll = ()=>{
+      if(!window.mqtt || presenceClients.length) return;
+      brokers.forEach((url,i)=>{
+        try{
+          const c = window.mqtt.connect(url, {clientId:"g4rev-"+presenceSession+"-"+i, connectTimeout:8000, reconnectPeriod:4000, clean:true});
+          presenceClients.push(c);
+          c.on("connect", ()=>presencePublish());
+          c.on("error", ()=>{});
+        }catch(e){}
+      });
+    };
+    if(window.mqtt){ connectAll(); }
+    else{
+      const cdns = ["https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js",
+                    "https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"];
+      let ci = 0;
+      const loadNext = ()=>{
+        if(ci >= cdns.length) return;
+        const s = document.createElement("script");
+        s.src = cdns[ci++]; s.async = true;
+        s.onload = connectAll; s.onerror = loadNext;
+        document.head.appendChild(s);
+      };
+      loadNext();
+    }
+    setInterval(()=>{ if(!document.hidden) presencePublish(); }, 15000);
+    document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) presencePublish(); });
+    window.addEventListener("pagehide", ()=>{
+      presenceState.status = "exited"; presenceState.event = "exited"; presencePublish();
+    });
+  }catch(e){}
+}
+
+showSavedStudent();refreshStart();presenceInit();if(studentName&&studentName.trim())presenceSet({status:"entered",event:"entered"});flushQueue();if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(function(){});}
 </script>
 </body>
 </html>
