@@ -104,14 +104,14 @@ textarea:focus{box-shadow:0 0 0 5px rgba(124,77,255,.16)}
 .reviewarrow:active{transform:scale(.96)}
 .reviewarrow:disabled{opacity:.32;cursor:default;box-shadow:none}
 .reviewhint{flex:1;text-align:center;font-size:.85rem;font-weight:700;color:#52667E}
-.sectionpicker{margin:18px 0 4px;text-align:left}.sectionpicker h3{margin:0 0 10px;font-size:1.05rem}.sectionchips{display:flex;flex-wrap:wrap;gap:9px}.sectionchip{border:2px solid #C7B9FF;background:#fff;color:var(--ink);border-radius:999px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(27,47,74,.10)}.sectionchip small{opacity:.75;font-weight:700}.sectionchip.active{background:var(--grad);color:#fff;border-color:transparent}.sectionchip:active{transform:scale(.97)}
+.sectionpicker{margin:18px 0 4px;text-align:left}.sectionpicker h3{margin:0 0 12px;font-size:1.05rem}.sectionchips{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.sectionchip{position:relative;border:0;border-radius:22px;aspect-ratio:1/1;min-height:118px;padding:16px 12px;font:inherit;font-weight:900;font-size:1.08rem;line-height:1.25;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;box-shadow:0 10px 22px rgba(27,47,74,.18);transition:transform .15s ease,box-shadow .15s ease}.sectionchip .sectionname{display:block;overflow-wrap:anywhere}.sectionchip small{display:inline-block;background:rgba(255,255,255,.28);border-radius:999px;padding:4px 11px;font-size:.82rem;font-weight:800}.sectionchip:nth-child(1){background:linear-gradient(135deg,#4285F4 0%,#EA4335 38%,#FBBC04 68%,#34A853 100%)}.sectionchip:nth-child(4n+2){background:#4285F4}.sectionchip:nth-child(4n+3){background:#EA4335}.sectionchip:nth-child(4n+4){background:#FBBC04;color:#202124}.sectionchip:nth-child(4n+5){background:#34A853}.sectionchip:nth-child(4n+4) small{background:rgba(32,33,36,.14)}.sectionchip.active{box-shadow:0 0 0 4px #fff,0 0 0 8px #202124,0 14px 28px rgba(27,47,74,.28);transform:scale(1.03)}.sectionchip.active::after{content:"\2713";position:absolute;top:10px;inset-inline-end:10px;width:30px;height:30px;border-radius:50%;background:#fff;color:#202124;display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:900;box-shadow:0 4px 10px rgba(0,0,0,.25)}.sectionchip:active{transform:scale(.97)}.sectionchip.active:active{transform:scale(1)}@media(max-width:380px){.sectionchip{font-size:.98rem;min-height:104px;padding:12px 8px}}
 </style>
 </head>
 <body><div class="wrap">
 <header id="homeHeader">
-<div class="toprow"><div class="badge">Mega Goal 1 · Final Study Guide · Units 1–6 · v6</div><button class="soundbtn" id="soundBtn" type="button">♪ Sound: On</button></div>
+<div class="toprow"><div class="badge">Mega Goal 1 · Final Study Guide · Units 1–6 · v8</div><button class="soundbtn" id="soundBtn" type="button">♪ Sound: On</button></div>
 <h1>Mega Goal 1</h1>
-<p class="subtitle">78 questions from the Mega Goal 1 Final Study Guide (Units 1–6): Reading, Grammar, Vocabulary and Picture Vocabulary. Tap an answer to move on — get it right and the next question appears by itself. Get it wrong and you will see the correct answer and a short explanation. Works offline after your first visit. <b>Version 7</b></p>
+<p class="subtitle">78 questions from the Mega Goal 1 Final Study Guide (Units 1–6): Reading, Grammar, Vocabulary and Picture Vocabulary. Tap an answer to move on — get it right and the next question appears by itself. Get it wrong and you will see the correct answer and a short explanation. Works offline after your first visit. <b>Version 8</b></p>
 </header>
 
 <section id="startScreen">
@@ -182,7 +182,7 @@ textarea:focus{box-shadow:0 0 0 5px rgba(124,77,255,.16)}
 <h2>Attempt History</h2><div id="historyEnd"></div>
 </div>
 </section>
-<p class="version">Mega Goal 1 · Version 7 · Works offline after first visit</p>
+<p class="version">Mega Goal 1 · Version 8 · Works offline after first visit</p>
 </div>
 <script>
 const RESULT_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLScn8kdwuVQVYBq7ZHrqrD5BbCRaeReAy3FrVEcEyiGA2J079Q/formResponse";
@@ -207,8 +207,8 @@ function progressFor(p){if(!p)return null;const by=p.progressByMode||{};let prog
 function renderSectionPicker(){const box=$("sectionChips");if(!box)return;const counts=sectionCounts();
  const items=[["__full__","⭐ Full Test (الكل)",QUESTIONS.length]].concat(SECTION_ORDER.filter(g=>counts[g]).map(g=>[g,g,counts[g]]));
  box.innerHTML="";items.forEach(it=>{const b=document.createElement("button");b.type="button";
-  b.className="sectionchip"+(selectedSection===it[0]?" active":"");
-  b.innerHTML=esc(it[1])+" <small>"+it[2]+" questions</small>";
+  b.className="sectionchip"+(selectedSection===it[0]?" active":"");b.setAttribute("aria-pressed",selectedSection===it[0]?"true":"false");
+  b.innerHTML="<span class=\"sectionname\">"+esc(it[1])+"</span><small>"+it[2]+" questions</small>";
   b.onclick=()=>{selectedSection=it[0];refreshStart();};box.appendChild(b);});}
 
 let soundOn = true;
