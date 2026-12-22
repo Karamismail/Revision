@@ -184,7 +184,7 @@ body.girls .playerpanel{background:#FFF0F6!important;border-color:#FBCFE8!import
 <header id="homeHeader">
 <div class="toprow"><div class="badge">Mega Goal 1 · Final Study Guide · Units 1–6 · v9</div><button class="soundbtn" id="soundBtn" type="button">♪ Sound: On</button></div>
 <h1>Mega Goal 1</h1>
-<p class="subtitle">78 questions from the Mega Goal 1 Final Study Guide (Units 1–6): Reading, Grammar, Vocabulary and Picture Vocabulary. Tap an answer to move on — get it right and the next question appears by itself. Get it wrong and you will see the correct answer and a short explanation. Works offline after your first visit. <b>Version 10</b></p>
+<p class="subtitle">78 questions from the Mega Goal 1 Final Study Guide (Units 1–6): Reading, Grammar, Vocabulary and Picture Vocabulary. Tap an answer to move on — get it right and the next question appears by itself. Get it wrong and you will see the correct answer and a short explanation. Works offline after your first visit. <b>Version 11</b></p>
 </header>
 
 <section id="startScreen">
@@ -255,7 +255,7 @@ body.girls .playerpanel{background:#FFF0F6!important;border-color:#FBCFE8!import
 <h2>Attempt History</h2><div id="historyEnd"></div>
 </div>
 </section>
-<p class="version">Mega Goal 1 · Version 10 · Works offline after first visit</p>
+<p class="version">Mega Goal 1 · Version 11 · Works offline after first visit</p>
 </div>
 <script>
 const RESULT_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLScn8kdwuVQVYBq7ZHrqrD5BbCRaeReAy3FrVEcEyiGA2J079Q/formResponse";
@@ -672,6 +672,35 @@ body{padding:12px 12px 26px!important}
  var wb=document.getElementById("wardrobeBtn"),tr=document.querySelector(".timerrow");
  if(wb&&tr&&wb.parentNode===tr.parentNode){var bar=document.createElement("div");bar.className="compactbar";
   wb.parentNode.insertBefore(bar,wb);bar.appendChild(wb);bar.appendChild(tr);}
+}catch(e){}})();
+</script>
+<!-- feedback-style-module -->
+<style id="feedback-style">
+.feedback{border-radius:24px!important;padding:20px 22px!important;font-size:1.08rem!important;line-height:1.6!important;margin:20px 0 6px!important;box-shadow:0 10px 24px rgba(27,47,74,.16);position:relative;overflow:hidden}
+.feedback.good{display:block!important;background:linear-gradient(135deg,#E6F4EA,#C8EFD3)!important;border:3px solid #34A853!important;color:#14532D!important}
+.feedback.bad{display:block!important;background:linear-gradient(135deg,#FDECEA,#FFF3E0)!important;border:3px solid #EA4335!important;color:#5F1610!important}
+.feedback::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,#4285F4 0 25%,#EA4335 25% 50%,#FBBC04 50% 75%,#34A853 75% 100%)}
+.feedback .fbface{font-size:1.9rem;display:block;margin-bottom:4px}
+.feedback.good b{color:#137333}
+.feedback.bad b{color:#C5221F}
+#nextBtn{background:linear-gradient(90deg,#4285F4,#34A853)!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:17px 28px!important;font-size:1.15rem!important;font-weight:900!important;box-shadow:0 7px 0 #1B5E20,0 14px 26px rgba(27,47,74,.25)!important;cursor:pointer;transition:transform .12s ease}
+#nextBtn:active{transform:translateY(4px);box-shadow:0 3px 0 #1B5E20!important}
+.mistake{background:linear-gradient(135deg,#FFF8E1,#FDECEA)!important;border:3px solid #F9AB00!important;border-radius:22px!important;padding:17px 19px!important;box-shadow:0 8px 20px rgba(27,47,74,.12)}
+#finalScore{color:#4285F4!important}
+#sendStatus{background:#E8F0FE;border:2px solid #4285F4;border-radius:18px;padding:13px 16px;color:#174EA6;font-weight:800}
+#sendStatus:empty{display:none}
+</style>
+<script id="feedback-face-script">
+(function(){try{
+ var fb=document.getElementById("feedback");if(!fb)return;
+ new MutationObserver(function(){
+  if(fb.querySelector(".fbface"))return;
+  var good=fb.classList.contains("good"),bad=fb.classList.contains("bad");
+  if(!good&&!bad)return;
+  var s=document.createElement("span");s.className="fbface";
+  s.textContent=good?"🎉😄⭐":"💪🙂📚";
+  fb.insertBefore(s,fb.firstChild);
+ }).observe(fb,{childList:true,attributes:true,attributeFilter:["class"]});
 }catch(e){}})();
 </script>
 </body>
