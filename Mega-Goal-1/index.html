@@ -100,7 +100,7 @@ textarea:focus{box-shadow:0 0 0 5px rgba(124,77,255,.16)}
 @keyframes pop{0%{transform:translateY(0) scale(.5) rotate(0);opacity:1}100%{transform:translateY(-135px) scale(1.5) rotate(160deg);opacity:0}}
 @media(max-width:520px){body{padding:18px 16px 38px}.badge{font-size:.68rem;padding:11px 13px}.soundbtn{padding:11px 14px}.maincard{padding:20px;border-radius:30px}.playerpanel{padding:20px}.qcard{padding:23px 20px;border-radius:28px}.q{font-size:1.62rem}.stats{gap:11px}.stat b{font-size:1.55rem}.sectionpill{font-size:.9rem;padding:11px 13px}.exitbtn{padding:11px 13px}}
 .passage{background:#FFF8E6;border:2px solid #F6C453;border-radius:18px;padding:14px 16px;margin:0 0 16px;text-align:left}.passage summary{font-weight:900;cursor:pointer}.passage p{margin:10px 0 2px;line-height:1.65;color:#33475F}.qimage{display:block;max-width:min(420px,100%);max-height:340px;margin:0 auto 16px;border-radius:18px;background:#fff}.version{text-align:center;color:#7A8AA0;font-weight:700;margin-top:18px}.reviewnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
-.reviewarrow{width:54px;height:48px;border:0;border-radius:16px;background:#fff;color:#1B2F4A;font-size:34px;line-height:1;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(27,47,74,.16);touch-action:manipulation}
+.reviewarrow{width:54px;height:48px;border:0;border-radius:16px;background:#fff;color:#1B2F4A;font-size:34px;line-height:1;font-weight:900;box-shadow:0 6px 18px rgba(27,47,74,.16);touch-action:manipulation}
 .reviewarrow:active{transform:scale(.96)}
 .reviewarrow:disabled{opacity:.32;cursor:default;box-shadow:none}
 .reviewhint{flex:1;text-align:center;font-size:.85rem;font-weight:700;color:#52667E}
@@ -184,7 +184,7 @@ body.girls .playerpanel{background:#FFF0F6!important;border-color:#FBCFE8!import
 <header id="homeHeader">
 <div class="toprow"><div class="badge">Mega Goal 1 · Final Study Guide · Units 1–6 · v9</div><button class="soundbtn" id="soundBtn" type="button">♪ Sound: On</button></div>
 <h1>Mega Goal 1</h1>
-<p class="subtitle">78 questions from the Mega Goal 1 Final Study Guide (Units 1–6): Reading, Grammar, Vocabulary and Picture Vocabulary. Tap an answer to move on — get it right and the next question appears by itself. Get it wrong and you will see the correct answer and a short explanation. Works offline after your first visit. <b>Version 9</b></p>
+<p class="subtitle">78 questions from the Mega Goal 1 Final Study Guide (Units 1–6): Reading, Grammar, Vocabulary and Picture Vocabulary. Tap an answer to move on — get it right and the next question appears by itself. Get it wrong and you will see the correct answer and a short explanation. Works offline after your first visit. <b>Version 10</b></p>
 </header>
 
 <section id="startScreen">
@@ -255,7 +255,7 @@ body.girls .playerpanel{background:#FFF0F6!important;border-color:#FBCFE8!import
 <h2>Attempt History</h2><div id="historyEnd"></div>
 </div>
 </section>
-<p class="version">Mega Goal 1 · Version 9 · Works offline after first visit</p>
+<p class="version">Mega Goal 1 · Version 10 · Works offline after first visit</p>
 </div>
 <script>
 const RESULT_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLScn8kdwuVQVYBq7ZHrqrD5BbCRaeReAy3FrVEcEyiGA2J079Q/formResponse";
@@ -617,6 +617,62 @@ function redesignSync(){const sp=document.getElementById("starsPill");if(sp)sp.t
  refreshStart();
 }catch(e){if(window.console)console.warn("redesign",e);}})();
 
+</script>
+
+<style id="compact-style">
+/* compact inner home (2026-12-22) */
+body{padding:12px 12px 26px!important}
+.toprow{margin-bottom:8px!important;gap:8px!important}
+.homepill,.starspill{padding:8px 13px!important;border-radius:14px!important}
+.soundbtn{padding:8px 12px!important;border-radius:14px!important}
+.maincard{padding:16px 14px 14px!important;border-radius:28px!important}
+.hero .eyebrow{font-size:.78rem}
+.hero h1,#homeHeader h1{font-size:clamp(1.85rem,7.5vw,2.6rem)!important;margin:4px 0 2px!important;line-height:1.08}
+.subtitle{font-size:.95rem!important;margin:2px 0 10px!important;line-height:1.35}
+#startBtn{min-height:54px!important;font-size:1.3rem!important;margin-top:2px!important}
+#newBtn{margin-top:8px!important;min-height:44px}
+.compactbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 2px}
+.compactbar .wardrobebtn{flex:1 1 190px;width:auto!important;min-height:44px!important;margin:0!important;font-size:1rem!important}
+.compactbar .timerrow{flex:2 1 240px;margin:0!important;gap:6px!important;justify-content:center}
+.timerchip{padding:7px 12px!important;font-size:.92rem!important}
+.sectionpicker{margin:12px 0 2px!important}
+.sectionpicker h3{margin:0 0 8px!important;font-size:1rem!important}
+.sectionchips{gap:10px!important}
+.sectionchip{aspect-ratio:auto!important;min-height:82px!important;padding:10px 8px!important;gap:5px!important;font-size:1rem!important;border-radius:20px!important}
+.sectionchip small{padding:2px 9px!important}
+.playerpanel{margin-top:12px!important;padding:12px 14px!important;border-radius:20px!important}
+.playerpanel h2{margin:0 0 8px!important;font-size:1.08rem!important}
+#playerFields{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#playerFields label{font-size:.9rem;font-weight:800}
+#nameInput{flex:1 1 150px;padding:10px 12px!important;margin:0!important}
+#saveBtn{flex:0 0 auto;padding:10px 18px!important;min-height:44px}
+.playingpill{margin:0 0 8px!important;padding:7px 14px!important}
+#changeBtn{min-height:40px;margin-top:8px}
+.startmsg{margin:6px 0 0!important;min-height:0!important}
+.stats{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:8px!important;margin-top:12px!important}
+.stat{padding:9px 4px!important;border-radius:16px!important}
+.stat .emoji{font-size:1.05rem!important}
+.stat b{font-size:1.12rem!important}
+.stat span{font-size:.68rem!important;line-height:1.15;display:block}
+#trainBtnStart{min-height:48px!important;margin-top:12px!important;font-size:1.02rem!important}
+.privacy{font-size:.78rem!important;margin:8px 4px 0!important;line-height:1.35}
+.mascotrow{margin:12px 2px 2px!important}
+.mascot{font-size:3.1rem!important}
+.mascot .accessory{top:-17px!important;font-size:1.45rem!important}
+.speech{padding:11px 14px!important;font-size:.98rem!important;border-radius:18px!important}
+.below{margin-top:12px!important;background:#fff;border-radius:22px;padding:12px 16px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.below h2{margin:0!important;font-size:1.12rem!important;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.below p{margin:8px 0!important;font-size:.92rem}
+.whitecard{padding:14px!important}
+.reset{margin-top:12px!important;padding:8px!important;font-size:.88rem!important;color:#fff!important;opacity:.92}
+@media(max-width:420px){.stats{grid-template-columns:repeat(4,1fr)!important}.sectionchip{min-height:78px!important}}
+</style>
+<script id="compact-script">
+(function(){try{
+ var wb=document.getElementById("wardrobeBtn"),tr=document.querySelector(".timerrow");
+ if(wb&&tr&&wb.parentNode===tr.parentNode){var bar=document.createElement("div");bar.className="compactbar";
+  wb.parentNode.insertBefore(bar,wb);bar.appendChild(wb);bar.appendChild(tr);}
+}catch(e){}})();
 </script>
 </body>
 </html>
