@@ -16,10 +16,10 @@
 *{box-sizing:border-box}
 body{margin:0;min-height:100dvh;color:#1B2F4A;padding:20px 14px 44px;
  font-family:ui-rounded,"SF Pro Rounded","Baloo 2",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
- background:linear-gradient(135deg,#DCEBFF,#F3E2FF 45%,#FFE7D6)}
-body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.55) 2.6px,transparent 3.2px);background-size:34px 34px;pointer-events:none}
+ background:#2B6CF5}
+body::before{content:"";position:fixed;inset:0;background-size:34px 34px;pointer-events:none}
 main{position:relative;max-width:680px;margin:0 auto}
-.badge{display:inline-block;color:#fff;font-weight:800;letter-spacing:.06em;font-size:13px;padding:8px 16px;border-radius:999px;background:linear-gradient(90deg,#2F7CFF,#7C4DFF 48%,#E83E8C 82%,#F97316)}
+.badge{display:inline-block;color:#fff;font-weight:800;letter-spacing:.06em;font-size:13px;padding:8px 16px;border-radius:999px;background:#4285F4}
 h1{font-size:32px;margin:14px 0 4px}
 .sub{color:#52667E;margin:0 0 14px;font-size:15px;line-height:1.7}
 .conn{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(255,255,255,.92);border-radius:16px;padding:10px 14px;box-shadow:0 8px 24px rgba(27,47,74,.12);font-weight:700;font-size:14px}
@@ -41,7 +41,7 @@ h1{font-size:32px;margin:14px 0 4px}
 .pill.offline{background:#F1F5F9;color:#64748B}
 .meta{color:#52667E;font-size:14px;margin-top:6px;line-height:1.8}
 .bar{height:12px;background:#E5EAF3;border-radius:999px;overflow:hidden;margin-top:10px}
-.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2F7CFF,#7C4DFF 55%,#E83E8C);transition:width .5s}
+.bar i{display:block;height:100%;border-radius:999px;background:#4285F4;transition:width .5s}
 .empty{background:rgba(255,255,255,.92);border-radius:20px;padding:26px 18px;text-align:center;color:#52667E;box-shadow:0 8px 24px rgba(27,47,74,.12);line-height:1.9}
 h2{margin:24px 0 6px;font-size:21px}
 .fin{background:rgba(255,255,255,.95);border-radius:16px;padding:12px 16px;margin:8px 0;box-shadow:0 6px 18px rgba(27,47,74,.10);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
@@ -52,12 +52,12 @@ button.clean{border:0;border-radius:999px;padding:10px 18px;font:inherit;font-we
 .langbtn,.tabbtn{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;background:rgba(255,255,255,.95);color:#1B2F4A;cursor:pointer;box-shadow:0 6px 18px rgba(27,47,74,.12)}
 .langbtn b{color:#7C4DFF}
 .tabs{display:flex;gap:8px;margin:14px 0 2px;flex-wrap:wrap}
-.tabbtn.active{background:linear-gradient(90deg,#2F7CFF,#7C4DFF);color:#fff}
+.tabbtn.active{background:#4285F4;color:#fff}
 .gbadge{font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;background:#FCE7F3;color:#9D174D}
 .gbadge.boys{background:#DBEAFE;color:#1D4ED8}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .actions button{border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer}
-#printBtn{background:linear-gradient(90deg,#2F7CFF,#7C4DFF);color:#fff}
+#printBtn{background:#4285F4;color:#fff}
 #printReport{display:none}
 @media print{
   body{background:#fff;padding:0}
@@ -106,6 +106,159 @@ button.clean{border:0;border-radius:999px;padding:10px 18px;font:inherit;font-we
 <div id="finishedList"></div>
 <div id="finishedEmpty" class="empty" style="padding:16px"></div>
 
+
+<style id="avatar-panel-style">
+.avatarpanel{background:#fff;border:3px solid #F9AB00;border-radius:20px;padding:16px;margin:18px 0;box-shadow:0 10px 28px rgba(27,47,74,.13)}
+.avatarpanel h2{margin:0 0 6px;color:#4285F4}
+.avatarpanel p{color:#52667E;line-height:1.8;margin:4px 0 10px;font-size:14px}
+.avatarpanel label{font-weight:800;display:block;margin:10px 0 4px}
+.avatarpanel select,.avatarpanel input[type=text]{width:100%;padding:11px 12px;border:2px solid #4285F4;border-radius:12px;font:inherit;background:#fff}
+.avatarpanel input[type=file]{width:100%;padding:10px;border:2px dashed #EA4335;border-radius:12px;font:inherit;background:#FFF8E1}
+.avatarrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.avatarprev{width:96px;height:96px;border-radius:50%;object-fit:cover;border:5px solid #34A853;background:#E8F0FE;display:none}
+.avatarcur{width:56px;height:56px;border-radius:50%;object-fit:cover;border:4px solid #4285F4;background:#E8F0FE;display:none}
+.avatarbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.avatarbtns button{border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:900;cursor:pointer;color:#fff}
+#avatarOk{background:#34A853}#avatarOk:disabled{background:#9AA0A6;cursor:not-allowed}
+#avatarRemove{background:#EA4335}
+#avatarStatus{font-weight:800;margin-top:10px;line-height:1.8}
+@media print{.avatarpanel{display:none!important}}
+</style>
+<section class="avatarpanel" id="avatarPanel">
+<h2 id="avTitle">🖼️ أفاتار المعلم</h2>
+<p id="avIntro">ارفع صورة أو أفاتار، شوف المعاينة، واختار مين يشوفه. <b>مش هيتبعت أي حاجة غير لما تدوس اعتماد ✓ OK.</b> بعد الاعتماد الصورة هتظهر للطلاب مكان الشخصية وتتفاعل معاهم: ترحب بيهم، تحتفل بالإجابة الصح، وتشجعهم لو غلطوا.</p>
+<label id="avFileLbl" for="avatarFile">١) اختار الصورة من جهازك</label>
+<input type="file" id="avatarFile" accept="image/*">
+<label id="avTargetLbl" for="avatarTarget">٢) يظهر لمين؟</label>
+<select id="avatarTarget">
+<option value="all">الكل — كل الألعاب</option>
+<option value="g4boys">Grade 4 ولاد</option>
+<option value="g4girls">Grade 4 بنات</option>
+<option value="g3">Grade 3 ولاد</option>
+<option value="mega">Mega Goal 1</option>
+</select>
+<label id="avNameLbl" for="avatarName">٣) اسم الأفاتار (اختياري)</label>
+<input type="text" id="avatarName" maxlength="30" placeholder="مثال: مستر كرم">
+<div class="avatarrow">
+<img class="avatarprev" id="avatarPreview" alt="معاينة الأفاتار">
+<div><div id="avCurrentLbl" style="font-weight:800">الأفاتار الحالي المعتمد:</div>
+<img class="avatarcur" id="avatarCurrent" alt="الأفاتار الحالي">
+<div id="avatarCurrentNone">مفيش أفاتار معتمد للاختيار ده لسه.</div></div>
+</div>
+<div class="avatarbtns">
+<button id="avatarOk" type="button" disabled>اعتماد ✓ OK — ابعته للطلاب</button>
+<button id="avatarRemove" type="button">إزالة الأفاتار</button>
+</div>
+<div id="avatarStatus"></div>
+<p id="avPrivacy">⚠️ الصورة المعتمدة هتبقى باينة لكل طالب يفتح اللعبة المختارة، فاختار صورة انت مرتاح إن الطلاب يشوفوها. الصورة بتتصغر تلقائيًا وبتتبعت عن طريق وسيط MQTT عام، فما ترفعش صورة خاصة أو حساسة.</p>
+</section>
+<script id="avatar-panel-script">
+(function(){try{
+ var pending=null; var current={};
+ var $=function(id){return document.getElementById(id);};
+ function lang(){try{return localStorage.getItem("g4dash:lang")||"ar";}catch(e){return "ar";}}
+ var TXT={
+ ar:{title:"🖼️ أفاتار المعلم",ok:"اعتماد ✓ OK — ابعته للطلاب",remove:"إزالة الأفاتار",
+  ready:"المعاينة جاهزة ✅ لسه ما اتبعتش حاجة. لو عاجباك دوس اعتماد ✓ OK.",
+  sent:"اتعتمد واتبعت ✅ الطلاب هيشوفوا الأفاتار أول ما يفتحوا اللعبة (أو يعملوا تحديث).",
+  removed:"اتشال الأفاتار ✅ رجعت الشخصية الأصلية.",
+  noconn:"لسه بيتصل… هيتبعت لوحده أول ما الاتصال يرجع.",
+  bad:"ما قدرتش أقرأ الصورة دي، جرّب صورة تانية.",none:"مفيش أفاتار معتمد للاختيار ده لسه.",cur:"الأفاتار الحالي المعتمد:"},
+ en:{title:"🖼️ Teacher Avatar",ok:"Approve ✓ OK — send to students",remove:"Remove avatar",
+  ready:"Preview ready ✅ Nothing sent yet. Tap Approve ✓ OK if you like it.",
+  sent:"Approved and sent ✅ Students will see the avatar when they open the game (or refresh).",
+  removed:"Avatar removed ✅ Original mascot is back.",
+  noconn:"Still connecting… it will send automatically once connected.",
+  bad:"Could not read that image, try another one.",none:"No approved avatar for this selection yet.",cur:"Current approved avatar:"}};
+ function T(){return TXT[lang()]||TXT.ar;}
+ function applyTexts(){
+  $("avTitle").textContent=T().title;$("avatarOk").textContent=T().ok;$("avatarRemove").textContent=T().remove;
+  $("avCurrentLbl").textContent=T().cur;showCurrent();
+ }
+ function showCurrent(){
+  var t=$("avatarTarget").value, av=current[t];
+  if(av&&av.img){$("avatarCurrent").src=av.img;$("avatarCurrent").style.display="block";$("avatarCurrentNone").style.display="none";}
+  else{$("avatarCurrent").style.display="none";$("avatarCurrentNone").style.display="block";$("avatarCurrentNone").textContent=T().none;}
+ }
+ function publish(target,payload){
+  var sent=0;
+  if(typeof clients!=="undefined")clients.forEach(function(c){try{if(c&&c.connected){c.publish(TOPIC+"/avatar/"+target,payload,{retain:true,qos:1});sent++;}}catch(e){}});
+  if(!sent){
+   var iv=setInterval(function(){
+    var n=0;
+    if(typeof clients!=="undefined")clients.forEach(function(c){try{if(c&&c.connected){c.publish(TOPIC+"/avatar/"+target,payload,{retain:true,qos:1});n++;}}catch(e){}});
+    if(n)clearInterval(iv);
+   },1500);
+   setTimeout(function(){clearInterval(iv);},60000);
+  }
+  return sent;
+ }
+ function compress(file,done){
+  var url=URL.createObjectURL(file); var img=new Image();
+  img.onload=function(){
+   try{
+    var size=256,quality=0.72,out="";
+    for(var attempt=0;attempt<6;attempt++){
+     var scale=Math.min(1,size/Math.max(img.width,img.height));
+     var cv=document.createElement("canvas");
+     cv.width=Math.max(1,Math.round(img.width*scale));cv.height=Math.max(1,Math.round(img.height*scale));
+     var ctx=cv.getContext("2d");ctx.fillStyle="#FFFFFF";ctx.fillRect(0,0,cv.width,cv.height);
+     ctx.drawImage(img,0,0,cv.width,cv.height);
+     out=cv.toDataURL("image/jpeg",quality);
+     if(out.length<60000)break;
+     quality-=0.12;size=Math.round(size*0.8);
+    }
+    URL.revokeObjectURL(url);done(out);
+   }catch(e){done(null);}
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);done(null);};
+  img.src=url;
+ }
+ $("avatarFile").addEventListener("change",function(){
+  var f=this.files&&this.files[0]; if(!f)return;
+  compress(f,function(dataUrl){
+   if(!dataUrl){$("avatarStatus").textContent=T().bad;return;}
+   pending=dataUrl;
+   $("avatarPreview").src=dataUrl;$("avatarPreview").style.display="block";
+   $("avatarOk").disabled=false;
+   $("avatarStatus").textContent=T().ready;
+  });
+ });
+ $("avatarTarget").addEventListener("change",showCurrent);
+ $("avatarOk").addEventListener("click",function(){
+  if(!pending)return;
+  var target=$("avatarTarget").value;
+  var payload=JSON.stringify({img:pending,name:$("avatarName").value.trim(),ts:Date.now()});
+  var sent=publish(target,payload);
+  current[target]=JSON.parse(payload);showCurrent();
+  $("avatarStatus").textContent=sent?T().sent:T().noconn;
+ });
+ $("avatarRemove").addEventListener("click",function(){
+  var target=$("avatarTarget").value;
+  var sent=publish(target,"");
+  delete current[target];showCurrent();
+  $("avatarStatus").textContent=sent?T().removed:T().noconn;
+ });
+ function hook(){
+  if(typeof clients==="undefined")return;
+  clients.forEach(function(c){
+   if(!c||c.__avatarPanelHook)return;c.__avatarPanelHook=true;
+   var sub=function(){try{c.subscribe(TOPIC+"/avatar/+",{qos:1});}catch(e){}};
+   if(c.connected)sub();c.on("connect",sub);
+   c.on("message",function(topic,payload){
+    if(topic.indexOf("/avatar/")===-1)return;
+    var target=topic.split("/").pop();var text=payload.toString();
+    if(!text){delete current[target];}
+    else{try{current[target]=JSON.parse(text);}catch(e){}}
+    showCurrent();
+   });
+  });
+ }
+ hook();setInterval(hook,1000);
+ var lb=$("langBtn");if(lb)lb.addEventListener("click",function(){setTimeout(applyTexts,50);});
+ applyTexts();
+}catch(e){}})();
+</script>
 <div class="actions"><button id="printBtn" type="button"></button><button class="clean" id="cleanBtn" type="button" style="margin-top:0"></button></div>
 <p class="note" id="note"></p>
 <div id="printReport"></div>
@@ -184,7 +337,7 @@ function applyLang(){
   document.documentElement.dir=(LANG==="ar"?"rtl":"ltr");
   document.title=(LANG==="ar"?"لوحة متابعة الطلاب":"Student Live Dashboard");
   document.getElementById("langBtn").innerHTML=(LANG==="ar"?'<b>عربي</b> | English':'عربي | <b>English</b>');
-  document.getElementById("title").textContent=T().title;
+  document.getElementById("title").innerHTML=T().title.split(" ").map(function(w,i){var c=["#4285F4","#EA4335","#F9AB00","#34A853"][i%4];return '<span style="color:'+c+'">'+w.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</span>";}).join(" ");
   document.getElementById("subtitle").textContent=T().subtitle;
   document.querySelectorAll("#filterTabs .tabbtn").forEach(b=>{
     b.textContent=T()[b.dataset.filter];
@@ -380,11 +533,11 @@ setInterval(render,1000);   // ago/offline ticking; live updates arrive by MQTT 
 </script>
 <!-- dashboard-colorful-style -->
 <style id="dashboard-colorful">
-body{background:#2B6CF5!important;background-image:radial-gradient(circle at 8% 12%,rgba(251,188,4,.55) 0 70px,transparent 71px),radial-gradient(circle at 92% 8%,rgba(234,67,53,.5) 0 56px,transparent 57px),radial-gradient(circle at 96% 78%,rgba(52,168,83,.5) 0 84px,transparent 85px),radial-gradient(circle at 4% 88%,rgba(255,255,255,.28) 0 60px,transparent 61px),linear-gradient(180deg,#2B6CF5,#1B4FCE)!important;background-attachment:fixed!important}
+body{background:#2B6CF5!important;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><circle cx='8' cy='6' r='9' fill='%23FBBC04' fill-opacity='0.55'/><circle cx='94' cy='10' r='11' fill='%23EA4335' fill-opacity='0.5'/><circle cx='4' cy='72' r='8' fill='%234285F4' fill-opacity='0.65'/><circle cx='97' cy='82' r='12' fill='%2334A853' fill-opacity='0.55'/><circle cx='82' cy='46' r='6' fill='%23FFFFFF' fill-opacity='0.2'/></svg>")!important;background-size:100% 100%!important;background-attachment:fixed!important}
 body::before{display:none!important}
 main{background:#fff;border-radius:34px;padding:24px 20px 28px;box-shadow:0 24px 50px rgba(10,30,80,.35)}
-.badge{background:linear-gradient(90deg,#4285F4 0 25%,#EA4335 25% 50%,#F9AB00 50% 75%,#34A853 75%)!important;box-shadow:0 6px 16px rgba(27,47,74,.22)}
-h1{font-size:34px;background:linear-gradient(90deg,#4285F4,#EA4335 38%,#F9AB00 68%,#34A853);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{background:#4285F4!important;box-shadow:0 6px 16px rgba(27,47,74,.22)}
+h1{font-size:34px;color:#4285F4}
 .langbtn{border:3px solid #4285F4!important;color:#174EA6!important;box-shadow:0 5px 0 #4285F4!important}
 .langbtn b{color:#EA4335!important}
 .tabs .tabbtn{color:#fff!important;box-shadow:0 5px 0 rgba(27,47,74,.28)!important;opacity:.55;transition:opacity .15s,transform .15s}
@@ -411,7 +564,7 @@ h1{font-size:34px;background:linear-gradient(90deg,#4285F4,#EA4335 38%,#F9AB00 6
 .gbadge{background:#FCE7F3!important;color:#9D174D!important;border:2px solid #E83E8C}
 .gbadge.boys{background:#E8F0FE!important;color:#174EA6!important;border-color:#4285F4}
 .bar{background:#E8F0FE!important;height:14px!important}
-.bar i{background:linear-gradient(90deg,#4285F4,#34A853)!important}
+.bar i{background:#34A853!important}
 .empty{border:3px dashed #4285F4!important;background:#F4F8FF!important;border-radius:24px!important}
 .fin{border:3px solid #C8EFD3!important;background:#F2FBF5!important;border-radius:20px!important}
 .fin .score{color:#137333!important}
