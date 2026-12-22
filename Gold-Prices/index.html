@@ -41,21 +41,41 @@ button:active{transform:scale(.99)}
 <script>
 let prev=null,left=10;
 const f=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const SOURCES=[
+ {name:'المصدر اللحظي (gold-api)',url:'https://api.gold-api.com/price/XAU',live:true,
+  parse:d=>({ozUsd:d.price,ozSar:d.price*3.75,when:d.updatedAt?new Date(d.updatedAt):new Date()})},
+ {name:'مصدر احتياطي (currency-api)',url:'https://latest.currency-api.pages.dev/v1/currencies/xau.json',live:false,
+  parse:d=>({ozUsd:d.xau.usd,ozSar:d.xau.sar,date:d.date})},
+ {name:'مصدر احتياطي 2 (jsDelivr)',url:'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/xau.json',live:false,
+  parse:d=>({ozUsd:d.xau.usd,ozSar:d.xau.sar,date:d.date})}
+];
+async function fetchSource(s){
+ const r=await fetch(s.url);
+ if(!r.ok)throw new Error(r.status);
+ const p=s.parse(await r.json());
+ if(!p.ozSar||!isFinite(p.ozSar))throw new Error('bad price');
+ return p;
+}
 async function load(){
- try{
-  const r=await fetch('https://api.gold-api.com/price/XAU?t='+Date.now());
-  if(!r.ok)throw new Error(r.status);
-  const d=await r.json();
-  const sar=3.75,gram24=d.price/31.1034768*sar;
-  const vals={g24:gram24,g22:gram24*22/24,g21:gram24*21/24,g18:gram24*18/24,oz:d.price*sar};
+ let got=null,src=null;
+ for(const s of SOURCES){
+  try{got=await fetchSource(s);src=s;break;}catch(e){/* جرّب المصدر اللي بعده */}
+ }
+ if(got){
+  const gram24=got.ozSar/31.1034768;
+  const vals={g24:gram24,g22:gram24*22/24,g21:gram24*21/24,g18:gram24*18/24,oz:got.ozSar};
   for(const id in vals)document.getElementById(id).textContent=f(vals[id]);
-  const arrow=prev===null?'':(d.price>prev?' ▲':d.price<prev?' ▼':'');
-  const col=prev===null?'#ffd75e':(d.price>prev?'#4ade80':d.price<prev?'#f87171':'#ffd75e');
+  const arrow=prev===null?'':(got.ozSar>prev?' ▲':got.ozSar<prev?' ▼':'');
+  const col=prev===null?'#ffd75e':(got.ozSar>prev?'#4ade80':got.ozSar<prev?'#f87171':'#ffd75e');
   document.querySelectorAll('.v').forEach(el=>el.style.color=col);
-  prev=d.price;
-  const t=new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-  document.getElementById('upd').textContent='مباشر · آخر تحديث '+t+' · الأونصة عالميًا $'+f(d.price)+arrow;
- }catch(e){
+  prev=got.ozSar;
+  if(src.live){
+   const t=got.when.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+   document.getElementById('upd').textContent='مباشر · آخر تحديث '+t+' · الأونصة عالميًا $'+f(got.ozUsd)+arrow+' · المصدر: '+src.name;
+  }else{
+   document.getElementById('upd').textContent='سعر بتاريخ '+got.date+' · الأونصة عالميًا $'+f(got.ozUsd)+arrow+' · المصدر: '+src.name+' (بيتحدث يوميًا)';
+  }
+ }else{
   document.getElementById('upd').textContent='انقطع الاتصال، بحاول تاني أوتوماتيك…';
  }
  left=10;
