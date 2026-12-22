@@ -103,9 +103,9 @@ textarea:focus{box-shadow:0 0 0 5px rgba(124,77,255,.16)}
 </head>
 <body><div class="wrap">
 <header id="homeHeader">
-<div class="toprow"><div class="badge">Mega Goal 1 · Final Study Guide · Units 1–6 · v4</div><button class="soundbtn" id="soundBtn" type="button">♪ Sound: On</button></div>
+<div class="toprow"><div class="badge">Mega Goal 1 · Final Study Guide · Units 1–6 · v5</div><button class="soundbtn" id="soundBtn" type="button">♪ Sound: On</button></div>
 <h1>Mega Goal 1</h1>
-<p class="subtitle">78 questions from the Mega Goal 1 Final Study Guide (Units 1–6): Reading, Grammar, Vocabulary and Picture Vocabulary. Tap an answer to move on — get it right and the next question appears by itself. Get it wrong and you will see the correct answer and a short explanation. Works offline after your first visit. <b>Version 4</b></p>
+<p class="subtitle">78 questions from the Mega Goal 1 Final Study Guide (Units 1–6): Reading, Grammar, Vocabulary and Picture Vocabulary. Tap an answer to move on — get it right and the next question appears by itself. Get it wrong and you will see the correct answer and a short explanation. Works offline after your first visit. <b>Version 5</b></p>
 </header>
 
 <section id="startScreen">
@@ -193,9 +193,9 @@ function profileKey(){return "mg1:v1:"+studentName.trim().toLowerCase();}
 function blankProfile(){return {attempts:[],mistakeBank:{},masteredIds:[],progress:null};}
 function loadProfile(){try{let raw=localStorage.getItem(profileKey());if(!raw){const pre="mg1:v1:"+studentName.trim().toLowerCase()+"|";for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(pre)===0){raw=localStorage.getItem(k);if(raw){try{localStorage.setItem(profileKey(),raw);}catch(e){}}break;}}}const p=JSON.parse(raw)||blankProfile();p.attempts=p.attempts||[];p.mistakeBank=p.mistakeBank||{};p.masteredIds=p.masteredIds||[];return p;}catch(e){return blankProfile();}}
 function saveProfile(p){try{localStorage.setItem(profileKey(),JSON.stringify(p));}catch(e){}}
-function savedIdentity(){try{return JSON.parse(localStorage.getItem("mg1:student"))||null;}catch(e){return null;}}
-function setIdentity(name){studentName=name;try{localStorage.setItem("mg1:student",JSON.stringify({name:name}));}catch(e){}}
-function currentProfile(){const saved=savedIdentity();if(saved&&saved.name){studentName=saved.name;return loadProfile();}const n=$("nameInput").value.trim();if(n){studentName=n;return loadProfile();}return null;}
+function savedIdentity(){try{let s=JSON.parse(localStorage.getItem("mg1:student"))||null;if(!s||!s.name){s=JSON.parse(localStorage.getItem("mg1:student"))||null;if(s&&s.name)localStorage.setItem("mg1:student",JSON.stringify({name:s.name}));}return s&&s.name?s:null;}catch(e){return null;}}
+function setIdentity(name){studentName=name;try{localStorage.setItem("mg1:student",JSON.stringify({name:name}));localStorage.setItem("mg1:student",JSON.stringify({name:name}));}catch(e){}}
+function currentProfile(){const n=$("nameInput").value.trim();if(n){studentName=n;return loadProfile();}const saved=savedIdentity();if(saved&&saved.name){studentName=saved.name;return loadProfile();}return null;}
 function historyHTML(p){if(!p||!p.attempts.length)return "No finished tests yet. Your results will appear here.";
  return p.attempts.slice().reverse().map(a=>'<div class="historyitem">'+esc(new Date(a.date).toLocaleString())+" — <b>"+esc(a.score)+"/78</b> ("+esc(a.percent)+"%) · "+esc(a.mistakes)+" mistake(s)</div>").join("");}
 function refreshStart(){const p=currentProfile();const bank=p?Object.keys(p.mistakeBank||{}):[];
@@ -220,13 +220,13 @@ function beep(correct){if(!soundOn)return;try{audioCtx=audioCtx||new (window.Aud
  o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+i*.13);o.stop(audioCtx.currentTime+i*.13+.24);});}catch(e){}}
 function show(id){["startScreen","quizScreen","endScreen"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
  $("homeHeader").classList.toggle("hidden",id!=="startScreen");window.scrollTo(0,0);}
-function showSavedStudent(){const s=savedIdentity();if(!s||!s.name)return false;$("nameInput").value=s.name;studentName=s.name;$("playingPill").textContent="★ Playing as: "+s.name;$("playingPill").classList.remove("hidden");$("playerFields").classList.add("hidden");$("changeBtn").classList.remove("hidden");return true;}
+function showSavedStudent(){const s=savedIdentity();if(!s||!s.name)return false;$("nameInput").value=s.name;studentName=s.name;$("playingPill").textContent="★ Playing as: "+s.name;$("playingPill").classList.remove("hidden");$("playerFields").classList.remove("hidden");$("changeBtn").classList.remove("hidden");return true;}
 function saveStudent(){const n=$("nameInput").value.trim();if(!n){$("startMsg").textContent="Please write your name first. 😊";$("nameInput").focus();return false;}setIdentity(n);$("startMsg").textContent="";showSavedStudent();refreshStart();flushQueue();if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(function(){});}return true;}
 $("saveBtn").onclick=saveStudent;
-$("changeBtn").onclick=()=>{try{localStorage.removeItem("mg1:student");}catch(e){}studentName="";
+$("changeBtn").onclick=()=>{try{localStorage.removeItem("mg1:student");localStorage.removeItem("mg1:student");}catch(e){}studentName="";
  $("nameInput").value="";$("playingPill").classList.add("hidden");$("changeBtn").classList.add("hidden");
  $("playerFields").classList.remove("hidden");$("startMsg").textContent="";refreshStart();$("nameInput").focus();};
-function requireStudent(){const s=savedIdentity();if(s&&s.name){studentName=s.name;return true;}return saveStudent();}
+function requireStudent(){const n=$("nameInput").value.trim();const s=savedIdentity();if(s&&s.name&&(!n||n===s.name)){studentName=s.name;return true;}return saveStudent();}
 function saveProgress(nextIdx){if(mode!=="full")return;const p=loadProfile();
  p.progress={idx:nextIdx,score:score,answers:answers,writingAnswers:writingAnswers,updatedAt:new Date().toISOString()};saveProfile(p);}
 function clearProgress(){const p=loadProfile();p.progress=null;saveProfile(p);}
