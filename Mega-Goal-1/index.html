@@ -105,13 +105,86 @@ textarea:focus{box-shadow:0 0 0 5px rgba(124,77,255,.16)}
 .reviewarrow:disabled{opacity:.32;cursor:default;box-shadow:none}
 .reviewhint{flex:1;text-align:center;font-size:.85rem;font-weight:700;color:#52667E}
 .sectionpicker{margin:18px 0 4px;text-align:left}.sectionpicker h3{margin:0 0 12px;font-size:1.05rem}.sectionchips{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.sectionchip{position:relative;border:0;border-radius:22px;aspect-ratio:1/1;min-height:118px;padding:16px 12px;font:inherit;font-weight:900;font-size:1.08rem;line-height:1.25;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;box-shadow:0 10px 22px rgba(27,47,74,.18);transition:transform .15s ease,box-shadow .15s ease}.sectionchip .sectionname{display:block;overflow-wrap:anywhere}.sectionchip small{display:inline-block;background:rgba(255,255,255,.28);border-radius:999px;padding:4px 11px;font-size:.82rem;font-weight:800}.sectionchip:nth-child(1){background:linear-gradient(135deg,#4285F4 0%,#EA4335 38%,#FBBC04 68%,#34A853 100%)}.sectionchip:nth-child(4n+2){background:#4285F4}.sectionchip:nth-child(4n+3){background:#EA4335}.sectionchip:nth-child(4n+4){background:#FBBC04;color:#202124}.sectionchip:nth-child(4n+5){background:#34A853}.sectionchip:nth-child(4n+4) small{background:rgba(32,33,36,.14)}.sectionchip.active{box-shadow:0 0 0 4px #fff,0 0 0 8px #202124,0 14px 28px rgba(27,47,74,.28);transform:scale(1.03)}.sectionchip.active::after{content:"\2713";position:absolute;top:10px;inset-inline-end:10px;width:30px;height:30px;border-radius:50%;background:#fff;color:#202124;display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:900;box-shadow:0 4px 10px rgba(0,0,0,.25)}.sectionchip:active{transform:scale(.97)}.sectionchip.active:active{transform:scale(1)}@media(max-width:380px){.sectionchip{font-size:.98rem;min-height:104px;padding:12px 8px}}
+/* ===== Redesign 2026-12-22: screenshot style, vivid Google colors ===== */
+body{background:#2B6FF2!important;background-image:radial-gradient(circle at 8% 6%,rgba(251,188,4,.55) 0 70px,transparent 71px),radial-gradient(circle at 94% 10%,rgba(234,67,53,.50) 0 84px,transparent 85px),radial-gradient(circle at 4% 72%,rgba(66,133,244,.65) 0 64px,transparent 65px),radial-gradient(circle at 97% 82%,rgba(52,168,83,.55) 0 92px,transparent 93px),radial-gradient(circle at 82% 46%,rgba(255,255,255,.20) 0 42px,transparent 43px),linear-gradient(180deg,#2F73F6,#2563EB)!important;background-attachment:fixed!important;padding:16px 14px 40px!important}
+body.girls{background-image:radial-gradient(circle at 8% 6%,rgba(251,188,4,.55) 0 70px,transparent 71px),radial-gradient(circle at 94% 10%,rgba(236,72,153,.60) 0 84px,transparent 85px),radial-gradient(circle at 4% 72%,rgba(249,168,212,.55) 0 64px,transparent 65px),radial-gradient(circle at 97% 82%,rgba(52,168,83,.50) 0 92px,transparent 93px),linear-gradient(180deg,#2F73F6,#2563EB)!important}
+.wrap{max-width:620px!important}
+.toprow{justify-content:flex-start!important;gap:10px!important;margin-bottom:14px}
+.toprow .badge{display:none!important}
+.homepill,.starspill{border:0;background:#fff;color:#1B2F4A;font-weight:900;border-radius:18px;padding:12px 16px;box-shadow:0 6px 16px rgba(0,0,0,.18);font-size:1rem}
+.homepill{font-size:1.15rem;padding:10px 15px}
+.starspill{color:#B45309}
+.soundbtn{margin-left:auto;border-radius:18px!important;background:#fff!important;padding:12px 14px!important;box-shadow:0 6px 16px rgba(0,0,0,.18)!important}
+.maincard{border-radius:34px!important;padding:26px 20px 24px!important;box-shadow:0 24px 50px rgba(0,0,0,.28)!important}
+.hero{text-align:center}
+.eyebrow{color:#2563EB;font-weight:900;letter-spacing:.18em;font-size:.82rem;text-transform:uppercase}
+body.girls .eyebrow{color:#DB2777}
+.hero h1{margin:8px 0 8px!important;font-size:clamp(2.3rem,9vw,3.6rem)!important;background:none!important;-webkit-background-clip:initial!important;color:#1B2F4A}
+.tw0{color:#4285F4}.tw1{color:#EA4335}.tw2{color:#F9AB00}.tw3{color:#34A853}
+.hero .subtitle{margin:0 auto 20px!important;color:#52667E!important;font-weight:750!important;font-size:1.05rem!important}
+#startBtn{display:block;width:min(430px,100%)!important;margin:6px auto 0!important;background:#22A447!important;border-radius:999px!important;min-height:70px!important;font-size:1.5rem!important;box-shadow:0 6px 0 #157347,0 16px 28px rgba(34,164,71,.35)!important}
+#newBtn{width:min(430px,100%)!important;margin:12px auto 0!important;border-radius:999px!important}
+.wardrobebtn{display:block;width:min(470px,100%);margin:14px auto 0;border:0;border-radius:999px;min-height:62px;background:#F04438;color:#fff;font:inherit;font-size:1.22rem;font-weight:900;box-shadow:0 6px 0 #B42318,0 16px 28px rgba(240,68,56,.32);cursor:pointer}
+body.girls .wardrobebtn{background:#EC4899;box-shadow:0 6px 0 #BE185D,0 16px 28px rgba(236,72,153,.35)}
+.wardrobebtn:active,#startBtn:active{transform:translateY(3px)}
+.timerrow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin:20px 0 4px}
+.timerrow .tlabel{font-weight:900;color:#1B2F4A}
+.timerchip{border:0;background:#EEF3FF;color:#1B2F4A;border-radius:999px;padding:12px 20px;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 4px 10px rgba(27,47,74,.12)}
+.timerchip.active{background:#4285F4;color:#fff}
+.sectionpicker h3{text-align:center!important;color:#1B2F4A;position:relative;margin:22px 0 14px!important}
+.sectionchips{gap:14px!important}
+.sectionchip:first-child{display:none!important}
+.sectionchip{aspect-ratio:1.28/1!important;min-height:138px!important;border-radius:26px!important;gap:5px!important;padding:14px 10px!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sectionchip .tileicon{font-size:2.15rem;line-height:1;text-shadow:none}
+.sectionchip .sectionname{font-size:1.18rem;font-weight:900}
+.sectionchip small{background:transparent!important;padding:0!important;font-size:.95rem;opacity:.96}
+.sectionchip .tilestars{font-size:1.05rem;letter-spacing:.22em;color:rgba(255,255,255,.55);text-shadow:none}
+.sectionchip .tilestars .on{color:#FFE082}
+.sectionchip:nth-child(4n+2){background:#4285F4!important}
+.sectionchip:nth-child(4n+3){background:#EA4335!important}
+.sectionchip:nth-child(4n+4){background:#F9AB00!important;color:#fff!important}
+.sectionchip:nth-child(4n+5){background:#34A853!important}
+.playerpanel{margin-top:22px;background:#EFF6FF!important;border-color:#BFDBFE!important}
+body.girls .playerpanel{background:#FFF0F6!important;border-color:#FBCFE8!important}
+#saveBtn{background:#4285F4!important;box-shadow:0 6px 0 #1A56C4!important;border-radius:999px!important}
+#trainBtnStart{background:#F9AB00!important;box-shadow:0 6px 0 #B45309!important;border-radius:999px!important;color:#fff!important}
+.mascotrow{display:flex;align-items:flex-end;gap:12px;margin:20px 2px 4px}
+.mascot{position:relative;font-size:4.4rem;line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.mascot .accessory{position:absolute;top:-24px;inset-inline-start:22px;font-size:2rem}
+.speech{background:#fff;color:#1B2F4A;font-weight:900;border-radius:22px;padding:16px 18px;box-shadow:0 12px 26px rgba(0,0,0,.20);position:relative;flex:1;text-align:center;font-size:1.08rem}
+.speech:before{content:"";position:absolute;inset-inline-start:-9px;bottom:22px;border:10px solid transparent;border-inline-end-color:#fff;border-inline-start:0}
+.below h2{color:#fff!important;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.below p{color:#DBEAFE!important}
+.reset{color:#fff!important;text-decoration:underline}
+.quiztop .sectionpill,.quiztop .exitbtn{background:#fff!important;box-shadow:0 6px 16px rgba(0,0,0,.18)!important}
+.timerdisplay{background:#fff;color:#1B2F4A;font-weight:900;border-radius:999px;padding:12px 16px;box-shadow:0 6px 16px rgba(0,0,0,.18);white-space:nowrap}
+.timerdisplay.urgent{background:#EA4335;color:#fff;animation:tpulse .5s infinite alternate}
+@keyframes tpulse{from{transform:scale(1)}to{transform:scale(1.08)}}
+.progressrow b,.progressrow span{color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.bar{background:rgba(255,255,255,.45)!important}
+.fill{background:linear-gradient(90deg,#4285F4,#EA4335,#FBBC04,#34A853)!important}
+.reviewhint{color:#fff!important}
+.reviewarrow{background:#fff!important;box-shadow:0 6px 16px rgba(0,0,0,.18)!important}
+.qcard{border-radius:30px!important;box-shadow:0 24px 50px rgba(0,0,0,.28)!important}
+.qpill{background:#4285F4!important;color:#fff!important}
+.opt{border-width:3px!important;border-radius:20px!important;background:#fff!important}
+.opt0{border-color:#4285F4!important}.opt0 .chip{background:#4285F4!important;color:#fff!important}
+.opt1{border-color:#EA4335!important}.opt1 .chip{background:#EA4335!important;color:#fff!important}
+.opt2{border-color:#F9AB00!important}.opt2 .chip{background:#F9AB00!important;color:#fff!important}
+.opt3{border-color:#34A853!important}.opt3 .chip{background:#34A853!important;color:#fff!important}
+.opt.correct{background:#DCFCE7!important;border-color:#22A447!important}
+.opt.wrong{background:#FEE2E2!important;border-color:#EA4335!important}
+#nextBtn{background:#22A447!important;border-radius:999px!important;box-shadow:0 6px 0 #157347!important}
+.endcard{background:#fff;border-radius:34px;padding:28px 22px;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+.endcard h1{background:none!important;-webkit-background-clip:initial!important;color:#4285F4}
+@media(max-width:420px){.sectionchip{min-height:122px!important}.sectionchip .sectionname{font-size:1.02rem}.mascot{font-size:3.6rem}.speech{font-size:.98rem}}
 </style>
 </head>
 <body><div class="wrap">
 <header id="homeHeader">
-<div class="toprow"><div class="badge">Mega Goal 1 · Final Study Guide · Units 1–6 · v8</div><button class="soundbtn" id="soundBtn" type="button">♪ Sound: On</button></div>
+<div class="toprow"><div class="badge">Mega Goal 1 · Final Study Guide · Units 1–6 · v9</div><button class="soundbtn" id="soundBtn" type="button">♪ Sound: On</button></div>
 <h1>Mega Goal 1</h1>
-<p class="subtitle">78 questions from the Mega Goal 1 Final Study Guide (Units 1–6): Reading, Grammar, Vocabulary and Picture Vocabulary. Tap an answer to move on — get it right and the next question appears by itself. Get it wrong and you will see the correct answer and a short explanation. Works offline after your first visit. <b>Version 8</b></p>
+<p class="subtitle">78 questions from the Mega Goal 1 Final Study Guide (Units 1–6): Reading, Grammar, Vocabulary and Picture Vocabulary. Tap an answer to move on — get it right and the next question appears by itself. Get it wrong and you will see the correct answer and a short explanation. Works offline after your first visit. <b>Version 9</b></p>
 </header>
 
 <section id="startScreen">
@@ -182,7 +255,7 @@ textarea:focus{box-shadow:0 0 0 5px rgba(124,77,255,.16)}
 <h2>Attempt History</h2><div id="historyEnd"></div>
 </div>
 </section>
-<p class="version">Mega Goal 1 · Version 8 · Works offline after first visit</p>
+<p class="version">Mega Goal 1 · Version 9 · Works offline after first visit</p>
 </div>
 <script>
 const RESULT_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLScn8kdwuVQVYBq7ZHrqrD5BbCRaeReAy3FrVEcEyiGA2J079Q/formResponse";
@@ -208,8 +281,8 @@ function renderSectionPicker(){const box=$("sectionChips");if(!box)return;const 
  const items=[["__full__","⭐ Full Test (الكل)",QUESTIONS.length]].concat(SECTION_ORDER.filter(g=>counts[g]).map(g=>[g,g,counts[g]]));
  box.innerHTML="";items.forEach(it=>{const b=document.createElement("button");b.type="button";
   b.className="sectionchip"+(selectedSection===it[0]?" active":"");b.setAttribute("aria-pressed",selectedSection===it[0]?"true":"false");
-  b.innerHTML="<span class=\"sectionname\">"+esc(it[1])+"</span><small>"+it[2]+" questions</small>";
-  b.onclick=()=>{selectedSection=it[0];refreshStart();};box.appendChild(b);});}
+  b.innerHTML=(it[0]==="__full__"?"":"<span class=\"tileicon\">"+sectionIcon(it[1])+"</span>")+"<span class=\"sectionname\">"+esc(it[1])+"</span><small>"+it[2]+" questions</small>"+(it[0]==="__full__"?"":"<span class=\"tilestars\">"+starsHTML(sectionStars(it[0]))+"</span>");
+  b.onclick=()=>{selectedSection=it[0];refreshStart();if(it[0]!=="__full__"){window.__tileStart=true;$("startBtn").click();}};box.appendChild(b);});}
 
 let soundOn = true;
 try{soundOn = localStorage.getItem("mg1:sound") !== "off";}catch(e){}
@@ -427,6 +500,123 @@ function presenceInit(){
 }
 
 showSavedStudent();refreshStart();presenceInit();if(studentName&&studentName.trim())presenceSet({status:"entered",event:"entered"});flushQueue();if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(function(){});}
+/* ===== Redesign 2026-12-22: screenshot style ===== */
+function sectionIcon(name){const n=String(name||"").toLowerCase();
+ if(n.includes("reading")||n.includes("literature")||n.includes("literary"))return "📖";
+ if(n.includes("vocab")||n.includes("picture"))return "🖼️";
+ if(n.includes("grammar"))return "✏️";
+ if(n.includes("phonics")||n.includes("spelling"))return "🔊";
+ if(n.includes("wave")||n.includes("light")||n.includes("eye"))return "🌊";
+ if(n.includes("map"))return "🗺️";
+ if(n.includes("rock")||n.includes("soil")||n.includes("mineral"))return "🪨";
+ if(n.includes("science")||n.includes("weather")||n.includes("climate"))return "🔬";
+ if(n.includes("match"))return "🧩";
+ if(n.includes("true"))return "✅";
+ if(n.includes("fill")||n.includes("blank")||n.includes("gap"))return "✍️";
+ if(n.includes("label"))return "🏷️";
+ if(n.includes("short"))return "💬";
+ if(n.includes("unit")||n.includes("citizen")||n.includes("shopping"))return "🏙️";
+ if(n.includes("multiple"))return "🎯";
+ return "⭐";}
+function sectionStars(name){try{const p=currentProfile();if(!p||!p.attempts)return 0;
+ let best=0;p.attempts.forEach(a=>{if(a.section===name)best=Math.max(best,a.percent||0);});
+ return best>=90?3:best>=70?2:best>=50?1:0;}catch(e){return 0;}}
+function starsHTML(n){let s="";for(let i=0;i<3;i++)s+='<span class="'+(i<n?"on":"")+'">★</span>';return s;}
+function totalStars(){return SECTION_ORDER.reduce((sum,g)=>sum+sectionStars(g),0);}
+const OUTFITS=[["⭐",0],["🧢",3],["🕶️",6],["🎧",9],["👑",12],["🚀",15]];
+let timerSecs=0,timerInt=null,timerEndAt=0,timerLeftMs=0;
+try{timerSecs=Number(localStorage.getItem("redesign:timer:"+document.title))||0;}catch(e){}
+function timerDisplayEl(){return document.getElementById("timerDisplay");}
+function timerStop(){if(timerInt){clearInterval(timerInt);timerInt=null;}const d=timerDisplayEl();if(d&&timerSecs>0)d.textContent="⏱ "+timerSecs+"s";}
+function timerSyncQuestion(){timerStop();const d=timerDisplayEl();if(!d)return;
+ if(!timerSecs){d.classList.add("hidden");return;}
+ d.classList.remove("hidden");d.classList.remove("urgent");d.textContent="⏱ "+timerSecs+"s";
+ if($("quizScreen").classList.contains("hidden"))return;
+ if(viewIdx!==idx||sessionAnswers[idx])return;
+ timerLeftMs=timerSecs*1000;timerEndAt=Date.now()+timerLeftMs;
+ timerInt=setInterval(()=>{timerLeftMs=timerEndAt-Date.now();
+  const left=Math.max(0,Math.ceil(timerLeftMs/1000));
+  d.textContent="⏱ "+left+"s";d.classList.toggle("urgent",left<=5&&left>0);
+  if(timerLeftMs<=0){timerStop();timeUp();}},200);}
+function timeUp(){if(locked||viewIdx!==idx||sessionAnswers[idx])return;
+ const q=queue[idx];let wi=q.options.findIndex((o,i)=>i!==q.correctIndex);if(wi<0)wi=0;
+ const btn=$("options").children[wi];choose(wi,btn);
+ if(sessionAnswers[idx])sessionAnswers[idx].chosenIndex=-1;
+ if((mode==="full"||mode==="section")&&answers.length){answers[answers.length-1].chosen="⏰ No answer (time up)";try{saveProgress(idx+1);}catch(e){}}
+ const fb=$("feedback");fb.innerHTML="<b>⏰ Time's up!</b> "+fb.innerHTML;
+ const d=timerDisplayEl();if(d){d.textContent="⏱ 0s";d.classList.add("urgent");}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&timerInt){timerLeftMs=Math.max(0,timerEndAt-Date.now());clearInterval(timerInt);timerInt=null;}
+ else if(!document.hidden&&timerSecs&&timerLeftMs>0&&!$("quizScreen").classList.contains("hidden")&&viewIdx===idx&&!sessionAnswers[idx]&&!timerInt){
+  timerEndAt=Date.now()+timerLeftMs;const d=timerDisplayEl();
+  timerInt=setInterval(()=>{timerLeftMs=timerEndAt-Date.now();const left=Math.max(0,Math.ceil(timerLeftMs/1000));
+   if(d){d.textContent="⏱ "+left+"s";d.classList.toggle("urgent",left<=5&&left>0);}
+   if(timerLeftMs<=0){timerStop();timeUp();}},200);}});
+function redesignSync(){const sp=document.getElementById("starsPill");if(sp)sp.textContent="⭐ "+totalStars();
+ const sb=$("startBtn");if(sb)sb.textContent="▶ Play All";
+ const wb=document.getElementById("wardrobeBtn");if(wb)wb.textContent="👗 Wardrobe — "+OUTFITS.length+" outfits";}
+(function redesignInit(){try{
+ const badge=document.querySelector(".badge");const badgeText=badge?badge.textContent:"";
+ const isGirls=/Girls/i.test(badgeText+" "+document.title);
+ const isMega=/Mega Goal/i.test(document.title);
+ document.body.classList.add("redesign");if(isGirls)document.body.classList.add("girls");
+ const toprow=document.querySelector(".toprow");
+ const home=document.createElement("button");home.type="button";home.className="homepill";home.textContent="🏠";home.setAttribute("aria-label","Home");
+ home.onclick=()=>{timerStop();try{presenceSet({status:"entered",event:"entered"});}catch(e){}refreshStart();show("startScreen");};
+ const stars=document.createElement("span");stars.className="starspill";stars.id="starsPill";stars.textContent="⭐ 0";
+ toprow.insertBefore(stars,toprow.firstChild);toprow.insertBefore(home,toprow.firstChild);
+ const maincard=document.querySelector(".maincard");
+ const hero=document.createElement("div");hero.className="hero";
+ const h1=document.querySelector("#homeHeader h1");const sub=document.querySelector("#homeHeader .subtitle");
+ const titleText=h1?h1.textContent.trim():document.title;
+ const eyebrow=document.createElement("div");eyebrow.className="eyebrow";
+ if(isMega)eyebrow.textContent="MEGA GOAL 1 · ENGLISH";
+ else{const m=titleText.match(/^(.*?)\s+G\s*(\d+)$/);eyebrow.textContent=m?("GRADE "+m[2]+" · "+m[1].toUpperCase()):titleText.toUpperCase();}
+ if(h1){h1.innerHTML=titleText.split(/\s+/).map((w,i)=>'<span class="tw'+(i%4)+'">'+esc(w)+"</span>").join(" ");}
+ if(sub)sub.textContent=SECTION_ORDER.join(" · ")+" — "+QUESTIONS.length+" questions!";
+ hero.appendChild(eyebrow);if(h1)hero.appendChild(h1);if(sub)hero.appendChild(sub);
+ const wardrobe=document.createElement("button");wardrobe.type="button";wardrobe.className="wardrobebtn";wardrobe.id="wardrobeBtn";
+ wardrobe.textContent="👗 Wardrobe — "+OUTFITS.length+" outfits";
+ const timerRow=document.createElement("div");timerRow.className="timerrow";
+ timerRow.innerHTML='<span class="tlabel">⏱ Timer</span>'+[0,10,20,30].map(s=>'<button type="button" class="timerchip'+(timerSecs===s?" active":"")+'" data-secs="'+s+'">'+(s?s+"s":"Off")+"</button>").join("");
+ timerRow.querySelectorAll(".timerchip").forEach(ch=>{ch.onclick=()=>{timerSecs=Number(ch.dataset.secs);
+   try{localStorage.setItem("redesign:timer:"+document.title,String(timerSecs));}catch(e){}
+   timerRow.querySelectorAll(".timerchip").forEach(x=>x.classList.toggle("active",Number(x.dataset.secs)===timerSecs));timerSyncQuestion();};});
+ const order=[hero,$("startBtn"),$("newBtn"),wardrobe,timerRow,$("sectionPicker"),
+   maincard.querySelector(".playerpanel"),maincard.querySelector(".stats"),$("trainBtnStart"),maincard.querySelector(".privacy")];
+ order.forEach(el=>{if(el)maincard.appendChild(el);});
+ const pickerTitle=document.querySelector(".sectionpicker h3");if(pickerTitle)pickerTitle.textContent="🎯 Choose a section";
+ /* mascot + wardrobe */
+ const mascotEmoji=isGirls?"👧":(isMega?"🧑‍🎓":"🧒");
+ const mascotName=isGirls?"Lily":(isMega?"Nova":"Buddy");
+ const row=document.createElement("div");row.className="mascotrow";
+ row.innerHTML='<div class="mascot"><span class="accessory" id="mascotAccessory">⭐</span>'+mascotEmoji+'</div>'+
+  '<div class="speech" id="mascotSpeech">Hi! I\'m '+mascotName+'. Let\'s play! 🎮</div>';
+ const startScreen=$("startScreen");const below=startScreen.querySelector(".below");
+ if(below)startScreen.insertBefore(row,below);else startScreen.appendChild(row);
+ let outfitIdx=0;try{outfitIdx=Number(localStorage.getItem("redesign:outfit:"+document.title))||0;}catch(e){}
+ function applyOutfit(){const acc=document.getElementById("mascotAccessory");if(acc)acc.textContent=OUTFITS[outfitIdx][0];}
+ applyOutfit();
+ wardrobe.onclick=()=>{const total=totalStars();let next=(outfitIdx+1)%OUTFITS.length;
+   if(total<OUTFITS[next][1]){const sp=document.getElementById("mascotSpeech");
+     if(sp)sp.textContent="Earn "+OUTFITS[next][1]+" ⭐ to unlock "+OUTFITS[next][0]+"! You have "+total+" ⭐. Keep playing! 🎮";
+     row.scrollIntoView({behavior:"smooth",block:"center"});return;}
+   outfitIdx=next;try{localStorage.setItem("redesign:outfit:"+document.title,String(outfitIdx));}catch(e){}
+   applyOutfit();const sp=document.getElementById("mascotSpeech");
+   if(sp)sp.textContent="Nice outfit! "+OUTFITS[outfitIdx][0]+" Let's play! 🎮";};
+ /* timer display in quiz top */
+ const td=document.createElement("span");td.className="timerdisplay hidden";td.id="timerDisplay";td.textContent="⏱";
+ const quiztop=document.querySelector(".quiztop");quiztop.insertBefore(td,$("exitBtn"));
+ /* Play All resets section unless tile-started */
+ $("startBtn").addEventListener("click",()=>{if(window.__tileStart){window.__tileStart=false;return;}
+   if(selectedSection!=="__full__"){selectedSection="__full__";refreshStart();}},true);
+ /* wrappers */
+ const _refresh=refreshStart;refreshStart=function(){_refresh();redesignSync();};
+ const _renderView=renderView;renderView=function(){_renderView();timerSyncQuestion();};
+ const _choose=choose;choose=function(i,btn){timerStop();_choose(i,btn);};
+ const _show=show;show=function(id){_show(id);if(id!=="quizScreen")timerStop();};
+ refreshStart();
+}catch(e){if(window.console)console.warn("redesign",e);}})();
+
 </script>
 </body>
 </html>
