@@ -48,39 +48,65 @@ h2{margin:24px 0 6px;font-size:21px}
 .fin .score{color:#1D4ED8;font-weight:900}
 button.clean{border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;background:#EEF3FF;color:#1B2F4A;cursor:pointer;margin-top:16px}
 .note{color:#52667E;font-size:13px;line-height:1.9;margin-top:14px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.langbtn,.tabbtn{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;background:rgba(255,255,255,.95);color:#1B2F4A;cursor:pointer;box-shadow:0 6px 18px rgba(27,47,74,.12)}
+.langbtn b{color:#7C4DFF}
+.tabs{display:flex;gap:8px;margin:14px 0 2px;flex-wrap:wrap}
+.tabbtn.active{background:linear-gradient(90deg,#2F7CFF,#7C4DFF);color:#fff}
+.gbadge{font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;background:#FCE7F3;color:#9D174D}
+.gbadge.boys{background:#DBEAFE;color:#1D4ED8}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.actions button{border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer}
+#printBtn{background:linear-gradient(90deg,#2F7CFF,#7C4DFF);color:#fff}
+#printReport{display:none}
+@media print{
+  body{background:#fff;padding:0}
+  body::before{display:none}
+  main>*{display:none!important}
+  #printReport{display:block!important;color:#111}
+  #printReport h1{font-size:22px;margin:0 0 4px}
+  #printReport .pmeta{color:#444;font-size:13px;margin-bottom:12px}
+  #printReport table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0 18px}
+  #printReport th,#printReport td{border:1px solid #bbb;padding:6px 8px;text-align:start}
+  #printReport th{background:#eee}
+  #printReport h2{font-size:16px;margin:16px 0 4px}
+}
 </style>
 </head>
 <body>
 <main>
-<span class="badge">GRADE 4 REVISION · LIVE</span>
-<h1>👨‍🏫 لوحة متابعة الطلاب</h1>
-<p class="sub">مين دخل اللعبة، ومين بيحل دلوقتي، ومين خلّص — بتتحدث لحظيًا لوحدها من غير ما تعمل تحديث للصفحة.</p>
+<div class="topbar"><span class="badge">GRADE 4 REVISION · LIVE</span>
+<button class="langbtn" id="langBtn" type="button"></button></div>
+<h1 id="title">👨‍🏫 لوحة متابعة الطلاب</h1>
+<p class="sub" id="subtitle"></p>
+<div class="tabs" id="filterTabs">
+  <button class="tabbtn" data-filter="all" type="button"></button>
+  <button class="tabbtn" data-filter="boys" type="button"></button>
+  <button class="tabbtn" data-filter="girls" type="button"></button>
+</div>
 
 <div class="conn">
   <span id="connDot" class="dot"></span>
-  <span id="connText">جاري الاتصال…</span>
+  <span id="connText"></span>
   <span id="connDetail" style="color:#52667E;font-weight:600"></span>
 </div>
 
 <div class="counters">
-  <div class="counter"><b id="cSolving">0</b><span>🟢 بيحلوا دلوقتي</span></div>
-  <div class="counter"><b id="cEntered">0</b><span>⚪ دخلوا ومش بيحلوا</span></div>
-  <div class="counter"><b id="cFinished">0</b><span>✅ خلّصوا النهاردة</span></div>
+  <div class="counter"><b id="cSolving">0</b><span id="lblSolving"></span></div>
+  <div class="counter"><b id="cEntered">0</b><span id="lblEntered"></span></div>
+  <div class="counter"><b id="cFinished">0</b><span id="lblFinished"></span></div>
 </div>
 
 <div id="cards"></div>
-<div id="empty" class="empty">لسه مفيش طالب ظاهر.<br>أول ما طالب يفتح رابط اللعبة (GitHub) ويكتب اسمه، هيظهر هنا على طول.</div>
+<div id="empty" class="empty"></div>
 
-<h2>🏁 اللي خلّصوا النهاردة</h2>
+<h2 id="finTitle"></h2>
 <div id="finishedList"></div>
-<div id="finishedEmpty" class="empty" style="padding:16px">مفيش حد خلّص النهاردة لسه.</div>
+<div id="finishedEmpty" class="empty" style="padding:16px"></div>
 
-<button class="clean" id="cleanBtn" type="button">🧹 مسح الجلسات القديمة المنقطعة</button>
-<p class="note">
-ملحوظة: اللوحة بتشوف الطلاب اللي فاتحين <b>رابط GitHub</b> للعبة ومتصلين بالنت وكتبوا اسمهم.
-رابط tiiny مش بيبعت حضور. آخر حالة لكل طالب محفوظة، فلو قفلت اللوحة وفتحتها هتلاقي آخر وضع معروف،
-واللي انقطع من أكتر من دقيقة بيظهر «خرج / انقطع». متشاركش رابط اللوحة دي مع الطلاب.
-</p>
+<div class="actions"><button id="printBtn" type="button"></button><button class="clean" id="cleanBtn" type="button" style="margin-top:0"></button></div>
+<p class="note" id="note"></p>
+<div id="printReport"></div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
@@ -93,36 +119,98 @@ const sessions = new Map();   // sessionId -> payload (latest by ts)
 const connState = [false, false];
 const clients = [];
 const flashed = new Set();
+let LANG = "ar";
+try{ const saved=localStorage.getItem("g4dash:lang"); if(saved==="en"||saved==="ar")LANG=saved; }catch(e){}
+let FILTER = "all";
+try{ const f=localStorage.getItem("g4dash:filter"); if(["all","boys","girls"].includes(f))FILTER=f; }catch(e){}
+const STR={
+ar:{title:"👨‍🏫 لوحة متابعة الطلاب",subtitle:"مين دخل اللعبة، ومين بيحل دلوقتي، ومين خلّص — بتتحدث لحظيًا لوحدها من غير ما تعمل تحديث للصفحة.",
+all:"الكل",boys:"👦 الولاد",girls:"👧 البنات",boysBadge:"👦 ولاد",girlsBadge:"👧 بنات",
+solvingC:"🟢 بيحلوا دلوقتي",enteredC:"⚪ دخلوا ومش بيحلوا",finishedC:"✅ خلّصوا النهاردة",
+empty:"لسه مفيش طالب ظاهر.<br>أول ما طالب يفتح رابط اللعبة (GitHub) ويكتب اسمه، هيظهر هنا على طول.",
+finTitle:"🏁 اللي خلّصوا النهاردة",finEmpty:"مفيش حد خلّص النهاردة لسه.",
+clean:"🧹 مسح الجلسات القديمة المنقطعة",print:"🖨️ طباعة تقرير",
+note:"ملحوظة: اللوحة بتشوف الطلاب اللي فاتحين <b>رابط GitHub</b> للعبة ومتصلين بالنت وكتبوا اسمهم. رابط tiiny مش بيبعت حضور. آخر حالة لكل طالب محفوظة، فلو قفلت اللوحة وفتحتها هتلاقي آخر وضع معروف، واللي انقطع من أكتر من دقيقة بيظهر «خرج / انقطع». متشاركش رابط اللوحة دي مع الطلاب.",
+connecting:"جاري الاتصال…",live:"متصل — لايف 🟢",disconnected:"الاتصال مقطوع — بحاول أوصل تاني أوتوماتيك…",
+channels:(u,t)=>"("+u+" من "+t+" قنوات)",noLib:"مكتبة الاتصال ما اتحملتش — اعمل تحديث للصفحة",
+solving:"🟢 بيحل دلوقتي",finished:"✅ خلّص",entered:"⚪ دخل ومش بيحل",exited:"🔴 خرج",offline:"🔴 خرج / انقطع",
+train:"تدريب بنك الأخطاء",full:"الاختبار الكامل",
+reached:(q,t,d,c)=>"وصل للسؤال <b>"+q+"</b> من <b>"+t+"</b> · جاوب "+d+" · صح لحد دلوقتي: <b>"+c+"</b>",
+score:"الدرجة",started:"بدأ",lastSeen:"آخر ظهور",
+now:"دلوقتي",secAgo:n=>"من "+n+" ثانية",minAgo:n=>"من "+n+" دقيقة",hourAgo:n=>"من "+n+" ساعة",
+subjects:{"Language Arts G 4":"لغة إنجليزية G4","Science G 4":"علوم G4","Social Studies G 4":"دراسات اجتماعية G4"},
+reportTitle:"تقرير متابعة الطلاب",reportDate:"تاريخ التقرير",reportFilter:"العرض",
+colName:"الاسم",colGroup:"المجموعة",colSubject:"المادة",colStatus:"الحالة",colProgress:"التقدم",colCorrect:"صح",colScore:"الدرجة",colStarted:"بدأ",colLast:"آخر ظهور",
+summary:(a,b,c)=>"بيحلوا دلوقتي: "+a+" · دخلوا ومش بيحلوا: "+b+" · خلّصوا النهاردة: "+c,
+noStudents:"مفيش طلاب في العرض ده."},
+en:{title:"👨‍🏫 Student Live Dashboard",subtitle:"Who entered the game, who is solving now, and who finished — updates live by itself, no refresh needed.",
+all:"All",boys:"👦 Boys",girls:"👧 Girls",boysBadge:"👦 Boys",girlsBadge:"👧 Girls",
+solvingC:"🟢 Solving now",enteredC:"⚪ Entered, not solving",finishedC:"✅ Finished today",
+empty:"No student shown yet.<br>As soon as a student opens the game link (GitHub) and writes their name, they will appear here right away.",
+finTitle:"🏁 Finished today",finEmpty:"Nobody has finished today yet.",
+clean:"🧹 Clear old offline sessions",print:"🖨️ Print report",
+note:"Note: the dashboard sees students who open the <b>GitHub game link</b>, are online, and entered their name. The tiiny link does not report presence. Each student's last state is kept, so reopening shows the last known state; anyone offline for over a minute shows as “Left / offline”. Do not share this dashboard link with students.",
+connecting:"Connecting…",live:"Connected — Live 🟢",disconnected:"Connection lost — reconnecting automatically…",
+channels:(u,t)=>"("+u+" of "+t+" channels)",noLib:"Connection library did not load — refresh the page",
+solving:"🟢 Solving now",finished:"✅ Finished",entered:"⚪ Entered, not solving",exited:"🔴 Left",offline:"🔴 Left / offline",
+train:"Mistake Bank training",full:"Full test",
+reached:(q,t,d,c)=>"On question <b>"+q+"</b> of <b>"+t+"</b> · answered "+d+" · correct so far: <b>"+c+"</b>",
+score:"Score",started:"Started",lastSeen:"Last seen",
+now:"just now",secAgo:n=>n+"s ago",minAgo:n=>n+"m ago",hourAgo:n=>n+"h ago",
+subjects:{},
+reportTitle:"Student Progress Report",reportDate:"Report date",reportFilter:"View",
+colName:"Name",colGroup:"Group",colSubject:"Subject",colStatus:"Status",colProgress:"Progress",colCorrect:"Correct",colScore:"Score",colStarted:"Started",colLast:"Last seen",
+summary:(a,b,c)=>"Solving now: "+a+" · Entered not solving: "+b+" · Finished today: "+c,
+noStudents:"No students in this view."}
+};
+function T(){return STR[LANG];}
+function groupOf(p){return p.group==="girls"?"girls":"boys";}
+function subjectLabel(p){const s=p.subject||"";return T().subjects[s]||s;}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.documentElement.dir=(LANG==="ar"?"rtl":"ltr");
+  document.title=(LANG==="ar"?"لوحة متابعة الطلاب":"Student Live Dashboard")+" — Grade 4 Revision";
+  document.getElementById("langBtn").innerHTML=(LANG==="ar"?'<b>عربي</b> | English':'عربي | <b>English</b>');
+  document.getElementById("title").textContent=T().title;
+  document.getElementById("subtitle").textContent=T().subtitle;
+  document.querySelectorAll("#filterTabs .tabbtn").forEach(b=>{
+    b.textContent=T()[b.dataset.filter];
+    b.classList.toggle("active",b.dataset.filter===FILTER);
+  });
+  document.getElementById("lblSolving").textContent=T().solvingC;
+  document.getElementById("lblEntered").textContent=T().enteredC;
+  document.getElementById("lblFinished").textContent=T().finishedC;
+  document.getElementById("empty").innerHTML=T().empty;
+  document.getElementById("finTitle").textContent=T().finTitle;
+  document.getElementById("finishedEmpty").textContent=T().finEmpty;
+  document.getElementById("cleanBtn").textContent=T().clean;
+  document.getElementById("printBtn").textContent=T().print;
+  document.getElementById("note").innerHTML=T().note;
+  renderConn(); render();
+}
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function isToday(ts){const d=new Date(ts),n=new Date();return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate();}
 function ago(ts){
   const s=Math.max(0,Math.round((Date.now()-ts)/1000));
-  if(s<5)return "دلوقتي";
-  if(s<60)return "من "+s+" ثانية";
+  if(s<5)return T().now;
+  if(s<60)return T().secAgo(s);
   const m=Math.round(s/60);
-  if(m<60)return "من "+m+" دقيقة";
-  const h=Math.round(m/60);
-  return "من "+h+" ساعة";
+  if(m<60)return T().minAgo(m);
+  return T().hourAgo(Math.round(m/60));
 }
-function timeStr(ts){try{return new Date(ts).toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});}catch(e){return "";}}
+function timeStr(ts){try{return new Date(ts).toLocaleTimeString(LANG==="ar"?"ar-EG":"en-US",{hour:"numeric",minute:"2-digit"});}catch(e){return "";}}
 function statusOf(p){
   if(Date.now()-p.ts>OFFLINE_MS && p.status!=="finished")return "offline";
   return p.status;
 }
-const STATUS_UI={
-  solving:{pill:"solving",label:"🟢 بيحل دلوقتي"},
-  finished:{pill:"finished",label:"✅ خلّص"},
-  entered:{pill:"entered",label:"⚪ دخل ومش بيحل"},
-  exited:{pill:"offline",label:"🔴 خرج"},
-  offline:{pill:"offline",label:"🔴 خرج / انقطع"}
-};
+const STATUS_UI={solving:"solving",finished:"finished",entered:"entered",exited:"offline",offline:"offline"};
 const ORDER={solving:0,entered:1,finished:2,exited:3,offline:4};
 
 function render(){
   const now=Date.now();
   const list=[...sessions.values()]
-    .filter(p=>p && p.name && now-p.ts<24*3600*1000)
+    .filter(p=>p && p.name && now-p.ts<24*3600*1000 && (FILTER==="all"||groupOf(p)===FILTER))
     .sort((a,b)=>{
       const oa=ORDER[statusOf(a)]??5, ob=ORDER[statusOf(b)]??5;
       return oa-ob || b.ts-a.ts;
@@ -133,21 +221,22 @@ function render(){
     const st=statusOf(p);
     if(st==="solving")solving++;
     if(st==="entered")entered++;
-    const ui=STATUS_UI[st]||STATUS_UI.entered;
+    const uiPill=STATUS_UI[st]||"entered";
     const total=p.total||0, done=p.done||0;
     const pct=total?Math.min(100,Math.round(done/total*100)):0;
-    const modeLabel=p.mode==="train"?"تدريب بنك الأخطاء":"الاختبار الكامل";
-    let meta=esc(p.subject||"")+" · "+modeLabel;
+    const modeLabel=p.mode==="train"?T().train:T().full;
+    let meta=esc(subjectLabel(p))+" · "+modeLabel;
     if(st==="solving"||st==="offline"&&p.done>0)
-      meta+="<br>وصل للسؤال <b>"+Math.min((p.q||done+1),total||p.q||0)+"</b> من <b>"+total+"</b> · جاوب "+done+" · صح لحد دلوقتي: <b>"+(p.correct||0)+"</b>";
+      meta+="<br>"+T().reached(Math.min((p.q||done+1),total||p.q||0),total,done,(p.correct||0));
     if(p.status==="finished")
-      meta+="<br>الدرجة: <b>"+(p.score==null?"—":p.score)+" / "+total+"</b>"+
+      meta+="<br>"+T().score+": <b>"+(p.score==null?"—":p.score)+" / "+total+"</b>"+
         (total&&p.score!=null?" ("+Math.round(p.score/total*100)+"%)":"");
-    if(p.startedAt)meta+="<br>بدأ: "+timeStr(p.startedAt);
-    meta+="<br>آخر ظهور: "+ago(p.ts);
+    if(p.startedAt)meta+="<br>"+T().started+": "+timeStr(p.startedAt);
+    meta+="<br>"+T().lastSeen+": "+ago(p.ts);
     return '<div class="card'+(flashed.has(p.sessionId)?" flash":"")+'" data-sid="'+esc(p.sessionId)+'">'+
       '<div class="top"><span class="name">'+esc(p.name)+'</span>'+
-      '<span class="pill '+ui.pill+'">'+ui.label+'</span></div>'+
+      '<span class="gbadge'+(groupOf(p)==="boys"?" boys":"")+'">'+(groupOf(p)==="boys"?T().boysBadge:T().girlsBadge)+'</span>'+
+      '<span class="pill '+uiPill+'">'+T()[st]+'</span></div>'+
       '<div class="meta">'+meta+'</div>'+
       (total?'<div class="bar"><i style="width:'+pct+'%"></i></div>':'')+
       '</div>';
@@ -159,7 +248,7 @@ function render(){
   document.getElementById("cFinished").textContent=finishedToday.length;
   document.getElementById("finishedList").innerHTML=finishedToday
     .sort((a,b)=>b.ts-a.ts)
-    .map(p=>'<div class="fin"><span>'+esc(p.name)+' · '+esc(p.subject||"")+'</span>'+
+    .map(p=>'<div class="fin"><span>'+esc(p.name)+' · '+esc(subjectLabel(p))+'</span>'+
       '<span class="score">'+(p.score==null?"—":p.score)+" / "+(p.total||"—")+'</span>'+
       '<span style="color:#52667E">'+timeStr(p.ts)+'</span></div>').join("");
   document.getElementById("finishedEmpty").style.display=finishedToday.length?"none":"block";
@@ -170,9 +259,9 @@ function renderConn(){
   const dot=document.getElementById("connDot");
   const txt=document.getElementById("connText");
   const det=document.getElementById("connDetail");
-  if(up>0){dot.className="dot on";txt.textContent="متصل — لايف 🟢";}
-  else{dot.className="dot off";txt.textContent="الاتصال مقطوع — بحاول أوصل تاني أوتوماتيك…";}
-  det.textContent="("+up+" من "+BROKERS.length+" قنوات)";
+  if(up>0){dot.className="dot on";txt.textContent=T().live;}
+  else{dot.className="dot off";txt.textContent=clients.length?T().disconnected:T().connecting;}
+  det.textContent=T().channels(up,BROKERS.length);
 }
 
 function onMessage(topic, payloadBuf){
@@ -196,7 +285,7 @@ function onMessage(topic, payloadBuf){
 
 function connectAll(){
   if(!window.mqtt){
-    document.getElementById("connText").textContent="مكتبة الاتصال ما اتحملتش — اعمل تحديث للصفحة";
+    document.getElementById("connText").textContent=T().noLib;
     return;
   }
   BROKERS.forEach((url,i)=>{
@@ -228,8 +317,52 @@ document.getElementById("cleanBtn").onclick=()=>{
   render();
 };
 
+function buildPrintReport(){
+  const now=Date.now();
+  const list=[...sessions.values()]
+    .filter(p=>p && p.name && now-p.ts<24*3600*1000 && (FILTER==="all"||groupOf(p)===FILTER))
+    .sort((a,b)=>(ORDER[statusOf(a)]??5)-(ORDER[statusOf(b)]??5)||b.ts-a.ts);
+  let solving=0,entered=0;
+  const finishedToday=list.filter(p=>p.status==="finished"&&isToday(p.ts));
+  list.forEach(p=>{const st=statusOf(p);if(st==="solving")solving++;if(st==="entered")entered++;});
+  const rows=list.map(p=>{
+    const st=statusOf(p), total=p.total||0, done=p.done||0;
+    return "<tr><td>"+esc(p.name)+"</td><td>"+(groupOf(p)==="boys"?T().boysBadge:T().girlsBadge)+"</td><td>"+
+      esc(subjectLabel(p))+"</td><td>"+T()[st]+"</td><td>"+(total?done+" / "+total:"—")+"</td><td>"+
+      (p.correct==null?"—":p.correct)+"</td><td>"+(p.status==="finished"&&p.score!=null?p.score+" / "+total:"—")+
+      "</td><td>"+(p.startedAt?timeStr(p.startedAt):"—")+"</td><td>"+ago(p.ts)+"</td></tr>";
+  }).join("");
+  const finRows=finishedToday.sort((a,b)=>b.ts-a.ts).map(p=>
+    "<tr><td>"+esc(p.name)+"</td><td>"+(groupOf(p)==="boys"?T().boysBadge:T().girlsBadge)+"</td><td>"+
+    esc(subjectLabel(p))+"</td><td>"+(p.score==null?"—":p.score)+" / "+(p.total||"—")+"</td><td>"+timeStr(p.ts)+"</td></tr>").join("");
+  const dt=new Date().toLocaleString(LANG==="ar"?"ar-EG":"en-US");
+  document.getElementById("printReport").innerHTML=
+    "<h1>"+T().reportTitle+"</h1>"+
+    '<div class="pmeta">'+T().reportDate+": "+esc(dt)+" · "+T().reportFilter+": "+T()[FILTER]+"<br>"+
+    T().summary(solving,entered,finishedToday.length)+"</div>"+
+    (list.length?("<table><thead><tr><th>"+T().colName+"</th><th>"+T().colGroup+"</th><th>"+T().colSubject+"</th><th>"+
+      T().colStatus+"</th><th>"+T().colProgress+"</th><th>"+T().colCorrect+"</th><th>"+T().colScore+"</th><th>"+
+      T().colStarted+"</th><th>"+T().colLast+"</th></tr></thead><tbody>"+rows+"</tbody></table>")
+      :"<p>"+T().noStudents+"</p>")+
+    "<h2>"+T().finTitle+"</h2>"+
+    (finishedToday.length?("<table><thead><tr><th>"+T().colName+"</th><th>"+T().colGroup+"</th><th>"+T().colSubject+
+      "</th><th>"+T().colScore+"</th><th>"+T().colLast+"</th></tr></thead><tbody>"+finRows+"</tbody></table>")
+      :"<p>"+T().finEmpty+"</p>");
+}
+document.getElementById("printBtn").onclick=()=>{buildPrintReport();window.print();};
+document.getElementById("langBtn").onclick=()=>{
+  LANG=(LANG==="ar"?"en":"ar");
+  try{localStorage.setItem("g4dash:lang",LANG);}catch(e){}
+  applyLang();
+};
+document.querySelectorAll("#filterTabs .tabbtn").forEach(b=>{
+  b.onclick=()=>{FILTER=b.dataset.filter;
+    try{localStorage.setItem("g4dash:filter",FILTER);}catch(e){}
+    applyLang();};
+});
+
 connectAll();
-render();
+applyLang();
 setInterval(render,1000);   // ago/offline ticking; live updates arrive by MQTT push
 </script>
 </body>
