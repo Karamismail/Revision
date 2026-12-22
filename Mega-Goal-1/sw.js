@@ -1,5 +1,5 @@
 // Mega Goal 1 offline service worker — v12
-const CACHE = "mega-goal-1-v16";
+const CACHE = "mega-goal-1-v17";
 const ASSETS = ["./", "./index.html"];
 
 self.addEventListener("install", (event) => {
