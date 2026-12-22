@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
-<title>لوحة متابعة الطلاب — Grade 4 Revision</title>
+<title>لوحة متابعة الطلاب</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100dvh;color:#1B2F4A;padding:20px 14px 44px;
@@ -75,14 +75,15 @@ button.clean{border:0;border-radius:999px;padding:10px 18px;font:inherit;font-we
 </head>
 <body>
 <main>
-<div class="topbar"><span class="badge">GRADE 4 REVISION · LIVE</span>
+<div class="topbar"><span class="badge">STUDENT TESTS · LIVE</span>
 <button class="langbtn" id="langBtn" type="button"></button></div>
 <h1 id="title">👨‍🏫 لوحة متابعة الطلاب</h1>
 <p class="sub" id="subtitle"></p>
 <div class="tabs" id="filterTabs">
   <button class="tabbtn" data-filter="all" type="button"></button>
-  <button class="tabbtn" data-filter="boys" type="button"></button>
-  <button class="tabbtn" data-filter="girls" type="button"></button>
+  <button class="tabbtn" data-filter="g4boys" type="button"></button>
+  <button class="tabbtn" data-filter="g4girls" type="button"></button>
+  <button class="tabbtn" data-filter="g3boys" type="button"></button>
 </div>
 
 <div class="conn">
@@ -122,10 +123,12 @@ const flashed = new Set();
 let LANG = "ar";
 try{ const saved=localStorage.getItem("g4dash:lang"); if(saved==="en"||saved==="ar")LANG=saved; }catch(e){}
 let FILTER = "all";
-try{ const f=localStorage.getItem("g4dash:filter"); if(["all","boys","girls"].includes(f))FILTER=f; }catch(e){}
+try{ const f=localStorage.getItem("g4dash:section")||localStorage.getItem("g4dash:filter");
+  if(["all","g4boys","g4girls","g3boys"].includes(f))FILTER=f;
+  else if(f==="girls")FILTER="g4girls"; }catch(e){}
 const STR={
 ar:{title:"👨‍🏫 لوحة متابعة الطلاب",subtitle:"مين دخل اللعبة، ومين بيحل دلوقتي، ومين خلّص — بتتحدث لحظيًا لوحدها من غير ما تعمل تحديث للصفحة.",
-all:"الكل",boys:"👦 الولاد",girls:"👧 البنات",boysBadge:"👦 ولاد",girlsBadge:"👧 بنات",
+all:"📚 الكل",g4boys:"👦 Grade 4 ولاد",g4girls:"👧 Grade 4 بنات",g3boys:"👦 Grade 3 ولاد",boysBadge:"👦 ولاد",girlsBadge:"👧 بنات",sectionBadge:{g4boys:"👦 Grade 4 ولاد",g4girls:"👧 Grade 4 بنات",g3boys:"👦 Grade 3 ولاد"},
 solvingC:"🟢 بيحلوا دلوقتي",enteredC:"⚪ دخلوا ومش بيحلوا",finishedC:"✅ خلّصوا النهاردة",
 empty:"لسه مفيش طالب ظاهر.<br>أول ما طالب يفتح رابط اللعبة (GitHub) ويكتب اسمه، هيظهر هنا على طول.",
 finTitle:"🏁 اللي خلّصوا النهاردة",finEmpty:"مفيش حد خلّص النهاردة لسه.",
@@ -140,11 +143,11 @@ score:"الدرجة",started:"بدأ",lastSeen:"آخر ظهور",
 now:"دلوقتي",secAgo:n=>"من "+n+" ثانية",minAgo:n=>"من "+n+" دقيقة",hourAgo:n=>"من "+n+" ساعة",
 subjects:{"Language Arts G 4":"لغة إنجليزية G4","Science G 4":"علوم G4","Social Studies G 4":"دراسات اجتماعية G4","Language Arts G 3":"لغة إنجليزية G3","Science G 3":"علوم G3","Social Studies G 3":"دراسات اجتماعية G3"},
 reportTitle:"تقرير متابعة الطلاب",reportDate:"تاريخ التقرير",reportFilter:"العرض",
-colName:"الاسم",colGroup:"المجموعة",colSubject:"المادة",colStatus:"الحالة",colProgress:"التقدم",colCorrect:"صح",colScore:"الدرجة",colStarted:"بدأ",colLast:"آخر ظهور",
+colName:"الاسم",colGroup:"القسم",colSubject:"المادة",colStatus:"الحالة",colProgress:"التقدم",colCorrect:"صح",colScore:"الدرجة",colStarted:"بدأ",colLast:"آخر ظهور",
 summary:(a,b,c)=>"بيحلوا دلوقتي: "+a+" · دخلوا ومش بيحلوا: "+b+" · خلّصوا النهاردة: "+c,
 noStudents:"مفيش طلاب في العرض ده."},
 en:{title:"👨‍🏫 Student Live Dashboard",subtitle:"Who entered the game, who is solving now, and who finished — updates live by itself, no refresh needed.",
-all:"All",boys:"👦 Boys",girls:"👧 Girls",boysBadge:"👦 Boys",girlsBadge:"👧 Girls",
+all:"📚 All",g4boys:"👦 Grade 4 Boys",g4girls:"👧 Grade 4 Girls",g3boys:"👦 Grade 3 Boys",boysBadge:"👦 Boys",girlsBadge:"👧 Girls",sectionBadge:{g4boys:"👦 Grade 4 Boys",g4girls:"👧 Grade 4 Girls",g3boys:"👦 Grade 3 Boys"},
 solvingC:"🟢 Solving now",enteredC:"⚪ Entered, not solving",finishedC:"✅ Finished today",
 empty:"No student shown yet.<br>As soon as a student opens the game link (GitHub) and writes their name, they will appear here right away.",
 finTitle:"🏁 Finished today",finEmpty:"Nobody has finished today yet.",
@@ -159,17 +162,25 @@ score:"Score",started:"Started",lastSeen:"Last seen",
 now:"just now",secAgo:n=>n+"s ago",minAgo:n=>n+"m ago",hourAgo:n=>n+"h ago",
 subjects:{},
 reportTitle:"Student Progress Report",reportDate:"Report date",reportFilter:"View",
-colName:"Name",colGroup:"Group",colSubject:"Subject",colStatus:"Status",colProgress:"Progress",colCorrect:"Correct",colScore:"Score",colStarted:"Started",colLast:"Last seen",
+colName:"Name",colGroup:"Section",colSubject:"Subject",colStatus:"Status",colProgress:"Progress",colCorrect:"Correct",colScore:"Score",colStarted:"Started",colLast:"Last seen",
 summary:(a,b,c)=>"Solving now: "+a+" · Entered not solving: "+b+" · Finished today: "+c,
 noStudents:"No students in this view."}
 };
 function T(){return STR[LANG];}
 function groupOf(p){return p.group==="girls"?"girls":"boys";}
+function sectionOf(p){
+  const grade=String(p.grade||"")+" "+String(p.subject||"");
+  const isG3=/\bG\s*3\b|Grade\s*3/i.test(grade);
+  if(groupOf(p)==="girls")return "g4girls";
+  return isG3?"g3boys":"g4boys";
+}
+function inSection(p){return FILTER==="all"||sectionOf(p)===FILTER;}
+function sectionLabel(p){return T().sectionBadge[sectionOf(p)];}
 function subjectLabel(p){const s=p.subject||"";return T().subjects[s]||s;}
 function applyLang(){
   document.documentElement.lang=LANG;
   document.documentElement.dir=(LANG==="ar"?"rtl":"ltr");
-  document.title=(LANG==="ar"?"لوحة متابعة الطلاب":"Student Live Dashboard")+" — Grade 4 Revision";
+  document.title=(LANG==="ar"?"لوحة متابعة الطلاب":"Student Live Dashboard");
   document.getElementById("langBtn").innerHTML=(LANG==="ar"?'<b>عربي</b> | English':'عربي | <b>English</b>');
   document.getElementById("title").textContent=T().title;
   document.getElementById("subtitle").textContent=T().subtitle;
@@ -210,7 +221,7 @@ const ORDER={solving:0,entered:1,finished:2,exited:3,offline:4};
 function render(){
   const now=Date.now();
   const list=[...sessions.values()]
-    .filter(p=>p && p.name && now-p.ts<24*3600*1000 && (FILTER==="all"||groupOf(p)===FILTER))
+    .filter(p=>p && p.name && now-p.ts<24*3600*1000 && inSection(p))
     .sort((a,b)=>{
       const oa=ORDER[statusOf(a)]??5, ob=ORDER[statusOf(b)]??5;
       return oa-ob || b.ts-a.ts;
@@ -235,7 +246,7 @@ function render(){
     meta+="<br>"+T().lastSeen+": "+ago(p.ts);
     return '<div class="card'+(flashed.has(p.sessionId)?" flash":"")+'" data-sid="'+esc(p.sessionId)+'">'+
       '<div class="top"><span class="name">'+esc(p.name)+'</span>'+
-      '<span class="gbadge'+(groupOf(p)==="boys"?" boys":"")+'">'+(groupOf(p)==="boys"?T().boysBadge:T().girlsBadge)+'</span>'+
+      '<span class="gbadge'+(groupOf(p)==="boys"?" boys":"")+'">'+sectionLabel(p)+'</span>'+
       '<span class="pill '+uiPill+'">'+T()[st]+'</span></div>'+
       '<div class="meta">'+meta+'</div>'+
       (total?'<div class="bar"><i style="width:'+pct+'%"></i></div>':'')+
@@ -248,7 +259,7 @@ function render(){
   document.getElementById("cFinished").textContent=finishedToday.length;
   document.getElementById("finishedList").innerHTML=finishedToday
     .sort((a,b)=>b.ts-a.ts)
-    .map(p=>'<div class="fin"><span>'+esc(p.name)+' · '+esc(subjectLabel(p))+'</span>'+
+    .map(p=>'<div class="fin"><span>'+esc(p.name)+' · '+sectionLabel(p)+' · '+esc(subjectLabel(p))+'</span>'+
       '<span class="score">'+(p.score==null?"—":p.score)+" / "+(p.total||"—")+'</span>'+
       '<span style="color:#52667E">'+timeStr(p.ts)+'</span></div>').join("");
   document.getElementById("finishedEmpty").style.display=finishedToday.length?"none":"block";
@@ -320,20 +331,20 @@ document.getElementById("cleanBtn").onclick=()=>{
 function buildPrintReport(){
   const now=Date.now();
   const list=[...sessions.values()]
-    .filter(p=>p && p.name && now-p.ts<24*3600*1000 && (FILTER==="all"||groupOf(p)===FILTER))
+    .filter(p=>p && p.name && now-p.ts<24*3600*1000 && inSection(p))
     .sort((a,b)=>(ORDER[statusOf(a)]??5)-(ORDER[statusOf(b)]??5)||b.ts-a.ts);
   let solving=0,entered=0;
   const finishedToday=list.filter(p=>p.status==="finished"&&isToday(p.ts));
   list.forEach(p=>{const st=statusOf(p);if(st==="solving")solving++;if(st==="entered")entered++;});
   const rows=list.map(p=>{
     const st=statusOf(p), total=p.total||0, done=p.done||0;
-    return "<tr><td>"+esc(p.name)+"</td><td>"+(groupOf(p)==="boys"?T().boysBadge:T().girlsBadge)+"</td><td>"+
+    return "<tr><td>"+esc(p.name)+"</td><td>"+sectionLabel(p)+"</td><td>"+
       esc(subjectLabel(p))+"</td><td>"+T()[st]+"</td><td>"+(total?done+" / "+total:"—")+"</td><td>"+
       (p.correct==null?"—":p.correct)+"</td><td>"+(p.status==="finished"&&p.score!=null?p.score+" / "+total:"—")+
       "</td><td>"+(p.startedAt?timeStr(p.startedAt):"—")+"</td><td>"+ago(p.ts)+"</td></tr>";
   }).join("");
   const finRows=finishedToday.sort((a,b)=>b.ts-a.ts).map(p=>
-    "<tr><td>"+esc(p.name)+"</td><td>"+(groupOf(p)==="boys"?T().boysBadge:T().girlsBadge)+"</td><td>"+
+    "<tr><td>"+esc(p.name)+"</td><td>"+sectionLabel(p)+"</td><td>"+
     esc(subjectLabel(p))+"</td><td>"+(p.score==null?"—":p.score)+" / "+(p.total||"—")+"</td><td>"+timeStr(p.ts)+"</td></tr>").join("");
   const dt=new Date().toLocaleString(LANG==="ar"?"ar-EG":"en-US");
   document.getElementById("printReport").innerHTML=
@@ -357,7 +368,7 @@ document.getElementById("langBtn").onclick=()=>{
 };
 document.querySelectorAll("#filterTabs .tabbtn").forEach(b=>{
   b.onclick=()=>{FILTER=b.dataset.filter;
-    try{localStorage.setItem("g4dash:filter",FILTER);}catch(e){}
+    try{localStorage.setItem("g4dash:section",FILTER);}catch(e){}
     applyLang();};
 });
 
