@@ -85,6 +85,13 @@ try{
  document.getElementById('tv_chart').innerHTML='<div style="color:#fff;text-align:center;padding:40px 16px;line-height:2">تعذر تحميل الرسم اللحظي دلوقتي.<br><a style="color:#f2c94c" href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener">افتح مؤشر الذهب XAU/USD على TradingView ↗</a></div>';
 }
 </script>
+<div class="panel chartPanel">
+<div class="head"><h2>مؤشر الشراء / البيع</h2><span class="livePill"><span class="dot"></span>تحليل لحظي</span></div>
+<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
+{"interval":"1h","width":"100%","isTransparent":false,"height":450,"symbol":"OANDA:XAUUSD","showIntervalTabs":true,"displayMode":"single","locale":"ar","colorTheme":"dark"}
+</script></div>
+<div class="cnote" style="text-align:right">ده تحليل فني لحظي من TradingView لذهب/دولار (XAU/USD)، مبني على متوسطات متحركة ومؤشرات زي RSI وMACD، وبيقول اتجاه السوق دلوقتي: بيع قوي / بيع / محايد / شراء / شراء قوي. بدّل الإطار الزمني (دقيقة / ساعة / يوم / أسبوع / شهر) وهتلاقي الإشارة بتتغير حسب الفترة.<br><b style="color:#f2c94c">خد بالك:</b> دي إشارة اتجاه لحظية، مش ضمان ولا نصيحة مالية ملزمة، والسوق ممكن يعكس فجأة مع الأخبار. القرار والمسؤولية عليك، ولو هتشتري ذهب فعلي راعي المصنعية والفرق بين سعر الشراء وسعر البيع.</div>
+</div>
 <button id="btn">تحديث السعر دلوقتي</button>
 <a class="sbaik" href="https://sbaik.sa/أسعار-الذهب/page-236935306" target="_blank" rel="noopener">المصدر: سبائك — قارن الأسعار من موقعهم ↗</a>
 <div class="foot" id="foot">بيتحدث أوتوماتيك كل 10 ثواني<br>سعر خام من غير مصنعية المحلات</div>
