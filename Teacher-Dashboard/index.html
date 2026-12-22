@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#7C4DFF">
+<meta name="theme-color" content="#2B6CF5">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -378,5 +378,47 @@ connectAll();
 applyLang();
 setInterval(render,1000);   // ago/offline ticking; live updates arrive by MQTT push
 </script>
+<!-- dashboard-colorful-style -->
+<style id="dashboard-colorful">
+body{background:#2B6CF5!important;background-image:radial-gradient(circle at 8% 12%,rgba(251,188,4,.55) 0 70px,transparent 71px),radial-gradient(circle at 92% 8%,rgba(234,67,53,.5) 0 56px,transparent 57px),radial-gradient(circle at 96% 78%,rgba(52,168,83,.5) 0 84px,transparent 85px),radial-gradient(circle at 4% 88%,rgba(255,255,255,.28) 0 60px,transparent 61px),linear-gradient(180deg,#2B6CF5,#1B4FCE)!important;background-attachment:fixed!important}
+body::before{display:none!important}
+main{background:#fff;border-radius:34px;padding:24px 20px 28px;box-shadow:0 24px 50px rgba(10,30,80,.35)}
+.badge{background:linear-gradient(90deg,#4285F4 0 25%,#EA4335 25% 50%,#F9AB00 50% 75%,#34A853 75%)!important;box-shadow:0 6px 16px rgba(27,47,74,.22)}
+h1{font-size:34px;background:linear-gradient(90deg,#4285F4,#EA4335 38%,#F9AB00 68%,#34A853);-webkit-background-clip:text;background-clip:text;color:transparent}
+.langbtn{border:3px solid #4285F4!important;color:#174EA6!important;box-shadow:0 5px 0 #4285F4!important}
+.langbtn b{color:#EA4335!important}
+.tabs .tabbtn{color:#fff!important;box-shadow:0 5px 0 rgba(27,47,74,.28)!important;opacity:.55;transition:opacity .15s,transform .15s}
+.tabs .tabbtn:nth-child(1){background:#7C4DFF!important}
+.tabs .tabbtn:nth-child(2){background:#4285F4!important}
+.tabs .tabbtn:nth-child(3){background:#E83E8C!important}
+.tabs .tabbtn:nth-child(4){background:#F9AB00!important}
+.tabs .tabbtn:nth-child(5){background:#34A853!important}
+.tabs .tabbtn.active{opacity:1;transform:scale(1.06);outline:3px solid #1B2F4A}
+.conn{border:3px solid #34A853!important;border-radius:999px!important;background:#E6F4EA!important}
+.dot.on{background:#34A853!important;box-shadow:0 0 0 5px rgba(52,168,83,.25)!important}
+.dot.off{background:#EA4335!important}
+.counter{color:#fff!important;border-radius:22px!important;box-shadow:0 7px 0 rgba(27,47,74,.25)!important}
+.counter span{color:#fff!important}
+.counters .counter:nth-child(1){background:#34A853!important}
+.counters .counter:nth-child(2){background:#F9AB00!important}
+.counters .counter:nth-child(3){background:#4285F4!important}
+.card{border:3px solid #E8F0FE!important;border-radius:24px!important;box-shadow:0 10px 24px rgba(27,47,74,.14)!important}
+.card.flash{border-color:#FBBC04!important;background:#FFF8E1!important}
+.pill.solving{background:#34A853!important;color:#fff!important}
+.pill.finished{background:#4285F4!important;color:#fff!important}
+.pill.entered{background:#FBBC04!important;color:#5F4300!important}
+.pill.offline{background:#EA4335!important;color:#fff!important}
+.gbadge{background:#FCE7F3!important;color:#9D174D!important;border:2px solid #E83E8C}
+.gbadge.boys{background:#E8F0FE!important;color:#174EA6!important;border-color:#4285F4}
+.bar{background:#E8F0FE!important;height:14px!important}
+.bar i{background:linear-gradient(90deg,#4285F4,#34A853)!important}
+.empty{border:3px dashed #4285F4!important;background:#F4F8FF!important;border-radius:24px!important}
+.fin{border:3px solid #C8EFD3!important;background:#F2FBF5!important;border-radius:20px!important}
+.fin .score{color:#137333!important}
+#printBtn{background:#34A853!important;box-shadow:0 6px 0 #137333!important;color:#fff!important}
+button.clean{background:#FBBC04!important;color:#5F4300!important;box-shadow:0 6px 0 #B06000!important}
+h2{color:#174EA6}
+@media print{main{background:#fff!important;box-shadow:none!important;padding:0!important;border-radius:0!important}h1{color:#111!important;-webkit-text-fill-color:#111}}
+</style>
 </body>
 </html>
