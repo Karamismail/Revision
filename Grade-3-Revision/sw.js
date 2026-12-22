@@ -1,5 +1,5 @@
-// Grade 3 Revision offline service worker — v3
-const CACHE = "grade-3-revision-v3";
+// Grade 3 Revision offline service worker — v4
+const CACHE = "grade-3-revision-v4";
 const ASSETS = ["./", "./index.html"];
 
 self.addEventListener("install", (event) => {
