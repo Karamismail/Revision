@@ -407,12 +407,12 @@ function renderWardrobe(){
   const stars=totalStars(),sel=myProfile().outfit;
   $("wardrobeSub").textContent="25 outfits — you have ⭐ "+stars+". Earn stars to unlock more!";
   $("outfitGrid").innerHTML=OUTFITS.map((img,i)=>{
-    const need=i,locked=stars<need;
+    const need=Math.round(i*0.6),locked=stars<need;
     return '<button class="outfit'+(i===sel?" sel":"")+(locked?" locked":"")+'" data-i="'+i+'" type="button"><img src="'+img+'" alt="Outfit '+(i+1)+'">'+(locked?'<span class="lock">🔒 ⭐'+need+"</span>":"")+"</button>";
   }).join("");
   document.querySelectorAll(".outfit").forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i;
-    if(totalStars()<i){$("wardrobeSpeech").textContent="You need ⭐ "+i+" stars for this outfit! Keep playing! 💪";return;}
+    if(totalStars()<Math.round(i*0.6)){$("wardrobeSpeech").textContent="You need ⭐ "+Math.round(i*0.6)+" stars for this outfit! Keep playing! 💪";return;}
     saveProfile(p=>{p.outfit=i;});
     renderWardrobe();
     setMascot($("wardrobeMascot"),$("wardrobeSpeech"),"greeting","I love this outfit! 👗✨","anim-jump");
