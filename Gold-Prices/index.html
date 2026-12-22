@@ -30,6 +30,14 @@ button{display:block;width:100%;margin-top:16px;padding:13px;border:0;border-rad
 button:active{transform:scale(.99)}
 .sbaik{display:block;text-align:center;margin-top:12px;padding:12px;border:1.5px solid #d8c690;border-radius:14px;background:#fff;color:#8a6d1f;font-size:15px;font-weight:700;text-decoration:none}
 .foot{text-align:center;color:#8a8f9d;font-size:12.5px;margin-top:16px;line-height:1.9}
+.chartPanel{margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{width:auto;flex:1;margin:0;padding:8px 4px;font-size:14px;background:#f3ecd9;color:#6b5a26;border:1px solid #e7dfc9}
+.tabs button.on{background:linear-gradient(90deg,#d9a521,#f2c94c);color:#241a08;border-color:#d9a521}
+#chart{width:100%;height:180px;display:block}
+.cstats{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:#5b6070;margin-top:8px;flex-wrap:wrap}
+.cstats b{direction:ltr;display:inline-block;color:#141b3d}
+.cnote{text-align:center;color:#8a8f9d;font-size:12px;margin-top:6px}
 @media(max-width:420px){h1{font-size:25px}.price{font-size:27px}.k{font-size:16px}.head h2{font-size:19px}}
 </style>
 </head>
@@ -49,6 +57,15 @@ button:active{transform:scale(.99)}
 </div>
 <div class="ozline">الأونصة: <b id="oz">—</b> ريال · عالميًا <b id="ozUsd">—</b></div>
 <div class="sub" id="upd">جاري جلب السعر اللحظي…</div>
+</div>
+<div class="panel chartPanel">
+<div class="head"><h2>مؤشر سعر جرام 24</h2></div>
+<div class="tabs" id="tabs">
+<button data-tf="sec">ثانية</button><button data-tf="min">دقيقة</button><button data-tf="hour">ساعة</button><button data-tf="day" class="on">يوم</button><button data-tf="month">شهر</button><button data-tf="year">سنة</button>
+</div>
+<canvas id="chart" width="600" height="180"></canvas>
+<div class="cstats"><span>التغير: <b id="cPct">—</b></span><span>أعلى: <b id="cMax">—</b></span><span>أدنى: <b id="cMin">—</b></span><span>الحالي: <b id="cNow">—</b></span></div>
+<div class="cnote" id="cNote"></div>
 </div>
 <button id="btn">تحديث السعر دلوقتي</button>
 <a class="sbaik" href="https://sbaik.sa/أسعار-الذهب/page-236935306" target="_blank" rel="noopener">المصدر: سبائك — قارن الأسعار من موقعهم ↗</a>
@@ -111,6 +128,7 @@ async function load(){
  }
  if(got){
   if(sessionBase===null)sessionBase=got.ozSar;
+  recordSample(got.ozSar);
   const gram24=got.ozSar/31.1034768;
   const vals={g24:gram24,g22:gram24*22/24,g21:gram24*21/24,g18:gram24*18/24};
   for(const id in vals)document.getElementById(id).textContent=f(vals[id]);
@@ -131,6 +149,84 @@ async function load(){
  left=10;
 }
 document.getElementById('btn').onclick=load;
+
+// ===== المؤشر =====
+let curTF='day',histCache=null,lastOz=null;
+function getSamples(){try{return JSON.parse(localStorage.getItem('goldSamples')||'[]')}catch(e){return[]}}
+function recordSample(oz){
+ lastOz=oz;
+ let a=getSamples();const now=Date.now();
+ if(!a.length||now-a[a.length-1].t>=5000)a.push({t:now,oz:oz});
+ a=a.filter(x=>now-x.t<48*3600*1000).slice(-3000);
+ try{localStorage.setItem('goldSamples',JSON.stringify(a))}catch(e){}
+ drawChart();
+}
+async function fetchDayOz(ds){
+ const r=await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@'+ds+'/v1/currencies/xau.json');
+ if(!r.ok)throw new Error(r.status);
+ const j=await r.json();return j.xau.sar;
+}
+async function loadHistory(){
+ const today=new Date().toISOString().slice(0,10),key='goldHist:'+today;
+ try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c){histCache=c;return;}}catch(e){}
+ const mkDates=(n,step)=>{const out=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i*step);out.push(d.toISOString().slice(0,10));}return out;};
+ const grab=async dates=>{const res=await Promise.all(dates.map(async ds=>{try{return{t:Date.parse(ds),oz:await fetchDayOz(ds)}}catch(e){return null}}));return res.filter(Boolean);};
+ const month=await grab(mkDates(30,1));
+ const year=await grab(mkDates(25,15));
+ histCache={month:month,year:year};
+ try{localStorage.setItem(key,JSON.stringify(histCache))}catch(e){}
+}
+function seriesFor(tf){
+ const now=Date.now(),samples=getSamples();
+ const win=ms=>samples.filter(x=>now-x.t<=ms);
+ if(tf==='sec')return{pts:win(120*1000),note:'آخر دقيقتين، عينة كل 10 ثواني من فتح الصفحة (ومحفوظة على جهازك)'};
+ if(tf==='min')return{pts:win(60*60*1000),note:'آخر ساعة من عينات الجهاز أثناء فتح الصفحة'};
+ if(tf==='hour')return{pts:win(24*3600*1000),note:'آخر 24 ساعة من عينات محفوظة على جهازك'};
+ if(tf==='day'){
+  let pts=win(24*3600*1000);
+  if(refOzSar)pts=[{t:now-24*3600*1000,oz:refOzSar}].concat(pts);
+  return{pts:pts,note:'حركة اليوم من عينات الجهاز، والبداية سعر أمس المرجعي'};
+ }
+ if(tf==='month')return{pts:(histCache?histCache.month:[]).concat(lastOz?[{t:now,oz:lastOz}]:[]),note:'آخر 30 يوم، نقاط يومية + السعر الحالي'};
+ return{pts:(histCache?histCache.year:[]).concat(lastOz?[{t:now,oz:lastOz}]:[]),note:'آخر سنة تقريبًا، نقطة كل 15 يوم + السعر الحالي'};
+}
+function drawChart(){
+ const cv=document.getElementById('chart');if(!cv)return;
+ const{pts,note}=seriesFor(curTF);
+ document.getElementById('cNote').textContent=note;
+ const g=pts.map(p=>({t:p.t,v:p.oz/31.1034768}));
+ const ctx=cv.getContext('2d');const W=cv.width,H=cv.height,pad=14;
+ ctx.clearRect(0,0,W,H);
+ if(g.length<2){
+  ctx.fillStyle='#8a8f9d';ctx.font='15px system-ui';ctx.textAlign='center';
+  ctx.fillText('لسه بنجمع بيانات… سيب الصفحة مفتوحة شوية',W/2,H/2);
+  ['cPct','cMax','cMin'].forEach(id=>document.getElementById(id).textContent='—');
+  document.getElementById('cNow').textContent=lastOz?f(lastOz/31.1034768):'—';
+  return;
+ }
+ const vs=g.map(x=>x.v),mn=Math.min(...vs),mx=Math.max(...vs),rg=(mx-mn)||1;
+ const t0=g[0].t,t1=g[g.length-1].t,tr=(t1-t0)||1;
+ const X=t=>pad+(t-t0)/tr*(W-2*pad),Y=v=>H-pad-(v-mn)/rg*(H-2*pad);
+ const up=vs[vs.length-1]>=vs[0],col=up?'#1d9d5f':'#c0392b';
+ ctx.beginPath();g.forEach((p,i)=>i?ctx.lineTo(X(p.t),Y(p.v)):ctx.moveTo(X(p.t),Y(p.v)));
+ ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.stroke();
+ ctx.lineTo(X(t1),H-pad);ctx.lineTo(X(t0),H-pad);ctx.closePath();
+ ctx.fillStyle=up?'rgba(29,157,95,.12)':'rgba(192,57,43,.12)';ctx.fill();
+ const pct=(vs[vs.length-1]-vs[0])/vs[0]*100;
+ const pctEl=document.getElementById('cPct');
+ pctEl.textContent=(pct>0?'▲ +':pct<0?'▼ ':'')+pct.toFixed(2)+'%';pctEl.style.color=col;
+ document.getElementById('cMax').textContent=f(mx);
+ document.getElementById('cMin').textContent=f(mn);
+ document.getElementById('cNow').textContent=f(vs[vs.length-1]);
+}
+document.getElementById('tabs').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-tf]');if(!b)return;
+ curTF=b.dataset.tf;
+ document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ if(curTF==='month'||curTF==='year')loadHistory().then(drawChart);else drawChart();
+});
+loadHistory().then(drawChart);
+
 loadReference().then(load);
 setInterval(()=>{
  left--;
