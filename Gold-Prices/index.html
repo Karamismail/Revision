@@ -3,44 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أسعار الذهب في السعودية</title>
+<title>أسعار الذهب اليوم في السعودية</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#14100a,#241a08 55%,#14100a);color:#f5ead2;min-height:100vh;padding:20px 14px 30px}
-.wrap{max-width:560px;margin:0 auto}
-h1{text-align:center;font-size:28px;color:#f2c94c;text-shadow:0 2px 14px rgba(242,201,76,.35)}
-.sub{text-align:center;color:#cbbd97;font-size:14px;margin:8px 0 20px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-inline-end:6px;animation:p 1.2s infinite}
-@keyframes p{50%{opacity:.25}}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#faf9f6;color:#1c2340;min-height:100vh;padding:22px 14px 30px}
+.wrap{max-width:640px;margin:0 auto}
+h1{text-align:center;font-size:30px;font-weight:800;color:#232323;margin-bottom:18px}
+.panel{background:#fff;border:1.5px solid #d8c690;border-radius:22px;padding:18px 16px 16px;box-shadow:0 6px 22px rgba(120,95,30,.08)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.head h2{font-size:22px;font-weight:800}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#e8f6ee;color:#177245;border-radius:999px;padding:6px 16px;font-size:15px;font-weight:700;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#1d9d5f;animation:p 1.2s infinite}
+@keyframes p{50%{opacity:.3}}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:linear-gradient(180deg,rgba(255,215,120,.10),rgba(255,215,120,.04));border:1px solid rgba(242,201,76,.35);border-radius:18px;padding:18px 10px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.card.big{grid-column:1/-1;padding:22px 10px}
-.k{font-size:15px;color:#e6d5a8}
-.v{font-size:34px;font-weight:800;color:#ffd75e;margin:6px 0 2px;transition:color .3s;direction:ltr}
-.big .v{font-size:42px}
-.u{font-size:13px;color:#b8a67c}
-.foot{text-align:center;color:#a8936a;font-size:12.5px;margin-top:18px;line-height:1.9}
-button{display:block;width:100%;margin-top:16px;padding:13px;border:0;border-radius:14px;background:linear-gradient(90deg,#d9a521,#f2c94c);color:#241a08;font-size:16px;font-weight:800;cursor:pointer}
+.card{background:#fff;border:1px solid #e7dfc9;border-radius:18px;padding:18px 10px 14px;text-align:center}
+.k{font-size:18px;font-weight:700;color:#232323}
+.k a{color:#8a6d1f}
+.price{margin:10px 0 6px;direction:ltr;font-size:34px;font-weight:800;color:#141b3d;white-space:nowrap}
+.price .sar{font-size:20px;color:#8a6d1f;font-weight:700;margin-inline-end:4px}
+.chg{direction:ltr;font-size:16px;font-weight:700;min-height:20px}
+.chg.down{color:#c0392b}.chg.up{color:#1d9d5f}.chg.flat{color:#8a8a8a}
+.ozline{text-align:center;color:#5b6070;font-size:14.5px;margin-top:14px}
+.ozline b{direction:ltr;display:inline-block;color:#141b3d}
+.sub{text-align:center;color:#6b6f7d;font-size:13.5px;margin-top:10px;line-height:1.8}
+button{display:block;width:100%;margin-top:16px;padding:13px;border:0;border-radius:14px;background:linear-gradient(90deg,#d9a521,#f2c94c);color:#241a08;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
 button:active{transform:scale(.99)}
+.sbaik{display:block;text-align:center;margin-top:12px;padding:12px;border:1.5px solid #d8c690;border-radius:14px;background:#fff;color:#8a6d1f;font-size:15px;font-weight:700;text-decoration:none}
+.foot{text-align:center;color:#8a8f9d;font-size:12.5px;margin-top:16px;line-height:1.9}
+@media(max-width:420px){h1{font-size:25px}.price{font-size:27px}.k{font-size:16px}.head h2{font-size:19px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>🥇 أسعار الذهب في السعودية</h1>
-<div class="sub"><span class="dot"></span><span id="upd">جاري جلب السعر اللحظي…</span></div>
+<h1>أسعار الذهب اليوم في السعودية</h1>
+<div class="panel">
+<div class="head">
+<h2>سعر الذهب حسب العيار</h2>
+<span class="pill"><span class="dot"></span><span id="pillTxt">جاري التحديث</span></span>
+</div>
 <div class="grid">
-<div class="card big"><div class="k">جرام الذهب عيار 24</div><div class="v" id="g24">—</div><div class="u">ريال سعودي</div></div>
-<div class="card"><div class="k">جرام عيار 22</div><div class="v" id="g22">—</div><div class="u">ريال</div></div>
-<div class="card"><div class="k">جرام عيار 21</div><div class="v" id="g21">—</div><div class="u">ريال</div></div>
-<div class="card"><div class="k">جرام عيار 18</div><div class="v" id="g18">—</div><div class="u">ريال</div></div>
-<div class="card"><div class="k">الأونصة</div><div class="v" id="oz">—</div><div class="u">ريال</div></div>
+<div class="card"><div class="k"><a>جرام الذهب عيار 24</a></div><div class="price"><span class="sar">﷼</span><span id="g24">—</span></div><div class="chg" id="c24"></div></div>
+<div class="card"><div class="k">جرام الذهب عيار 22</div><div class="price"><span class="sar">﷼</span><span id="g22">—</span></div><div class="chg" id="c22"></div></div>
+<div class="card"><div class="k">جرام الذهب عيار 21</div><div class="price"><span class="sar">﷼</span><span id="g21">—</span></div><div class="chg" id="c21"></div></div>
+<div class="card"><div class="k">جرام الذهب عيار 18</div><div class="price"><span class="sar">﷼</span><span id="g18">—</span></div><div class="chg" id="c18"></div></div>
+</div>
+<div class="ozline">الأونصة: <b id="oz">—</b> ريال · عالميًا <b id="ozUsd">—</b></div>
+<div class="sub" id="upd">جاري جلب السعر اللحظي…</div>
 </div>
 <button id="btn">تحديث السعر دلوقتي</button>
-<a href="https://sbaik.sa/أسعار-الذهب/page-236935306" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:12px;padding:12px;border:1px solid rgba(242,201,76,.5);border-radius:14px;color:#f2c94c;font-size:15px;font-weight:700;text-decoration:none">المصدر: سبائك — قارن الأسعار من موقعهم ↗</a>
-<div class="foot" id="foot">بيتحدث أوتوماتيك كل 10 ثواني<br>سعر خام عالمي × 3.75 ريال للدولار · من غير مصنعية المحلات</div>
+<a class="sbaik" href="https://sbaik.sa/أسعار-الذهب/page-236935306" target="_blank" rel="noopener">المصدر: سبائك — قارن الأسعار من موقعهم ↗</a>
+<div class="foot" id="foot">بيتحدث أوتوماتيك كل 10 ثواني<br>سعر خام من غير مصنعية المحلات</div>
 </div>
 <script>
-let prev=null,left=10;
+let left=10,sessionBase=null,refOzSar=null,refLabel='';
 const f=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const SOURCES=[
  {name:'المصدر اللحظي (gold-api)',url:'https://api.gold-api.com/price/XAU',live:true,
@@ -57,36 +72,70 @@ async function fetchSource(s){
  if(!p.ozSar||!isFinite(p.ozSar))throw new Error('bad price');
  return p;
 }
+// مرجع أمس لحساب نسبة التغير اليومية
+async function loadReference(){
+ const today=new Date();const key='goldRef:'+today.toISOString().slice(0,10);
+ try{
+  const cached=JSON.parse(localStorage.getItem(key)||'null');
+  if(cached&&cached.ozSar){refOzSar=cached.ozSar;refLabel='مقارنة بسعر أمس ('+cached.date+')';return;}
+ }catch(e){}
+ for(let back=1;back<=3&&!refOzSar;back++){
+  const d=new Date(today);d.setDate(d.getDate()-back);
+  const ds=d.toISOString().slice(0,10);
+  try{
+   const r=await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@'+ds+'/v1/currencies/xau.json');
+   if(!r.ok)continue;
+   const j=await r.json();
+   if(j.xau&&j.xau.sar){
+    refOzSar=j.xau.sar;refLabel='مقارنة بسعر أمس ('+ds+')';
+    try{localStorage.setItem(key,JSON.stringify({ozSar:refOzSar,date:ds}));}catch(e){}
+   }
+  }catch(e){}
+ }
+}
+function showChange(ozSar){
+ const base=refOzSar||sessionBase;
+ const ids=['c24','c22','c21','c18'];
+ if(!base){ids.forEach(id=>document.getElementById(id).textContent='');return '';}
+ const pct=(ozSar-base)/base*100;
+ const arrow=pct>0.005?'▲':pct<-0.005?'▼':'■';
+ const cls=pct>0.005?'up':pct<-0.005?'down':'flat';
+ const txt=arrow+' '+(pct>0?'+':'')+pct.toFixed(2)+'%';
+ ids.forEach(id=>{const el=document.getElementById(id);el.textContent=txt;el.className='chg '+cls;});
+ return refOzSar?refLabel:'نسبة التغير من أول فتح الصفحة';
+}
 async function load(){
  let got=null,src=null;
  for(const s of SOURCES){
   try{got=await fetchSource(s);src=s;break;}catch(e){/* جرّب المصدر اللي بعده */}
  }
  if(got){
+  if(sessionBase===null)sessionBase=got.ozSar;
   const gram24=got.ozSar/31.1034768;
-  const vals={g24:gram24,g22:gram24*22/24,g21:gram24*21/24,g18:gram24*18/24,oz:got.ozSar};
+  const vals={g24:gram24,g22:gram24*22/24,g21:gram24*21/24,g18:gram24*18/24};
   for(const id in vals)document.getElementById(id).textContent=f(vals[id]);
-  const arrow=prev===null?'':(got.ozSar>prev?' ▲':got.ozSar<prev?' ▼':'');
-  const col=prev===null?'#ffd75e':(got.ozSar>prev?'#4ade80':got.ozSar<prev?'#f87171':'#ffd75e');
-  document.querySelectorAll('.v').forEach(el=>el.style.color=col);
-  prev=got.ozSar;
+  document.getElementById('oz').textContent=f(got.ozSar);
+  document.getElementById('ozUsd').textContent='$'+f(got.ozUsd);
+  const chgNote=showChange(got.ozSar);
+  document.getElementById('pillTxt').textContent='محدّث';
   if(src.live){
    const t=got.when.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-   document.getElementById('upd').textContent='مباشر · آخر تحديث '+t+' · الأونصة عالميًا $'+f(got.ozUsd)+arrow+' · المصدر: '+src.name;
+   document.getElementById('upd').textContent='مباشر · آخر تحديث '+t+' · المصدر: '+src.name+(chgNote?' · '+chgNote:'');
   }else{
-   document.getElementById('upd').textContent='سعر بتاريخ '+got.date+' · الأونصة عالميًا $'+f(got.ozUsd)+arrow+' · المصدر: '+src.name+' (بيتحدث يوميًا)';
+   document.getElementById('upd').textContent='سعر بتاريخ '+got.date+' · المصدر: '+src.name+' (بيتحدث يوميًا)'+(chgNote?' · '+chgNote:'');
   }
  }else{
+  document.getElementById('pillTxt').textContent='انقطع الاتصال';
   document.getElementById('upd').textContent='انقطع الاتصال، بحاول تاني أوتوماتيك…';
  }
  left=10;
 }
 document.getElementById('btn').onclick=load;
-load();
+loadReference().then(load);
 setInterval(()=>{
  left--;
  if(left<=0)load();
- document.getElementById('foot').innerHTML='بيتحدث أوتوماتيك كل 10 ثواني · التحديث الجاي بعد '+left+' ثواني<br>سعر خام عالمي × 3.75 ريال للدولار · من غير مصنعية المحلات';
+ document.getElementById('foot').innerHTML='بيتحدث أوتوماتيك كل 10 ثواني · التحديث الجاي بعد '+left+' ثواني<br>سعر خام من غير مصنعية المحلات';
 },1000);
 </script>
 </body>
