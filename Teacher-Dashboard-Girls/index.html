@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E83E8C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="متابعة البنات">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>متابعة البنات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;color:#1B2F4A;padding:20px 14px 44px;
+ font-family:ui-rounded,"SF Pro Rounded","Baloo 2",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ background:#2B6CF5}
+body::before{content:"";position:fixed;inset:0;background-size:34px 34px;pointer-events:none}
+main{position:relative;max-width:680px;margin:0 auto}
+.badge{display:inline-block;color:#fff;font-weight:800;letter-spacing:.06em;font-size:13px;padding:8px 16px;border-radius:999px;background:#4285F4}
+h1{font-size:32px;margin:14px 0 4px}
+.sub{color:#52667E;margin:0 0 14px;font-size:15px;line-height:1.7}
+.conn{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(255,255,255,.92);border-radius:16px;padding:10px 14px;box-shadow:0 8px 24px rgba(27,47,74,.12);font-weight:700;font-size:14px}
+.dot{width:11px;height:11px;border-radius:50%;background:#CBD5E1;display:inline-block;vertical-align:middle}
+.dot.on{background:#16A34A;box-shadow:0 0 0 4px rgba(22,163,74,.18)}
+.dot.off{background:#DC2626}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.counter{background:rgba(255,255,255,.95);border-radius:18px;padding:14px 8px;text-align:center;box-shadow:0 8px 24px rgba(27,47,74,.12)}
+.counter b{display:block;font-size:30px;line-height:1.1}
+.counter span{color:#52667E;font-weight:700;font-size:14px}
+.card{background:rgba(255,255,255,.96);border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 10px 28px rgba(27,47,74,.13);border:2px solid transparent;transition:border-color .4s,transform .4s}
+.card.flash{border-color:#F59E0B;transform:scale(1.015)}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.name{font-size:21px;font-weight:900;word-break:break-word}
+.pill{font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.pill.solving{background:#DCFCE7;color:#166534}
+.pill.finished{background:#DBEAFE;color:#1D4ED8}
+.pill.entered{background:#FEF3C7;color:#92400E}
+.pill.offline{background:#F1F5F9;color:#64748B}
+.meta{color:#52667E;font-size:14px;margin-top:6px;line-height:1.8}
+.bar{height:12px;background:#E5EAF3;border-radius:999px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;border-radius:999px;background:#4285F4;transition:width .5s}
+.empty{background:rgba(255,255,255,.92);border-radius:20px;padding:26px 18px;text-align:center;color:#52667E;box-shadow:0 8px 24px rgba(27,47,74,.12);line-height:1.9}
+h2{margin:24px 0 6px;font-size:21px}
+.fin{background:rgba(255,255,255,.95);border-radius:16px;padding:12px 16px;margin:8px 0;box-shadow:0 6px 18px rgba(27,47,74,.10);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.fin .score{color:#1D4ED8;font-weight:900}
+button.clean{border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;background:#EEF3FF;color:#1B2F4A;cursor:pointer;margin-top:16px}
+.note{color:#52667E;font-size:13px;line-height:1.9;margin-top:14px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.langbtn,.tabbtn{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;background:rgba(255,255,255,.95);color:#1B2F4A;cursor:pointer;box-shadow:0 6px 18px rgba(27,47,74,.12)}
+.langbtn b{color:#7C4DFF}
+.tabs{display:flex;gap:8px;margin:14px 0 2px;flex-wrap:wrap}
+.tabbtn.active{background:#4285F4;color:#fff}
+.gbadge{font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;background:#FCE7F3;color:#9D174D}
+.gbadge.boys{background:#DBEAFE;color:#1D4ED8}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.actions button{border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer}
+#printBtn{background:#4285F4;color:#fff}
+#printReport{display:none}
+@media print{
+  body{background:#fff;padding:0}
+  body::before{display:none}
+  main>*{display:none!important}
+  #printReport{display:block!important;color:#111}
+  #printReport h1{font-size:22px;margin:0 0 4px}
+  #printReport .pmeta{color:#444;font-size:13px;margin-bottom:12px}
+  #printReport table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0 18px}
+  #printReport th,#printReport td{border:1px solid #bbb;padding:6px 8px;text-align:start}
+  #printReport th{background:#eee}
+  #printReport h2{font-size:16px;margin:16px 0 4px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="topbar"><span class="badge">GIRLS · LIVE 👧</span>
+<button class="langbtn" id="langBtn" type="button"></button></div>
+<h1 id="title">👩‍🏫 متابعة البنات</h1>
+<p class="sub" id="subtitle"></p>
+<div class="tabs" id="filterTabs">
+  <button class="tabbtn" data-filter="all" type="button"></button>
+  <button class="tabbtn" data-filter="g4girls" type="button"></button>
+  <button class="tabbtn" data-filter="g4english" type="button"></button>
+</div>
+
+<div class="conn">
+  <span id="connDot" class="dot"></span>
+  <span id="connText"></span>
+  <span id="connDetail" style="color:#52667E;font-weight:600"></span>
+</div>
+
+<div class="counters">
+  <div class="counter"><b id="cSolving">0</b><span id="lblSolving"></span></div>
+  <div class="counter"><b id="cEntered">0</b><span id="lblEntered"></span></div>
+  <div class="counter"><b id="cFinished">0</b><span id="lblFinished"></span></div>
+</div>
+
+<div id="cards"></div>
+<div id="empty" class="empty"></div>
+
+<h2 id="finTitle"></h2>
+<div id="finishedList"></div>
+<div id="finishedEmpty" class="empty" style="padding:16px"></div>
+
+
+
+
+<div class="actions"><button id="printBtn" type="button"></button></div>
+<p class="note" id="note"></p>
+<div id="printReport"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+"use strict";
+const TOPIC = "karam-g4rev-dcc78d435d666af1b0076885";
+const BROKERS = ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"];
+const OFFLINE_MS = 60000;
+const sessions = new Map();   // sessionId -> payload (latest by ts)
+const connState = [false, false];
+const clients = [];
+const flashed = new Set();
+let LANG = "ar";
+try{ const saved=localStorage.getItem("g4girlsdash:lang"); if(saved==="en"||saved==="ar")LANG=saved; }catch(e){}
+let FILTER = "all";
+try{ const f=localStorage.getItem("g4girlsdash:section")||localStorage.getItem("g4girlsdash:filter");
+  if(["all","g4girls","g4english"].includes(f))FILTER=f; }catch(e){}
+const STR={
+ar:{title:"👩‍🏫 متابعة البنات",subtitle:"مين دخلت اللعبة، ومين بتحل دلوقتي، ومين خلّصت ودرجتها — Grade 4 بنات وGrade 4 English بس، وبتتحدث لحظيًا لوحدها.",
+all:"👧 كل البنات",g4girls:"👧 Grade 4 بنات",g4english:"📖 Grade 4 إنجليزي",boysBadge:"👦 ولاد",girlsBadge:"👧 بنات",sectionBadge:{g4boys:"👦 Grade 4 ولاد",g4girls:"👧 Grade 4 بنات",g3boys:"👦 Grade 3 ولاد",mega:"🎓 Mega Goal 1",g4english:"📖 Grade 4 إنجليزي"},
+solvingC:"🟢 بيحلوا دلوقتي",enteredC:"⚪ دخلوا ومش بيحلوا",finishedC:"✅ خلّصوا النهاردة",
+empty:"لسه مفيش بنت ظاهرة.<br>أول ما بنت تفتح رابط اللعبة (GitHub) وتكتب اسمها، هتظهر هنا على طول.",
+finTitle:"🏁 اللي خلّصوا النهاردة",finEmpty:"مفيش حد خلّص النهاردة لسه.",
+clean:"🧹 مسح الجلسات القديمة المنقطعة",print:"🖨️ طباعة تقرير",
+note:"ملحوظة: اللوحة دي للبنات بس (Grade 4 بنات + Grade 4 English) وبتشوف اللي فاتحين <b>رابط GitHub</b> ومتصلين بالنت وكتبوا اسمهم. الدرجات النهائية باينة هنا، وتفاصيل الأخطاء والإجابات بتفضل عند مستر كرم. اللي انقطعت من أكتر من دقيقة بتظهر «خرج / انقطع». الرابط ده خاص بالمتابعة، ما تشاركيهوش مع الطالبات.",
+connecting:"جاري الاتصال…",live:"متصل — لايف 🟢",disconnected:"الاتصال مقطوع — بحاول أوصل تاني أوتوماتيك…",
+channels:(u,t)=>"("+u+" من "+t+" قنوات)",noLib:"مكتبة الاتصال ما اتحملتش — اعمل تحديث للصفحة",
+solving:"🟢 بيحل دلوقتي",finished:"✅ خلّص",entered:"⚪ دخل ومش بيحل",exited:"🔴 خرج",offline:"🔴 خرج / انقطع",
+train:"تدريب بنك الأخطاء",full:"الاختبار الكامل",
+reached:(q,t,d,c)=>"وصل للسؤال <b>"+q+"</b> من <b>"+t+"</b> · جاوب "+d+" · صح لحد دلوقتي: <b>"+c+"</b>",
+score:"الدرجة",started:"بدأ",lastSeen:"آخر ظهور",
+now:"دلوقتي",secAgo:n=>"من "+n+" ثانية",minAgo:n=>"من "+n+" دقيقة",hourAgo:n=>"من "+n+" ساعة",
+subjects:{"Language Arts G 4":"لغة إنجليزية G4","Science G 4":"علوم G4","Social Studies G 4":"دراسات اجتماعية G4","Language Arts G 3":"لغة إنجليزية G3","Science G 3":"علوم G3","Social Studies G 3":"دراسات اجتماعية G3","Mega Goal 1":"Mega Goal 1","English Revision 1":"مراجعة إنجليزي 1"},
+reportTitle:"تقرير متابعة البنات",reportDate:"تاريخ التقرير",reportFilter:"العرض",
+colName:"الاسم",colGroup:"القسم",colSubject:"المادة",colStatus:"الحالة",colProgress:"التقدم",colCorrect:"صح",colScore:"الدرجة",colStarted:"بدأ",colLast:"آخر ظهور",
+summary:(a,b,c)=>"بيحلوا دلوقتي: "+a+" · دخلوا ومش بيحلوا: "+b+" · خلّصوا النهاردة: "+c,
+noStudents:"مفيش طلاب في العرض ده."},
+en:{title:"👩‍🏫 Girls Live Dashboard",subtitle:"Who entered, who is solving now, and who finished with her score — Grade 4 Girls and Grade 4 English only, updating live.",
+all:"👧 All Girls",g4girls:"👧 Grade 4 Girls",g4english:"📖 Grade 4 English",boysBadge:"👦 Boys",girlsBadge:"👧 Girls",sectionBadge:{g4boys:"👦 Grade 4 Boys",g4girls:"👧 Grade 4 Girls",g3boys:"👦 Grade 3 Boys",mega:"🎓 Mega Goal 1",g4english:"📖 Grade 4 English"},
+solvingC:"🟢 Solving now",enteredC:"⚪ Entered, not solving",finishedC:"✅ Finished today",
+empty:"No student shown yet.<br>As soon as a student opens the game link (GitHub) and writes their name, they will appear here right away.",
+finTitle:"🏁 Finished today",finEmpty:"Nobody has finished today yet.",
+clean:"🧹 Clear old offline sessions",print:"🖨️ Print report",
+note:"Note: girls only (Grade 4 Girls + Grade 4 English), for students on the <b>GitHub game link</b>, online, with their name entered. Final scores show here; detailed mistakes and answers stay with Mr. Karam. Anyone offline for over a minute shows as Left / offline. Keep this link private — do not share it with students.",
+connecting:"Connecting…",live:"Connected — Live 🟢",disconnected:"Connection lost — reconnecting automatically…",
+channels:(u,t)=>"("+u+" of "+t+" channels)",noLib:"Connection library did not load — refresh the page",
+solving:"🟢 Solving now",finished:"✅ Finished",entered:"⚪ Entered, not solving",exited:"🔴 Left",offline:"🔴 Left / offline",
+train:"Mistake Bank training",full:"Full test",
+reached:(q,t,d,c)=>"On question <b>"+q+"</b> of <b>"+t+"</b> · answered "+d+" · correct so far: <b>"+c+"</b>",
+score:"Score",started:"Started",lastSeen:"Last seen",
+now:"just now",secAgo:n=>n+"s ago",minAgo:n=>n+"m ago",hourAgo:n=>n+"h ago",
+subjects:{"English Revision 1":"English Revision 1"},
+reportTitle:"Girls Progress Report",reportDate:"Report date",reportFilter:"View",
+colName:"Name",colGroup:"Section",colSubject:"Subject",colStatus:"Status",colProgress:"Progress",colCorrect:"Correct",colScore:"Score",colStarted:"Started",colLast:"Last seen",
+summary:(a,b,c)=>"Solving now: "+a+" · Entered not solving: "+b+" · Finished today: "+c,
+noStudents:"No students in this view."}
+};
+function T(){return STR[LANG];}
+function groupOf(p){return p.group==="girls"?"girls":"boys";}
+function sectionOf(p){
+  if(/mega/i.test(String(p.grade||"")+" "+String(p.subject||"")))return "mega";
+  const grade=String(p.grade||"")+" "+String(p.subject||"");
+  const isG3=/\bG\s*3\b|Grade\s*3/i.test(grade);
+  if(/english revision/i.test(grade))return "g4english";
+  if(groupOf(p)==="girls")return "g4girls";
+  return isG3?"g3boys":"g4boys";
+}
+function isGirls(p){var s=sectionOf(p);return s==="g4girls"||s==="g4english";}
+function inSection(p){return isGirls(p)&&(FILTER==="all"||sectionOf(p)===FILTER);}
+function sectionLabel(p){return T().sectionBadge[sectionOf(p)];}
+function subjectLabel(p){const s=p.subject||"";return T().subjects[s]||s;}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.documentElement.dir=(LANG==="ar"?"rtl":"ltr");
+  document.title=(LANG==="ar"?"متابعة البنات":"Girls Live Dashboard");
+  document.getElementById("langBtn").innerHTML=(LANG==="ar"?'<b>عربي</b> | English':'عربي | <b>English</b>');
+  document.getElementById("title").innerHTML=T().title.split(" ").map(function(w,i){var c=["#4285F4","#EA4335","#F9AB00","#34A853"][i%4];return '<span style="color:'+c+'">'+w.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</span>";}).join(" ");
+  document.getElementById("subtitle").textContent=T().subtitle;
+  document.querySelectorAll("#filterTabs .tabbtn").forEach(b=>{
+    b.textContent=T()[b.dataset.filter];
+    b.classList.toggle("active",b.dataset.filter===FILTER);
+  });
+  document.getElementById("lblSolving").textContent=T().solvingC;
+  document.getElementById("lblEntered").textContent=T().enteredC;
+  document.getElementById("lblFinished").textContent=T().finishedC;
+  document.getElementById("empty").innerHTML=T().empty;
+  document.getElementById("finTitle").textContent=T().finTitle;
+  document.getElementById("finishedEmpty").textContent=T().finEmpty;
+  
+  document.getElementById("printBtn").textContent=T().print;
+  document.getElementById("note").innerHTML=T().note;
+  renderConn(); render();
+}
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function isToday(ts){const d=new Date(ts),n=new Date();return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate();}
+function ago(ts){
+  const s=Math.max(0,Math.round((Date.now()-ts)/1000));
+  if(s<5)return T().now;
+  if(s<60)return T().secAgo(s);
+  const m=Math.round(s/60);
+  if(m<60)return T().minAgo(m);
+  return T().hourAgo(Math.round(m/60));
+}
+function timeStr(ts){try{return new Date(ts).toLocaleTimeString(LANG==="ar"?"ar-EG":"en-US",{hour:"numeric",minute:"2-digit"});}catch(e){return "";}}
+function statusOf(p){
+  if(Date.now()-p.ts>OFFLINE_MS && p.status!=="finished")return "offline";
+  return p.status;
+}
+const STATUS_UI={solving:"solving",finished:"finished",entered:"entered",exited:"offline",offline:"offline"};
+const ORDER={solving:0,entered:1,finished:2,exited:3,offline:4};
+
+function render(){
+  const now=Date.now();
+  const list=[...sessions.values()]
+    .filter(p=>p && p.name && now-p.ts<24*3600*1000 && inSection(p))
+    .sort((a,b)=>{
+      const oa=ORDER[statusOf(a)]??5, ob=ORDER[statusOf(b)]??5;
+      return oa-ob || b.ts-a.ts;
+    });
+  let solving=0,entered=0;
+  const finishedToday=list.filter(p=>p.status==="finished"&&isToday(p.ts));
+  const cardsHtml=list.map(p=>{
+    const st=statusOf(p);
+    if(st==="solving")solving++;
+    if(st==="entered")entered++;
+    const uiPill=STATUS_UI[st]||"entered";
+    const total=p.total||0, done=p.done||0;
+    const pct=total?Math.min(100,Math.round(done/total*100)):0;
+    const modeLabel=p.mode==="train"?T().train:(p.section&&p.section!=="Full Test"?p.section:T().full);
+    let meta=esc(subjectLabel(p))+" · "+modeLabel;
+    if(st==="solving"||st==="offline"&&p.done>0)
+      meta+="<br>"+T().reached(Math.min((p.q||done+1),total||p.q||0),total,done,(p.correct||0));
+    if(p.status==="finished")
+      meta+="<br>"+T().score+": <b>"+(p.score==null?"—":p.score)+" / "+total+"</b>"+
+        (total&&p.score!=null?" ("+Math.round(p.score/total*100)+"%)":"");
+    if(p.startedAt)meta+="<br>"+T().started+": "+timeStr(p.startedAt);
+    meta+="<br>"+T().lastSeen+": "+ago(p.ts);
+    return '<div class="card'+(flashed.has(p.sessionId)?" flash":"")+'" data-sid="'+esc(p.sessionId)+'">'+
+      '<div class="top"><span class="name">'+esc(p.name)+'</span>'+
+      '<span class="gbadge'+(groupOf(p)==="boys"?" boys":"")+'">'+sectionLabel(p)+'</span>'+
+      '<span class="pill '+uiPill+'">'+T()[st]+'</span></div>'+
+      '<div class="meta">'+meta+'</div>'+
+      (total?'<div class="bar"><i style="width:'+pct+'%"></i></div>':'')+
+      '</div>';
+  }).join("");
+  document.getElementById("cards").innerHTML=cardsHtml;
+  document.getElementById("empty").style.display=list.length?"none":"block";
+  document.getElementById("cSolving").textContent=solving;
+  document.getElementById("cEntered").textContent=entered;
+  document.getElementById("cFinished").textContent=finishedToday.length;
+  document.getElementById("finishedList").innerHTML=finishedToday
+    .sort((a,b)=>b.ts-a.ts)
+    .map(p=>'<div class="fin"><span>'+esc(p.name)+' · '+sectionLabel(p)+' · '+esc(subjectLabel(p))+(p.section&&p.section!=="Full Test"?' · '+esc(p.section):'')+'</span>'+
+      '<span class="score">'+(p.score==null?"—":p.score)+" / "+(p.total||"—")+'</span>'+
+      '<span style="color:#52667E">'+timeStr(p.ts)+'</span></div>').join("");
+  document.getElementById("finishedEmpty").style.display=finishedToday.length?"none":"block";
+}
+
+function renderConn(){
+  const up=connState.filter(Boolean).length;
+  const dot=document.getElementById("connDot");
+  const txt=document.getElementById("connText");
+  const det=document.getElementById("connDetail");
+  if(up>0){dot.className="dot on";txt.textContent=T().live;}
+  else{dot.className="dot off";txt.textContent=clients.length?T().disconnected:T().connecting;}
+  det.textContent=T().channels(up,BROKERS.length);
+}
+
+function onMessage(topic, payloadBuf){
+  try{
+    const text=payloadBuf.toString();
+    const sid=topic.split("/").pop();
+    if(!text){sessions.delete(sid);render();return;}
+    const p=JSON.parse(text);
+    if(!p||!p.sessionId||!p.name)return;
+    if(!isGirls(p))return; // girls-only dashboard: never store boys/Grade3/Mega
+    const prev=sessions.get(p.sessionId);
+    if(prev&&prev.ts>=p.ts)return;           // dedupe dual-broker copies
+    const isNew=!prev;
+    sessions.set(p.sessionId,p);
+    if(isNew&&Date.now()-p.ts<OFFLINE_MS){
+      flashed.add(p.sessionId);
+      setTimeout(()=>{flashed.delete(p.sessionId);render();},4000);
+    }
+    render();
+  }catch(e){}
+}
+
+function connectAll(){
+  if(!window.mqtt){
+    document.getElementById("connText").textContent=T().noLib;
+    return;
+  }
+  BROKERS.forEach((url,i)=>{
+    try{
+      const c=window.mqtt.connect(url,{
+        clientId:"g4girlsdash-"+Math.random().toString(36).slice(2,12)+"-"+i,
+        connectTimeout:8000, reconnectPeriod:3000, clean:true
+      });
+      clients.push(c);
+      c.on("connect",()=>{connState[i]=true;renderConn();c.subscribe(TOPIC+"/+",{qos:1});});
+      c.on("reconnect",()=>{connState[i]=false;renderConn();});
+      c.on("close",()=>{connState[i]=false;renderConn();});
+      c.on("offline",()=>{connState[i]=false;renderConn();});
+      c.on("error",()=>{connState[i]=false;renderConn();});
+      c.on("message",onMessage);
+    }catch(e){connState[i]=false;}
+  });
+  renderConn();
+}
+
+
+
+function buildPrintReport(){
+  const now=Date.now();
+  const list=[...sessions.values()]
+    .filter(p=>p && p.name && now-p.ts<24*3600*1000 && inSection(p))
+    .sort((a,b)=>(ORDER[statusOf(a)]??5)-(ORDER[statusOf(b)]??5)||b.ts-a.ts);
+  let solving=0,entered=0;
+  const finishedToday=list.filter(p=>p.status==="finished"&&isToday(p.ts));
+  list.forEach(p=>{const st=statusOf(p);if(st==="solving")solving++;if(st==="entered")entered++;});
+  const rows=list.map(p=>{
+    const st=statusOf(p), total=p.total||0, done=p.done||0;
+    return "<tr><td>"+esc(p.name)+"</td><td>"+sectionLabel(p)+"</td><td>"+
+      esc(subjectLabel(p))+"</td><td>"+T()[st]+"</td><td>"+(total?done+" / "+total:"—")+"</td><td>"+
+      (p.correct==null?"—":p.correct)+"</td><td>"+(p.status==="finished"&&p.score!=null?p.score+" / "+total:"—")+
+      "</td><td>"+(p.startedAt?timeStr(p.startedAt):"—")+"</td><td>"+ago(p.ts)+"</td></tr>";
+  }).join("");
+  const finRows=finishedToday.sort((a,b)=>b.ts-a.ts).map(p=>
+    "<tr><td>"+esc(p.name)+"</td><td>"+sectionLabel(p)+"</td><td>"+
+    esc(subjectLabel(p))+"</td><td>"+(p.score==null?"—":p.score)+" / "+(p.total||"—")+"</td><td>"+timeStr(p.ts)+"</td></tr>").join("");
+  const dt=new Date().toLocaleString(LANG==="ar"?"ar-EG":"en-US");
+  document.getElementById("printReport").innerHTML=
+    "<h1>"+T().reportTitle+"</h1>"+
+    '<div class="pmeta">'+T().reportDate+": "+esc(dt)+" · "+T().reportFilter+": "+T()[FILTER]+"<br>"+
+    T().summary(solving,entered,finishedToday.length)+"</div>"+
+    (list.length?("<table><thead><tr><th>"+T().colName+"</th><th>"+T().colGroup+"</th><th>"+T().colSubject+"</th><th>"+
+      T().colStatus+"</th><th>"+T().colProgress+"</th><th>"+T().colCorrect+"</th><th>"+T().colScore+"</th><th>"+
+      T().colStarted+"</th><th>"+T().colLast+"</th></tr></thead><tbody>"+rows+"</tbody></table>")
+      :"<p>"+T().noStudents+"</p>")+
+    "<h2>"+T().finTitle+"</h2>"+
+    (finishedToday.length?("<table><thead><tr><th>"+T().colName+"</th><th>"+T().colGroup+"</th><th>"+T().colSubject+
+      "</th><th>"+T().colScore+"</th><th>"+T().colLast+"</th></tr></thead><tbody>"+finRows+"</tbody></table>")
+      :"<p>"+T().finEmpty+"</p>");
+}
+document.getElementById("printBtn").onclick=()=>{buildPrintReport();window.print();};
+document.getElementById("langBtn").onclick=()=>{
+  LANG=(LANG==="ar"?"en":"ar");
+  try{localStorage.setItem("g4girlsdash:lang",LANG);}catch(e){}
+  applyLang();
+};
+document.querySelectorAll("#filterTabs .tabbtn").forEach(b=>{
+  b.onclick=()=>{FILTER=b.dataset.filter;
+    try{localStorage.setItem("g4girlsdash:section",FILTER);}catch(e){}
+    applyLang();};
+});
+
+connectAll();
+applyLang();
+setInterval(render,1000);   // ago/offline ticking; live updates arrive by MQTT push
+</script>
+<!-- dashboard-colorful-style -->
+<style id="dashboard-colorful">
+body{background:#2B6CF5!important;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><circle cx='8' cy='6' r='9' fill='%23FBBC04' fill-opacity='0.55'/><circle cx='94' cy='10' r='11' fill='%23EA4335' fill-opacity='0.5'/><circle cx='4' cy='72' r='8' fill='%234285F4' fill-opacity='0.65'/><circle cx='97' cy='82' r='12' fill='%2334A853' fill-opacity='0.55'/><circle cx='82' cy='46' r='6' fill='%23FFFFFF' fill-opacity='0.2'/></svg>")!important;background-size:100% 100%!important;background-attachment:fixed!important}
+body::before{display:none!important}
+main{background:#fff;border-radius:34px;padding:24px 20px 28px;box-shadow:0 24px 50px rgba(10,30,80,.35)}
+.badge{background:#4285F4!important;box-shadow:0 6px 16px rgba(27,47,74,.22)}
+h1{font-size:34px;color:#4285F4}
+.langbtn{border:3px solid #4285F4!important;color:#174EA6!important;box-shadow:0 5px 0 #4285F4!important}
+.langbtn b{color:#EA4335!important}
+.tabs .tabbtn{color:#fff!important;box-shadow:0 5px 0 rgba(27,47,74,.28)!important;opacity:.55;transition:opacity .15s,transform .15s}
+.tabs .tabbtn:nth-child(1){background:#7C4DFF!important}
+.tabs .tabbtn:nth-child(2){background:#4285F4!important}
+.tabs .tabbtn:nth-child(3){background:#E83E8C!important}
+.tabs .tabbtn:nth-child(4){background:#F9AB00!important}
+.tabs .tabbtn:nth-child(5){background:#34A853!important}
+.tabs .tabbtn:nth-child(6){background:#00897B!important}
+.tabs .tabbtn.active{opacity:1;transform:scale(1.06);outline:3px solid #1B2F4A}
+.conn{border:3px solid #34A853!important;border-radius:999px!important;background:#E6F4EA!important}
+.dot.on{background:#34A853!important;box-shadow:0 0 0 5px rgba(52,168,83,.25)!important}
+.dot.off{background:#EA4335!important}
+.counter{color:#fff!important;border-radius:22px!important;box-shadow:0 7px 0 rgba(27,47,74,.25)!important}
+.counter span{color:#fff!important}
+.counters .counter:nth-child(1){background:#34A853!important}
+.counters .counter:nth-child(2){background:#F9AB00!important}
+.counters .counter:nth-child(3){background:#4285F4!important}
+.card{border:3px solid #E8F0FE!important;border-radius:24px!important;box-shadow:0 10px 24px rgba(27,47,74,.14)!important}
+.card.flash{border-color:#FBBC04!important;background:#FFF8E1!important}
+.pill.solving{background:#34A853!important;color:#fff!important}
+.pill.finished{background:#4285F4!important;color:#fff!important}
+.pill.entered{background:#FBBC04!important;color:#5F4300!important}
+.pill.offline{background:#EA4335!important;color:#fff!important}
+.gbadge{background:#FCE7F3!important;color:#9D174D!important;border:2px solid #E83E8C}
+.gbadge.boys{background:#E8F0FE!important;color:#174EA6!important;border-color:#4285F4}
+.bar{background:#E8F0FE!important;height:14px!important}
+.bar i{background:#34A853!important}
+.empty{border:3px dashed #4285F4!important;background:#F4F8FF!important;border-radius:24px!important}
+.fin{border:3px solid #C8EFD3!important;background:#F2FBF5!important;border-radius:20px!important}
+.fin .score{color:#137333!important}
+#printBtn{background:#34A853!important;box-shadow:0 6px 0 #137333!important;color:#fff!important}
+button.clean{background:#FBBC04!important;color:#5F4300!important;box-shadow:0 6px 0 #B06000!important}
+h2{color:#174EA6}
+.tabs .tabbtn:nth-child(1){background:#E83E8C!important}.tabs .tabbtn:nth-child(2){background:#7C4DFF!important}.tabs .tabbtn:nth-child(3){background:#00897B!important}.badge{background:#E83E8C!important}
+@media print{main{background:#fff!important;box-shadow:none!important;padding:0!important;border-radius:0!important}h1{color:#111!important;-webkit-text-fill-color:#111}}
+</style>
+</body>
+</html>
