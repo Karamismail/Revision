@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أسعار الذهب في السعودية</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#14100a,#241a08 55%,#14100a);color:#f5ead2;min-height:100vh;padding:20px 14px 30px}
+.wrap{max-width:560px;margin:0 auto}
+h1{text-align:center;font-size:28px;color:#f2c94c;text-shadow:0 2px 14px rgba(242,201,76,.35)}
+.sub{text-align:center;color:#cbbd97;font-size:14px;margin:8px 0 20px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-inline-end:6px;animation:p 1.2s infinite}
+@keyframes p{50%{opacity:.25}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:linear-gradient(180deg,rgba(255,215,120,.10),rgba(255,215,120,.04));border:1px solid rgba(242,201,76,.35);border-radius:18px;padding:18px 10px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.card.big{grid-column:1/-1;padding:22px 10px}
+.k{font-size:15px;color:#e6d5a8}
+.v{font-size:34px;font-weight:800;color:#ffd75e;margin:6px 0 2px;transition:color .3s;direction:ltr}
+.big .v{font-size:42px}
+.u{font-size:13px;color:#b8a67c}
+.foot{text-align:center;color:#a8936a;font-size:12.5px;margin-top:18px;line-height:1.9}
+button{display:block;width:100%;margin-top:16px;padding:13px;border:0;border-radius:14px;background:linear-gradient(90deg,#d9a521,#f2c94c);color:#241a08;font-size:16px;font-weight:800;cursor:pointer}
+button:active{transform:scale(.99)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🥇 أسعار الذهب في السعودية</h1>
+<div class="sub"><span class="dot"></span><span id="upd">جاري جلب السعر اللحظي…</span></div>
+<div class="grid">
+<div class="card big"><div class="k">جرام الذهب عيار 24</div><div class="v" id="g24">—</div><div class="u">ريال سعودي</div></div>
+<div class="card"><div class="k">جرام عيار 22</div><div class="v" id="g22">—</div><div class="u">ريال</div></div>
+<div class="card"><div class="k">جرام عيار 21</div><div class="v" id="g21">—</div><div class="u">ريال</div></div>
+<div class="card"><div class="k">جرام عيار 18</div><div class="v" id="g18">—</div><div class="u">ريال</div></div>
+<div class="card"><div class="k">الأونصة</div><div class="v" id="oz">—</div><div class="u">ريال</div></div>
+</div>
+<button id="btn">تحديث السعر دلوقتي</button>
+<div class="foot" id="foot">بيتحدث أوتوماتيك كل 10 ثواني<br>سعر خام عالمي × 3.75 ريال للدولار · من غير مصنعية المحلات</div>
+</div>
+<script>
+let prev=null,left=10;
+const f=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+async function load(){
+ try{
+  const r=await fetch('https://api.gold-api.com/price/XAU?t='+Date.now());
+  if(!r.ok)throw new Error(r.status);
+  const d=await r.json();
+  const sar=3.75,gram24=d.price/31.1034768*sar;
+  const vals={g24:gram24,g22:gram24*22/24,g21:gram24*21/24,g18:gram24*18/24,oz:d.price*sar};
+  for(const id in vals)document.getElementById(id).textContent=f(vals[id]);
+  const arrow=prev===null?'':(d.price>prev?' ▲':d.price<prev?' ▼':'');
+  const col=prev===null?'#ffd75e':(d.price>prev?'#4ade80':d.price<prev?'#f87171':'#ffd75e');
+  document.querySelectorAll('.v').forEach(el=>el.style.color=col);
+  prev=d.price;
+  const t=new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  document.getElementById('upd').textContent='مباشر · آخر تحديث '+t+' · الأونصة عالميًا $'+f(d.price)+arrow;
+ }catch(e){
+  document.getElementById('upd').textContent='انقطع الاتصال، بحاول تاني أوتوماتيك…';
+ }
+ left=10;
+}
+document.getElementById('btn').onclick=load;
+load();
+setInterval(()=>{
+ left--;
+ if(left<=0)load();
+ document.getElementById('foot').innerHTML='بيتحدث أوتوماتيك كل 10 ثواني · التحديث الجاي بعد '+left+' ثواني<br>سعر خام عالمي × 3.75 ريال للدولار · من غير مصنعية المحلات';
+},1000);
+</script>
+</body>
+</html>
