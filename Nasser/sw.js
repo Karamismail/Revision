@@ -1,6 +1,6 @@
-// Nasser Grade 3 offline service worker — v13
-const CACHE = "nasser-grade3-v3";
-const ASSETS = ["./", "./index.html"];
+// Nasser Grade 3 offline service worker — v14 (iPad Safari lazy-load fix)
+const CACHE = "nasser-grade3-v4";
+const ASSETS = ["./", "./index.html", "./assigned-avatar.js", "./avatar-voice.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -18,17 +18,19 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET") return; // result submissions go straight to network / queue
-  if (req.mode === "navigate") {
+  if (req.method !== "GET") return;
+  const isPage = req.mode === "navigate";
+  const isScript = /\.js($|\?)/.test(req.url);
+  if (isPage || isScript) {
     // Network-first so updates arrive when online; cache fallback offline.
     event.respondWith(
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put("./index.html", copy));
+          caches.open(CACHE).then((cache) => cache.put(isPage ? "./index.html" : req, copy));
           return res;
         })
-        .catch(() => caches.match("./index.html").then((r) => r || caches.match("./")))
+        .catch(() => caches.match(isPage ? "./index.html" : req).then((r) => r || caches.match("./")))
     );
     return;
   }
