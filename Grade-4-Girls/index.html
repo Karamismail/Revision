@@ -410,29 +410,62 @@ window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){re
  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
  function makeDraggable(handle,target,kind){
   if(!handle||handle.dataset.dragAvatar)return; handle.dataset.dragAvatar='1';
-  handle.title='Drag me anywhere! Double-tap to reset.';
+  handle.title='Drag me anywhere! Pinch with two fingers to resize. Double-tap to reset.';
   handle.setAttribute('draggable','false');
   var pos=load()[kind];
   function applyFixed(p){target.style.left=clamp(p.x,0,Math.max(0,innerWidth-target.offsetWidth))+'px';target.style.top=clamp(p.y,0,Math.max(0,innerHeight-target.offsetHeight))+'px';target.style.bottom='auto';target.style.right='auto';}
   function applyFlow(p){handle.style.animation='none';handle.style.position='relative';handle.style.zIndex='9998';handle.style.transform='translate('+p.x+'px,'+p.y+'px)';}
   if(pos){ if(kind==='assigned')applyFixed(pos); else applyFlow(pos); }
+  var baseH=handle.offsetHeight||(innerWidth<=560?96:128),baseW=handle.offsetWidth||(innerWidth<=560?70:92);
+  function applyScale(sc){
+   sc=clamp(sc,0.5,2.5);
+   handle.style.height=Math.round(baseH*sc)+'px';
+   handle.style.maxWidth=Math.round(baseW*sc)+'px';
+   handle.style.width='auto';
+   return sc;
+  }
+  var pinchScale=load()[kind+'Scale']||1;
+  if(pinchScale!==1)applyScale(pinchScale);
+  var pointers={},pinching=false,pinchDist=0,pinchBase=1;
   var sx,sy,ox,oy,moved,lastTap=0;
   handle.addEventListener('pointerdown',function(e){
    if(e.target.closest&&e.target.closest('.aaw-toggle,button'))return;
    e.preventDefault();e.stopPropagation();
-   sx=e.clientX;sy=e.clientY;moved=false;
+   pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+   if(Object.keys(pointers).length===2){
+    pinching=true;moved=true;
+    var pts=Object.values(pointers);
+    pinchDist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)||1;
+    pinchBase=pinchScale;
+   }
+   sx=e.clientX;sy=e.clientY;if(!pinching)moved=false;
    if(kind==='assigned'){var r=target.getBoundingClientRect();ox=r.left;oy=r.top;}
    else{var p=load()[kind]||{x:0,y:0};ox=p.x;oy=p.y;}
    try{handle.setPointerCapture(e.pointerId)}catch(err){}
    handle.classList.add('dragging-avatar');
   });
   handle.addEventListener('pointermove',function(e){
+   if(pointers[e.pointerId])pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+   if(pinching&&Object.keys(pointers).length>=2){
+    e.preventDefault();e.stopPropagation();
+    var pts=Object.values(pointers);
+    var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)||1;
+    pinchScale=applyScale(pinchBase*d/pinchDist);
+    return;
+   }
    if(sx==null)return; var dx=e.clientX-sx,dy=e.clientY-sy;
    if(Math.abs(dx)+Math.abs(dy)>4)moved=true; if(!moved)return;
    e.preventDefault();e.stopPropagation();
    if(kind==='assigned')applyFixed({x:ox+dx,y:oy+dy}); else applyFlow({x:ox+dx,y:oy+dy});
   });
   function end(e){
+   delete pointers[e.pointerId];
+   if(pinching){
+    e.stopPropagation();handle.classList.remove('dragging-avatar');
+    var allS=load();allS[kind+'Scale']=pinchScale;save(allS);
+    if(Object.keys(pointers).length===0){pinching=false;sx=null;}
+    return;
+   }
    if(sx==null)return; e.stopPropagation(); handle.classList.remove('dragging-avatar');
    var all=load();
    if(moved){
@@ -442,7 +475,8 @@ window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){re
    }else{
     var now=Date.now();
     if(now-lastTap<400){ // double-tap reset
-     delete all[kind];save(all);
+     delete all[kind];delete all[kind+'Scale'];save(all);pinchScale=1;
+     handle.style.height='';handle.style.maxWidth='';handle.style.width='';
      if(kind==='assigned'){target.style.left='10px';target.style.top='auto';target.style.bottom='10px';target.style.right='auto';}
      else{handle.style.transform='';handle.style.animation='';handle.style.position='';handle.style.zIndex='';}
      lastTap=0;
@@ -480,7 +514,7 @@ window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){re
 })();
 </script>
 
-<!-- avatar-voice-anim-v2 grade3-boy-voice -->
+<!-- avatar-voice-anim-v4 mohamed-real-clips gold-coin-jar -->
 <style id="avatar-voice-anim-style">
 @keyframes avIdleBounce{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
 @keyframes avCelebrate{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-30px) rotate(-5deg) scale(1.06)}55%{transform:translateY(0) scale(1)}75%{transform:translateY(-16px) rotate(5deg)}100%{transform:translateY(0)}}
@@ -490,6 +524,14 @@ window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){re
 .av-anim-celebrate{animation:avCelebrate .95s ease!important}
 .av-anim-wave{animation:avWave 1s ease!important}
 .av-anim-shake{animation:avShakeAnim .65s ease!important}
+
+#coinJar{position:fixed;top:10px;right:10px;z-index:9998;pointer-events:none;text-align:center;font-family:inherit}
+#coinJar .jar{position:relative;width:52px;height:64px;margin:0 auto;border:3px solid rgba(255,255,255,.95);border-top:8px solid #F9AB00;border-radius:8px 8px 16px 16px;background:rgba(255,255,255,.28);overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.28)}
+#coinJar .fill{position:absolute;left:0;right:0;bottom:0;height:0%;background:#F9AB00;transition:height .6s ease}
+#coinJar .fill:before{content:"🪙🪙";position:absolute;top:-14px;left:0;right:0;font-size:17px;letter-spacing:-4px}
+#coinJar .lbl{margin-top:3px;background:#F9AB00;color:#fff;font-weight:1000;font-size:13px;border-radius:999px;padding:2px 8px;box-shadow:0 4px 10px rgba(0,0,0,.25);white-space:nowrap}
+#coinJar.bounce .jar{animation:avCelebrate .7s ease}
+.flyCoin{position:fixed;z-index:10002;font-size:34px;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 #avatarVoiceToggle{position:fixed;right:10px;bottom:10px;z-index:10001;width:46px;height:46px;border:3px solid #fff;border-radius:50%;background:#F9AB00;color:#fff;font-size:21px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 </style>
 <script id="avatar-voice-anim-script">
@@ -500,7 +542,7 @@ window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){re
  btn.title='Avatar voice on/off';btn.textContent=muted?'🔇':'🔊';
  btn.onclick=function(e){e.stopPropagation();muted=!muted;btn.textContent=muted?'🔇':'🔊';
   try{localStorage.setItem('avatarVoiceMuted',muted?'1':'0');}catch(err){}
-  if(muted&&window.speechSynthesis)speechSynthesis.cancel();
+  if(muted){if(window.speechSynthesis)speechSynthesis.cancel();if(typeof stopClip==='function')stopClip();}
   if(!muted){unlocked=true;speak('Hello! I can talk now!',true);}};
  document.body.appendChild(btn);
  function clean(t){return String(t||'').replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').replace(/\s+/g,' ').trim();}
@@ -518,6 +560,123 @@ window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){re
   // No assigned avatar visible: Madawi is the default in Revision 1 and the girls game; boys elsewhere.
   return /Grade-4-English-Revision-1|Grade-4-Girls/.test(location.pathname)?'girl':'boy';
  }
+
+ // Mohamed Faris: real voice clips from his video instead of browser TTS.
+ var clipAudio=null,clipsLoading=false,clipQueue='';
+ function avatarChar(){
+  try{var st=window.__avatarAssign&&window.__avatarAssign.state&&window.__avatarAssign.state();
+   if(st&&st.assigned&&st.assigned.character)return st.assigned.character;}catch(e){}
+  var img=document.querySelector('#assignedAvatarWidget .aaw-img');
+  var alt=img?String(img.alt||'').toLowerCase():'';
+  if(/mohamed/.test(alt))return 'mohamed';if(/amer/.test(alt))return 'amer';if(/madawi/.test(alt))return 'madawi';
+  return '';
+ }
+ function clipFor(text){
+  var t=text.toLowerCase();
+  if(/amazing work|finished|champion/.test(t))return 'finished';
+  if(/on fire|in a row|streak/.test(t))return 'streak';
+  if(/so fast|fast!|wow/.test(t))return 'fast';
+  if(/slow down|it's okay|its okay|read carefully\. you can/.test(t))return 'repeated';
+  if(/hurry up|come on, you got/.test(t))return 'delayed';
+  if(/try again|not quite/.test(t))return 'wrong';
+  if(/great job|correct|perfect/.test(t))return 'correct';
+  if(/read carefully|think/.test(t))return 'thinking';
+  if(/^hi |hello|let's play|lets play|i can talk/.test(t))return 'greeting';
+  return 'greeting';
+ }
+ function stopClip(){if(clipAudio){try{clipAudio.pause();clipAudio.currentTime=0;}catch(e){}}}
+ function playClip(key,text){
+  if(muted)return;
+  if(!window.__mohamedVoiceClips){
+   clipQueue=key;
+   if(!clipsLoading){clipsLoading=true;
+    var s=document.createElement('script');
+    var sub=/\/(Grade-3-Revision|Grade-4-Girls|Mega-Goal-1|Grade-4-English-Revision-1)\//.test(location.pathname);
+    s.src=(sub?'../':'./')+'avatar-voice/mohamed-clips.js';
+    s.onload=function(){clipsLoading=false;if(clipQueue&&!muted){var k=clipQueue;clipQueue='';playClip(k,text);}};
+    s.onerror=function(){clipsLoading=false;clipQueue='';speakTTS(text,true);};
+    document.head.appendChild(s);
+   }
+   return;
+  }
+  try{
+   if(window.speechSynthesis)speechSynthesis.cancel();
+   stopClip();
+   clipAudio=new Audio(window.__mohamedVoiceClips[key]);
+   window.__avatarVoiceProfile={kind:'mohamed-clip',clip:key};
+   var p=clipAudio.play();if(p&&p.catch)p.catch(function(){speakTTS(text,true);});
+  }catch(e){speakTTS(text,true);}
+ }
+
+ // Gold coins chime on correct answer (synthesized, no audio file).
+ var coinCtx=null,lastCoinKey='',lastCoinAt=0;
+ function coinSound(){
+  if(muted||!unlocked)return;
+  var now=Date.now();if(now-lastCoinAt<700)return;lastCoinAt=now;
+  try{
+   coinCtx=coinCtx||new (window.AudioContext||window.webkitAudioContext)();
+   if(coinCtx.state==='suspended')coinCtx.resume();
+   var t=coinCtx.currentTime;
+   [[988,0,.09],[1319,.08,.28],[1976,.08,.18]].forEach(function(n){
+    var o=coinCtx.createOscillator(),g=coinCtx.createGain();
+    o.type='triangle';o.frequency.value=n[0];
+    g.gain.setValueAtTime(0.0001,t+n[1]);
+    g.gain.exponentialRampToValueAtTime(n[0]>1500?0.05:0.16,t+n[1]+0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+n[1]+n[2]);
+    o.connect(g);g.connect(coinCtx.destination);
+    o.start(t+n[1]);o.stop(t+n[1]+n[2]+0.05);
+   });
+   window.__lastCoinAt=now;
+  }catch(e){}
+ }
+ function coinScanDoc(doc){
+  if(!doc)return;
+  var fb=doc.getElementById('feedback');
+  if(!fb||!fb.classList.contains('good'))return;
+  var q=doc.getElementById('questionText')||doc.getElementById('qText');
+  var p=doc.getElementById('progressText')||doc.getElementById('qCount');
+  var key=(p?p.textContent.trim():'')+'|'+(q?q.textContent.trim():'')+'|'+fb.textContent.trim().slice(0,40);
+  if(key===lastCoinKey)return;
+  lastCoinKey=key;if(unlocked)jarAdd();coinSound();
+ }
+
+ // Visible gold coin jar: fills on each correct answer, total persists per student/game.
+ var jarEl=document.createElement('div');jarEl.id='coinJar';
+ jarEl.innerHTML='<div class="jar"><div class="fill"></div></div><div class="lbl">🪙 0</div>';
+ document.body.appendChild(jarEl);
+ function jarStudent(){
+  try{var st=window.__avatarAssign&&window.__avatarAssign.state&&window.__avatarAssign.state();
+   if(st&&st.student)return String(st.student).trim().toLowerCase();}catch(e){}
+  return 'guest';
+ }
+ function jarKey(){return 'coinJar:'+location.pathname+':'+jarStudent();}
+ function jarCount(){try{return parseInt(localStorage.getItem(jarKey())||'0',10)||0;}catch(e){return 0;}}
+ function jarRender(){
+  var n=jarCount(),lvl=Math.floor(n/20)+1,pct=n===0?0:((n%20)||20)/20*100;
+  jarEl.querySelector('.fill').style.height=pct+'%';
+  jarEl.querySelector('.lbl').textContent='🪙 '+n+' · Lv '+lvl;
+ }
+ function jarAdd(){
+  var n=jarCount()+1;
+  try{localStorage.setItem(jarKey(),String(n));}catch(e){}
+  jarRender();
+  jarEl.classList.remove('bounce');void jarEl.offsetWidth;jarEl.classList.add('bounce');
+  try{
+   var jr=jarEl.getBoundingClientRect();
+   var c=document.createElement('div');c.className='flyCoin';c.textContent='🪙';
+   c.style.left=(innerWidth/2-17)+'px';c.style.top=(innerHeight/2-17)+'px';
+   document.body.appendChild(c);
+   var dx=(jr.left+jr.width/2)-innerWidth/2,dy=(jr.top+20)-innerHeight/2;
+   var a=c.animate([
+    {transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1},
+    {transform:'translate('+(dx*0.6)+'px,'+(dy-90)+'px) scale(1.25) rotate(200deg)',opacity:1,offset:0.6},
+    {transform:'translate('+dx+'px,'+dy+'px) scale(.55) rotate(360deg)',opacity:.9}
+   ],{duration:750,easing:'ease-in-out'});
+   a.onfinish=function(){c.remove();};
+   setTimeout(function(){if(c.parentNode)c.remove();},1100);
+  }catch(e){}
+ }
+ jarRender();setInterval(jarRender,3000);
  function pickVoice(kind){
   if(!window.speechSynthesis)return null;
   var vs=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang);});
@@ -538,7 +697,7 @@ window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){re
   return vs.find(function(v){return /female|woman|girl/i.test(v.name);})||vs[0]||null;
  }
  if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){pickVoice(avatarKind());};
- function speak(text,force){
+ function speakTTS(text,force){
   text=clean(text);if(!text||muted||!window.speechSynthesis)return;
   var now=Date.now();
   if(!force&&text===lastSpoken&&now-lastAt<4000)return;
@@ -554,6 +713,17 @@ window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){re
    window.__avatarVoiceProfile={kind:kind,pitch:u.pitch,rate:u.rate,voice:v?v.name:null};
    speechSynthesis.speak(u);
   }catch(e){}
+ }
+ function speak(text,force){
+  var c=clean(text);if(!c||muted)return;
+  if(avatarChar()==='mohamed'){
+   var now=Date.now();
+   if(!force&&c===lastSpoken&&now-lastAt<4000)return;
+   if(!unlocked){pending=c;return;}
+   lastSpoken=c;lastAt=now;
+   playClip(clipFor(c),c);return;
+  }
+  speakTTS(text,force);
  }
  function unlock(){if(unlocked)return;unlocked=true;if(pending){var p=pending;pending='';speak(p,true);}}
  addEventListener('pointerdown',unlock,{capture:true});
@@ -583,9 +753,10 @@ window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){re
   });
  }
  function scan(){
+  coinScanDoc(document);
   scanDoc(document);
   var f=document.getElementById('frame');
-  if(f){try{scanDoc(f.contentDocument);}catch(e){}}
+  if(f){try{coinScanDoc(f.contentDocument);scanDoc(f.contentDocument);}catch(e){}}
  }
  setInterval(scan,450);scan();
  // Tap avatar to hear its current line
