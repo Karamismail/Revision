@@ -105,6 +105,11 @@ button.clean{border:0;border-radius:999px;padding:10px 18px;font:inherit;font-we
 <div id="empty" class="empty"></div>
 
 <h2 id="finTitle"></h2>
+<div id="finTools" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0">
+<button id="delSelBtn" type="button" style="border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:900;cursor:pointer;background:#EA4335;color:#fff"></button>
+<button id="restoreFinBtn" type="button" style="border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:900;cursor:pointer;background:#F9AB00;color:#1B2F4A"></button>
+<span id="delNote" style="color:#52667E;font-size:13px;font-weight:700"></span>
+</div>
 <div id="finishedList"></div>
 <div id="finishedEmpty" class="empty" style="padding:16px"></div>
 
@@ -339,13 +344,19 @@ let FILTER = "all";
 try{ const f=localStorage.getItem("g4dash:section")||localStorage.getItem("g4dash:filter");
   if(["all","g4boys","g4girls","g3boys","mega","g4english","kg3"].includes(f))FILTER=f;
   else if(f==="girls")FILTER="g4girls"; }catch(e){}
+let hiddenFin=[];try{hiddenFin=JSON.parse(localStorage.getItem("g4dash:hiddenFinished")||"[]");if(!Array.isArray(hiddenFin))hiddenFin=[];}catch(e){hiddenFin=[];}
+const selectedFin=new Set();
+function finKey(p){return [p.sessionId,p.ts,p.subject||"",p.section||"",p.score==null?"":p.score].join("|");}
+function isHiddenFin(p){return p.status==="finished"&&hiddenFin.some(h=>h.key===finKey(p));}
+function saveHiddenFin(){try{localStorage.setItem("g4dash:hiddenFinished",JSON.stringify(hiddenFin));}catch(e){}}
+function updateFinTools(){const d=document.getElementById("delSelBtn"),r=document.getElementById("restoreFinBtn"),n=document.getElementById("delNote");if(!d)return;d.textContent=T().delSel(selectedFin.size);d.disabled=!selectedFin.size;d.style.opacity=selectedFin.size?"1":".5";r.textContent=T().restoreFin(hiddenFin.length);r.disabled=!hiddenFin.length;r.style.opacity=hiddenFin.length?"1":".5";n.textContent=T().delNote;}
 const STR={
 ar:{title:"👨‍🏫 لوحة متابعة الطلاب",subtitle:"مين دخل اللعبة، ومين بيحل دلوقتي، ومين خلّص — بتتحدث لحظيًا لوحدها من غير ما تعمل تحديث للصفحة.",
 all:"📚 الكل",g4boys:"👦 Grade 4 ولاد",g4girls:"👧 Grade 4 بنات",g3boys:"👦 Grade 3 ولاد",mega:"🎓 Mega Goal 1",g4english:"📖 Grade 4 إنجليزي",kg3:"🧸 KG3",boysBadge:"👦 ولاد",girlsBadge:"👧 بنات",sectionBadge:{g4boys:"👦 Grade 4 ولاد",g4girls:"👧 Grade 4 بنات",g3boys:"👦 Grade 3 ولاد",mega:"🎓 Mega Goal 1",g4english:"📖 Grade 4 إنجليزي",kg3:"🧸 KG3"},
 solvingC:"🟢 بيحلوا دلوقتي",enteredC:"⚪ دخلوا ومش بيحلوا",finishedC:"✅ خلّصوا النهاردة",
 empty:"لسه مفيش طالب ظاهر.<br>أول ما طالب يفتح رابط اللعبة (GitHub) ويكتب اسمه، هيظهر هنا على طول.",
 finTitle:"🏁 اللي خلّصوا النهاردة",finEmpty:"مفيش حد خلّص النهاردة لسه.",
-clean:"🧹 مسح الجلسات القديمة المنقطعة",print:"🖨️ طباعة تقرير",
+clean:"🧹 مسح الجلسات القديمة المنقطعة",print:"🖨️ طباعة تقرير",delSel:n=>"🗑️ مسح المحدد ("+n+")",restoreFin:n=>"↩️ استرجاع المحذوف ("+n+")",delNote:"المسح من اللوحة دي بس، النتيجة الأصلية في Google مش بتتمسح.",confirmDel:n=>"تمسح "+n+" نتيجة من اللوحة؟ (الأصل في Google هيفضل موجود وتقدر تسترجعها من اللوحة)",confirmRestore:"تسترجع كل النتائج المحذوفة من اللوحة؟",delOne:"مسح النتيجة دي من اللوحة",
 note:"ملحوظة: اللوحة بتشوف الطلاب اللي فاتحين <b>رابط GitHub</b> للعبة ومتصلين بالنت وكتبوا اسمهم. رابط tiiny مش بيبعت حضور. آخر حالة لكل طالب محفوظة، فلو قفلت اللوحة وفتحتها هتلاقي آخر وضع معروف، واللي انقطع من أكتر من دقيقة بيظهر «خرج / انقطع». متشاركش رابط اللوحة دي مع الطلاب.",
 connecting:"جاري الاتصال…",live:"متصل — لايف 🟢",disconnected:"الاتصال مقطوع — بحاول أوصل تاني أوتوماتيك…",
 channels:(u,t)=>"("+u+" من "+t+" قنوات)",noLib:"مكتبة الاتصال ما اتحملتش — اعمل تحديث للصفحة",
@@ -364,7 +375,7 @@ all:"📚 All",g4boys:"👦 Grade 4 Boys",g4girls:"👧 Grade 4 Girls",g3boys:"�
 solvingC:"🟢 Solving now",enteredC:"⚪ Entered, not solving",finishedC:"✅ Finished today",
 empty:"No student shown yet.<br>As soon as a student opens the game link (GitHub) and writes their name, they will appear here right away.",
 finTitle:"🏁 Finished today",finEmpty:"Nobody has finished today yet.",
-clean:"🧹 Clear old offline sessions",print:"🖨️ Print report",
+clean:"🧹 Clear old offline sessions",print:"🖨️ Print report",delSel:n=>"🗑️ Delete selected ("+n+")",restoreFin:n=>"↩️ Restore deleted ("+n+")",delNote:"Deletes from this dashboard only; the original Google result is not deleted.",confirmDel:n=>"Delete "+n+" result(s) from the dashboard? (Google original stays; you can restore here)",confirmRestore:"Restore all deleted dashboard results?",delOne:"Delete this result from dashboard",
 note:"Note: the dashboard sees students who open the <b>GitHub game link</b>, are online, and entered their name. The tiiny link does not report presence. Each student's last state is kept, so reopening shows the last known state; anyone offline for over a minute shows as “Left / offline”. Do not share this dashboard link with students.",
 connecting:"Connecting…",live:"Connected — Live 🟢",disconnected:"Connection lost — reconnecting automatically…",
 channels:(u,t)=>"("+u+" of "+t+" channels)",noLib:"Connection library did not load — refresh the page",
@@ -409,7 +420,7 @@ function applyLang(){
   document.getElementById("lblFinished").textContent=T().finishedC;
   document.getElementById("empty").innerHTML=T().empty;
   document.getElementById("finTitle").textContent=T().finTitle;
-  document.getElementById("finishedEmpty").textContent=T().finEmpty;
+  document.getElementById("finishedEmpty").textContent=T().finEmpty;updateFinTools();
   document.getElementById("cleanBtn").textContent=T().clean;
   document.getElementById("printBtn").textContent=T().print;
   document.getElementById("note").innerHTML=T().note;
@@ -437,7 +448,7 @@ const ORDER={solving:0,entered:1,finished:2,exited:3,offline:4};
 function render(){
   const now=Date.now();
   const list=[...sessions.values()]
-    .filter(p=>p && p.name && now-p.ts<24*3600*1000 && inSection(p))
+    .filter(p=>p && p.name && now-p.ts<24*3600*1000 && inSection(p) && !isHiddenFin(p))
     .sort((a,b)=>{
       const oa=ORDER[statusOf(a)]??5, ob=ORDER[statusOf(b)]??5;
       return oa-ob || b.ts-a.ts;
@@ -475,9 +486,11 @@ function render(){
   document.getElementById("cFinished").textContent=finishedToday.length;
   document.getElementById("finishedList").innerHTML=finishedToday
     .sort((a,b)=>b.ts-a.ts)
-    .map(p=>'<div class="fin"><span>'+esc(p.name)+' · '+sectionLabel(p)+' · '+esc(subjectLabel(p))+(p.section&&p.section!=="Full Test"?' · '+esc(p.section):'')+'</span>'+
+    .map(p=>{const k=finKey(p);return '<div class="fin" data-finkey="'+esc(k)+'"><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" class="finCheck" data-key="'+esc(k)+'" '+(selectedFin.has(k)?"checked":"")+' style="width:22px;height:22px"><span>'+esc(p.name)+' · '+sectionLabel(p)+' · '+esc(subjectLabel(p))+(p.section&&p.section!=="Full Test"?' · '+esc(p.section):'')+'</span></label>'+
       '<span class="score">'+(p.score==null?"—":p.score)+" / "+(p.total||"—")+'</span>'+
-      '<span style="color:#52667E">'+timeStr(p.ts)+'</span></div>').join("");
+      '<span style="color:#52667E">'+timeStr(p.ts)+'</span>'+
+      '<button type="button" class="finDel" data-key="'+esc(k)+'" title="'+esc(T().delOne)+'" style="border:0;border-radius:999px;padding:8px 13px;font:inherit;font-weight:900;cursor:pointer;background:#EA4335;color:#fff">🗑️</button></div>';}).join("");
+  updateFinTools();
   document.getElementById("finishedEmpty").style.display=finishedToday.length?"none":"block";
 }
 
@@ -533,6 +546,33 @@ function connectAll(){
   renderConn();
 }
 
+function deleteFinKeys(keys){
+  if(!keys.length)return;
+  if(!confirm(T().confirmDel(keys.length)))return;
+  keys.forEach(k=>{
+    if(hiddenFin.some(h=>h.key===k))return;
+    const p=[...sessions.values()].find(x=>finKey(x)===k);
+    hiddenFin.push({key:k,label:p?(p.name+" · "+(p.subject||"")+" · "+(p.score==null?"—":p.score)+"/"+(p.total||"—")):k,ts:Date.now()});
+    selectedFin.delete(k);
+  });
+  saveHiddenFin();render();
+}
+document.getElementById("finishedList").addEventListener("change",e=>{
+  if(e.target.classList&&e.target.classList.contains("finCheck")){
+    if(e.target.checked)selectedFin.add(e.target.dataset.key);else selectedFin.delete(e.target.dataset.key);
+    updateFinTools();
+  }
+});
+document.getElementById("finishedList").addEventListener("click",e=>{
+  const b=e.target.closest?e.target.closest(".finDel"):null;
+  if(b)deleteFinKeys([b.dataset.key]);
+});
+document.getElementById("delSelBtn").onclick=()=>deleteFinKeys([...selectedFin]);
+document.getElementById("restoreFinBtn").onclick=()=>{
+  if(!hiddenFin.length)return;
+  if(!confirm(T().confirmRestore))return;
+  hiddenFin=[];saveHiddenFin();render();
+};
 document.getElementById("cleanBtn").onclick=()=>{
   const now=Date.now();
   [...sessions.values()]
@@ -547,7 +587,7 @@ document.getElementById("cleanBtn").onclick=()=>{
 function buildPrintReport(){
   const now=Date.now();
   const list=[...sessions.values()]
-    .filter(p=>p && p.name && now-p.ts<24*3600*1000 && inSection(p))
+    .filter(p=>p && p.name && now-p.ts<24*3600*1000 && inSection(p) && !isHiddenFin(p))
     .sort((a,b)=>(ORDER[statusOf(a)]??5)-(ORDER[statusOf(b)]??5)||b.ts-a.ts);
   let solving=0,entered=0;
   const finishedToday=list.filter(p=>p.status==="finished"&&isToday(p.ts));
