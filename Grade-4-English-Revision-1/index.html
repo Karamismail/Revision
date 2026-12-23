@@ -768,7 +768,7 @@ window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){re
 })();
 </script>
 
-<!-- avatar-voice-anim-v1 -->
+<!-- avatar-voice-anim-v2 grade3-boy-voice -->
 <style id="avatar-voice-anim-style">
 @keyframes avIdleBounce{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
 @keyframes avCelebrate{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-30px) rotate(-5deg) scale(1.06)}55%{transform:translateY(0) scale(1)}75%{transform:translateY(-16px) rotate(5deg)}100%{transform:translateY(0)}}
@@ -792,14 +792,40 @@ window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){re
   if(!muted){unlocked=true;speak('Hello! I can talk now!',true);}};
  document.body.appendChild(btn);
  function clean(t){return String(t||'').replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').replace(/\s+/g,' ').trim();}
- function pickVoice(){
+ function avatarKind(){
+  try{
+   var st=window.__avatarAssign&&window.__avatarAssign.state&&window.__avatarAssign.state();
+   var ch=st&&st.assigned&&st.assigned.character;
+   if(ch==='amer'||ch==='mohamed')return 'boy';
+   if(ch==='madawi')return 'girl';
+  }catch(e){}
+  var img=document.querySelector('#assignedAvatarWidget .aaw-img');
+  var alt=img?String(img.alt||'').toLowerCase():'';
+  if(/amer|mohamed/.test(alt))return 'boy';
+  if(/madawi/.test(alt))return 'girl';
+  // No assigned avatar visible: Madawi is the default in Revision 1 and the girls game; boys elsewhere.
+  return /Grade-4-English-Revision-1|Grade-4-Girls/.test(location.pathname)?'girl':'boy';
+ }
+ function pickVoice(kind){
   if(!window.speechSynthesis)return null;
   var vs=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang);});
-  var pref=['Google US English','Microsoft Aria','Microsoft Jenny','Samantha','Zira','Karen','Moira','Tessa','Microsoft Ana'];
+  if(!vs.length)return null;
+  var boyNames=['Microsoft Guy','Microsoft Christopher','Microsoft Eric','Microsoft Ryan','Microsoft Brian','Microsoft Steffan','Microsoft Roger','Microsoft David','Daniel','Aaron','Arthur','Oliver','Alex','Fred','Tom','James','Rishi'];
+  var girlNames=['Microsoft Ana','Microsoft Aria','Microsoft Jenny','Samantha','Zira','Karen','Moira','Tessa','Google US English','Microsoft Emma','Microsoft Ava','Microsoft Michelle'];
+  var pref=kind==='boy'?boyNames:girlNames;
   for(var i=0;i<pref.length;i++){var f=vs.find(function(v){return v.name.indexOf(pref[i])>=0;});if(f)return f;}
+  if(kind==='boy'){
+   // Grade 3 boy (age 8-9): prefer any young/male English voice, avoid clearly female voices.
+   var young=vs.find(function(v){return /child|young|boy|kid/i.test(v.name)&&!/female|woman|girl/i.test(v.name);});
+   if(young)return young;
+   var male=vs.find(function(v){return /\bmale\b|\bman\b/i.test(v.name);});
+   if(male)return male;
+   var notFemale=vs.filter(function(v){return !/female|woman|girl|aria|jenny|samantha|zira|karen|moira|tessa|ana|emma|ava|michelle|google us english/i.test(v.name);});
+   return notFemale.find(function(v){return /^en[-_]US/i.test(v.lang);})||notFemale[0]||vs[0]||null;
+  }
   return vs.find(function(v){return /female|woman|girl/i.test(v.name);})||vs[0]||null;
  }
- if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){pickVoice();};
+ if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){pickVoice(avatarKind());};
  function speak(text,force){
   text=clean(text);if(!text||muted||!window.speechSynthesis)return;
   var now=Date.now();
@@ -808,8 +834,12 @@ window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){re
   lastSpoken=text;lastAt=now;
   try{
    speechSynthesis.cancel();
-   var u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.95;u.pitch=1.3;u.volume=1;
-   var v=pickVoice();if(v)u.voice=v;
+   var kind=avatarKind();
+   var u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.volume=1;
+   // Boy avatars (Amer/Mohamed): young Grade 3 boy, age 8-9. Madawi: young girl.
+   if(kind==='boy'){u.pitch=1.55;u.rate=.88;}else{u.pitch=1.45;u.rate=.92;}
+   var v=pickVoice(kind);if(v){u.voice=v;u.lang=v.lang||'en-US';}
+   window.__avatarVoiceProfile={kind:kind,pitch:u.pitch,rate:u.rate,voice:v?v.name:null};
    speechSynthesis.speak(u);
   }catch(e){}
  }
