@@ -121,7 +121,7 @@ document.getElementById("g3PaperBtn").onclick=function(){
   var loaded={};
   function load(src){if(loaded[src])return;loaded[src]=1;var sc=document.createElement("script");sc.src=src;sc.async=true;document.body.appendChild(sc);}
   function afterLoad(fn){if(document.readyState==="complete")fn();else window.addEventListener("load",fn);}
-  afterLoad(function(){setTimeout(function(){load("assigned-avatar.js?v=6");},150);});
+  afterLoad(function(){setTimeout(function(){load("assigned-avatar.js?v=7");},150);});
   function voice(){load("avatar-voice.js");}
   window.addEventListener("pointerdown",voice,true);
   window.addEventListener("touchstart",voice,true);
@@ -139,13 +139,13 @@ for(var i=0;i<docs.length;i++){var doc=docs[i];if(!doc)continue;try{var p=doc.ge
 return ""}
 function hideBuddy(){document.body.classList.add("nasser-force-on");var d=frameDoc();if(d&&d.body){d.body.classList.add("assigned-avatar-on");try{if(!d.getElementById("nasser-force-doc-style")){var st=d.createElement("style");st.id="nasser-force-doc-style";st.textContent=".mascotrow{display:none!important}.fbavatar{display:none!important}";(d.head||d.body).appendChild(st)}}catch(e){}}}
 function tick(){var name=currentName();var q=new URLSearchParams(location.search);var on=NAMES.indexOf(norm(name))>=0||q.get("previewAvatar")==="nasser";
-var z=document.getElementById("assignedAvatarWidget");
+var z=document.getElementById("assignedAvatarWidget");var _all=document.querySelectorAll("#assignedAvatarWidget");for(var _di=1;_di<_all.length;_di++)_all[_di].remove();if(z){var _ss=z.querySelectorAll(".aaw-speech");for(var _ds=1;_ds<_ss.length;_ds++)_ss[_ds].remove();var _ii=z.querySelectorAll(".aaw-img");for(var _dm=1;_dm<_ii.length;_dm++)_ii[_dm].remove()}
 if(!on){if(z)z.classList.remove("nasser-force");document.body.classList.remove("nasser-force-on");return}
 hideBuddy();
 if(!z){z=document.createElement("div");z.id="assignedAvatarWidget";z.innerHTML='<div class="aaw-speech" id="aawSpeech"></div><img class="aaw-img" id="aawImg" alt="Nasser">';document.body.appendChild(z)}
 z.classList.remove("min");z.classList.add("nasser-force");z.style.display="flex";
 var img=z.querySelector(".aaw-img");if(img){if(!img.src||img.dataset.character!=="nasser"){img.src=NP}img.dataset.character="nasser";img.alt="Nasser";img.style.display="block"}
-var sp=z.querySelector(".aaw-speech");if(sp&&(!sp.textContent||/Buddy/.test(sp.textContent)))sp.textContent="Hi Nasir! Let's play and win together! \uD83C\uDFAE";
+var sp=z.querySelector(".aaw-speech");if(sp&&(!sp.textContent||/Buddy/.test(sp.textContent)||/^Hi (Nasir|Nasser)! Let/.test(sp.textContent)))sp.textContent="Hi Nasir! Let's play and win together! \uD83C\uDFAE";
 try{var r="draggableAvatarPos:"+location.pathname;var o=JSON.parse(localStorage.getItem(r)||"{}");if(o.assigned){delete o.assigned;localStorage.setItem(r,JSON.stringify(o))}}catch(e){}
 }
 tick();setInterval(tick,300);window.addEventListener("load",tick);document.addEventListener("input",tick,true);document.addEventListener("click",function(){setTimeout(tick,60)},true);
