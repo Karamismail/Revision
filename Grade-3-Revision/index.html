@@ -46,4 +46,134 @@ input{border-radius:16px!important;padding:14px 16px!important;font-size:1.1rem!
 function apply(){var f=document.getElementById('frame');if(!f)return;try{var d=f.contentDocument;if(d&&d.head&&!d.getElementById('g3-pro-inner-style')){var st=d.createElement('style');st.id='g3-pro-inner-style';st.textContent=css;d.head.appendChild(st)}}catch(e){}}
 setInterval(apply,350);document.addEventListener('click',function(){setTimeout(apply,80)},true);})();
 </script>
+<style id="g3-radical-style">
+/* Grade 3 radical game layer — solid colors, motion, rewards */
+body{background:#123a8f!important;background-image:radial-gradient(rgba(255,255,255,.20) 2px,transparent 2.4px),radial-gradient(rgba(251,188,4,.35) 2px,transparent 2.4px)!important;background-size:42px 42px,68px 68px!important;background-position:0 0,20px 28px!important;animation:g3stars 9s linear infinite}
+@keyframes g3stars{to{background-position:42px 84px,88px 164px}}
+main{max-width:980px!important}
+.card{border:6px solid #fbbc04!important;border-radius:38px!important;box-shadow:0 14px 0 #0b2560,0 34px 70px rgba(0,0,0,.4)!important;animation:g3cardin .65s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes g3cardin{from{opacity:0;transform:translateY(46px) scale(.94) rotate(-1deg)}}
+h1{font-size:clamp(2.6rem,9vw,5rem)!important;text-shadow:0 4px 0 rgba(18,58,143,.18)}
+.tiles{gap:16px!important}
+button.subject{min-height:168px!important;border:5px solid #fff!important;border-radius:30px!important;box-shadow:0 10px 0 rgba(0,0,0,.28),0 24px 38px rgba(0,0,0,.25)!important;animation:g3tilein .6s cubic-bezier(.2,1.7,.4,1) both;transition:transform .18s,box-shadow .18s!important}
+button.subject:nth-child(2){animation-delay:.08s}button.subject:nth-child(3){animation-delay:.16s}button.subject:nth-child(4){animation-delay:.24s}
+@keyframes g3tilein{from{opacity:0;transform:translateY(54px) scale(.8) rotate(2deg)}}
+button.subject:hover{transform:translateY(-8px) rotate(-1deg) scale(1.03)!important;box-shadow:0 18px 0 rgba(0,0,0,.28),0 34px 48px rgba(0,0,0,.3)!important}
+button.subject:active{transform:translateY(6px) scale(.97)!important;box-shadow:0 3px 0 rgba(0,0,0,.28)!important}
+button.subject .ticon{font-size:3.4rem!important;animation:g3bounce 1.6s ease-in-out infinite}
+button.subject:nth-child(2) .ticon{animation-delay:.25s}button.subject:nth-child(3) .ticon{animation-delay:.5s}button.subject:nth-child(4) .ticon{animation-delay:.75s}
+@keyframes g3bounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(5deg) scale(1.12)}}
+button.subject .tname{font-size:clamp(1.25rem,4vw,1.8rem)!important}
+.mascot{animation:g3mascot 1.2s ease-in-out infinite}
+@keyframes g3mascot{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.speech{animation:g3speech 2.2s ease-in-out infinite}
+@keyframes g3speech{0%,100%{transform:scale(1)}50%{transform:scale(1.04) rotate(-.6deg)}}
+#g3Hud{position:fixed;left:10px;top:10px;z-index:10000;background:#fff;border:4px solid #fbbc04;border-radius:20px;padding:8px 12px;box-shadow:0 8px 0 rgba(0,0,0,.25);font-weight:1000;color:#123a8f;display:flex;gap:10px;align-items:center;font-size:.95rem;max-width:62vw}
+#g3Hud .lvl{background:#ea4335;color:#fff;border-radius:999px;padding:4px 10px;white-space:nowrap}
+#g3Hud .bar{width:90px;height:12px;background:#dbeafe;border-radius:999px;overflow:hidden;border:2px solid #123a8f}
+#g3Hud .fill{height:100%;background:#34a853;width:0%;transition:width .6s cubic-bezier(.2,1.6,.4,1)}
+#g3Hud button{border:0;background:#fbbc04;border-radius:999px;font-size:1rem;cursor:pointer;padding:4px 8px}
+#g3Toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,30px) scale(.8);z-index:10002;background:#34a853;color:#fff;font-weight:1000;font-size:clamp(1.1rem,4vw,1.6rem);padding:14px 24px;border-radius:999px;border:4px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,1.8,.4,1);text-align:center;max-width:92vw}
+#g3Toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#g3Toast.bad{background:#f9ab00;color:#5b3a00}
+#g3Float{position:fixed;left:50%;top:32%;transform:translateX(-50%);z-index:10002;font-size:2.6rem;font-weight:1000;color:#fbbc04;text-shadow:0 3px 0 #b45309,0 8px 20px rgba(0,0,0,.4);opacity:0;pointer-events:none}
+#g3Float.pop{animation:g3float 1.4s ease-out both}
+@keyframes g3float{0%{opacity:0;transform:translate(-50%,30px) scale(.6)}25%{opacity:1;transform:translate(-50%,0) scale(1.25) rotate(-3deg)}100%{opacity:0;transform:translate(-50%,-90px) scale(1)}}
+#g3Confetti{position:fixed;inset:0;z-index:10001;pointer-events:none}
+#g3Chest{position:fixed;inset:0;z-index:10003;display:none;align-items:center;justify-content:center;background:rgba(11,37,96,.72);padding:18px}
+#g3Chest.show{display:flex}
+#g3Chest .box{background:#fff;border:6px solid #fbbc04;border-radius:34px;padding:28px 24px;text-align:center;max-width:420px;width:100%;box-shadow:0 16px 0 rgba(0,0,0,.3);animation:g3chest .7s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes g3chest{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+#g3Chest .chest{font-size:6rem;line-height:1;animation:g3bounce 1s ease-in-out infinite}
+#g3Chest h2{margin:8px 0 4px;color:#123a8f;font-size:2rem}
+#g3Chest p{font-weight:900;color:#52667e;font-size:1.15rem}
+#g3Chest button{background:#34a853;color:#fff;border:0;border-radius:999px;padding:15px 34px;font:inherit;font-weight:1000;font-size:1.2rem;cursor:pointer;box-shadow:0 7px 0 #1e7a3c}
+body.g3-celebrate main,body.g3-celebrate #app{animation:g3jump .55s ease}
+@keyframes g3jump{35%{transform:translateY(-14px) scale(1.012)}}
+body.g3-shake main,body.g3-shake #app{animation:g3shake .45s ease}
+@keyframes g3shake{20%{transform:translateX(-9px)}45%{transform:translateX(8px)}70%{transform:translateX(-5px)}}
+.g3-shape{position:fixed;z-index:0;pointer-events:none;opacity:.85;animation:g3drift 7s ease-in-out infinite}
+@keyframes g3drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-34px) rotate(24deg)}}
+@media(max-width:560px){#g3Hud{font-size:.82rem;gap:6px;padding:6px 8px}#g3Hud .bar{width:52px}button.subject{min-height:138px!important}.card{border-width:4px!important}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+<script id="g3-radical-script">
+(function(){
+"use strict";
+var KEY="g3RewardsV2",state={xp:0,coins:0,streak:0,best:0,correct:0,answered:0,sound:true};
+try{var saved=JSON.parse(localStorage.getItem(KEY));if(saved)for(var k in state)if(saved[k]!==undefined)state[k]=saved[k]}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function level(){return Math.floor(state.xp/100)+1}
+var hud=document.createElement("div");hud.id="g3Hud";
+hud.innerHTML='<span class="lvl">⭐ Level <b id="g3Lvl">1</b></span><span>🪙 <b id="g3Coins">0</b></span><span>🔥 <b id="g3Streak">0</b></span><span class="bar"><span class="fill" id="g3Fill" style="display:block"></span></span><button id="g3Sound" type="button" aria-label="Sound on or off">🔊</button>';
+document.body.appendChild(hud);
+var toast=document.createElement("div");toast.id="g3Toast";document.body.appendChild(toast);
+var flo=document.createElement("div");flo.id="g3Float";document.body.appendChild(flo);
+var canvas=document.createElement("canvas");canvas.id="g3Confetti";document.body.appendChild(canvas);
+var chest=document.createElement("div");chest.id="g3Chest";
+chest.innerHTML='<div class="box"><div class="chest">🎁</div><h2 id="g3ChestTitle">Treasure Chest!</h2><p id="g3ChestText">You earned 50 coins!</p><button type="button" id="g3ChestBtn">Collect 🪙</button></div>';
+document.body.appendChild(chest);
+["⭐","🎈","🚀","⚽","🎨","🔢"].forEach(function(e,i){var s=document.createElement("div");s.className="g3-shape";s.textContent=e;s.style.fontSize=(30+((i*13)%26))+"px";s.style.left=(3+i*16)+"%";s.style.top=(12+((i*29)%70))+"%";s.style.animationDelay=(i*.7)+"s";document.body.appendChild(s)});
+function render(){document.getElementById("g3Lvl").textContent=level();document.getElementById("g3Coins").textContent=state.coins;document.getElementById("g3Streak").textContent=state.streak;document.getElementById("g3Fill").style.width=(state.xp%100)+"%";document.getElementById("g3Sound").textContent=state.sound?"🔊":"🔇"}
+render();
+document.getElementById("g3Sound").onclick=function(){state.sound=!state.sound;save();render();if(state.sound)tone([660,880],.09)};
+var AC=null;
+function audio(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}}
+document.addEventListener("pointerdown",function(){audio()},{capture:true});
+function tone(notes,dur,type){if(!state.sound)return;var ac=audio();if(!ac)return;notes.forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain();o.type=type||"triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,ac.currentTime+i*dur);g.gain.exponentialRampToValueAtTime(.22,ac.currentTime+i*dur+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+(i+1)*dur);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+i*dur);o.stop(ac.currentTime+(i+1)*dur+.03)})}
+var praise=["🎉 Amazing!","🌟 Super Star!","🚀 You did it!","🏆 Champion!","💥 Fantastic!","🎈 Great job!"];
+var encourage=["💪 Try again, hero!","🌈 You can do it!","⭐ Keep going!","🧠 Think again!"];
+var toastTimer=null;
+function showToast(msg,bad){toast.textContent=msg;toast.className="show"+(bad?" bad":"");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.className=""},1900)}
+function floatText(t){flo.textContent=t;flo.className="";void flo.offsetWidth;flo.className="pop"}
+function confetti(n){var ctx=canvas.getContext("2d");canvas.width=innerWidth;canvas.height=innerHeight;var colors=["#4285f4","#ea4335","#fbbc04","#34a853","#9334e6","#ff6d01"],ps=[];for(var i=0;i<(n||90);i++)ps.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.7,y:innerHeight*.35,vx:(Math.random()-.5)*13,vy:-Math.random()*13-5,s:6+Math.random()*9,c:colors[i%colors.length],r:Math.random()*6.28,vr:(Math.random()-.5)*.35});var start=performance.now();(function frame(t){ctx.clearRect(0,0,canvas.width,canvas.height);ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.42;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);ctx.restore()});if(t-start<1900)requestAnimationFrame(frame);else ctx.clearRect(0,0,canvas.width,canvas.height)})(start)}
+function bodyFx(cls){document.body.classList.remove(cls);void document.body.offsetWidth;document.body.classList.add(cls);setTimeout(function(){document.body.classList.remove(cls)},650)}
+var chestQueue=[];
+function showChest(title,text,coins){chestQueue.push({title:title,text:text,coins:coins});if(!chest.classList.contains("show"))nextChest()}
+function nextChest(){var c=chestQueue.shift();if(!c){chest.classList.remove("show");return}document.getElementById("g3ChestTitle").textContent=c.title;document.getElementById("g3ChestText").textContent=c.text;chest.dataset.coins=c.coins;chest.classList.add("show");confetti(160);tone([523,659,784,1047,1319],.13)}
+document.getElementById("g3ChestBtn").onclick=function(){state.coins+=parseInt(chest.dataset.coins||"0",10);save();render();floatText("🪙 +"+chest.dataset.coins);nextChest()};
+function award(good){
+ var before=level();state.answered++;
+ if(good){state.correct++;state.streak++;state.best=Math.max(state.best,state.streak);state.xp+=10;state.coins+=5;
+  showToast(praise[Math.floor(Math.random()*praise.length)]+"  🔥 "+state.streak);floatText("+10 XP  🪙+5");confetti(state.streak%5===0?170:85);bodyFx("g3-celebrate");tone(state.streak%5===0?[523,659,784,1047]:[660,880,1175],.1);
+  if(state.streak%5===0)showChest("🔥 "+state.streak+" in a Row!","Treasure chest opened! You earned 50 coins!",50);
+ }else{state.streak=0;state.xp+=2;showToast(encourage[Math.floor(Math.random()*encourage.length)],true);floatText("+2 XP");bodyFx("g3-shake");tone([330,262],.16,"sine")}
+ if(level()>before)showChest("⭐ Level "+level()+"!","You leveled up! You earned 30 coins!",30);
+ save();render();
+}
+/* Watch the subject iframe feedback without touching questions or collectors */
+var lastKey="";
+function watch(){
+ var f=document.getElementById("frame");if(!f)return;
+ try{
+  var d=f.contentDocument;if(!d)return;
+  if(d.head&&!d.getElementById("g3-radical-inner")){
+   var st=d.createElement("style");st.id="g3-radical-inner";
+   st.textContent="body{background:#123a8f!important;background-image:radial-gradient(rgba(255,255,255,.20) 2px,transparent 2.4px)!important;background-size:42px 42px!important}"+
+   ".maincard,.qcard,.endcard{border:5px solid #fbbc04!important;box-shadow:0 12px 0 #0b2560,0 30px 60px rgba(0,0,0,.38)!important;animation:g3in .5s cubic-bezier(.2,1.6,.4,1) both}"+
+   "@keyframes g3in{from{opacity:0;transform:translateY(38px) scale(.96)}}"+
+   ".opt{border:3px solid #dbeafe!important;box-shadow:0 7px 0 rgba(18,58,143,.25)!important;transition:transform .15s,box-shadow .15s!important;animation:g3opt .45s cubic-bezier(.2,1.7,.4,1) both}"+
+   ".opt:nth-of-type(2){animation-delay:.06s}.opt:nth-of-type(3){animation-delay:.12s}.opt:nth-of-type(4){animation-delay:.18s}"+
+   "@keyframes g3opt{from{opacity:0;transform:translateX(-42px) scale(.94)}}"+
+   ".opt:hover{transform:translateY(-4px) scale(1.015)!important}.opt:active{transform:translateY(5px)!important;box-shadow:0 2px 0 rgba(18,58,143,.25)!important}"+
+   ".opt.correct,.opt.good{animation:g3pop .55s cubic-bezier(.2,2,.4,1) both!important;border-color:#34a853!important}"+
+   "@keyframes g3pop{40%{transform:scale(1.06) rotate(-1deg)}}"+
+   ".opt.wrong{animation:g3no .45s ease both!important;border-color:#ea4335!important}"+
+   "@keyframes g3no{20%{transform:translateX(-9px)}45%{transform:translateX(8px)}70%{transform:translateX(-5px)}}"+
+   ".feedback.good{animation:g3pop .5s ease both}.btn,.primary{box-shadow:0 7px 0 rgba(0,0,0,.25)!important}.btn:active,.primary:active{transform:translateY(5px)!important;box-shadow:0 2px 0 rgba(0,0,0,.25)!important}"+
+   ".sectionchip,.chip{box-shadow:0 5px 0 rgba(0,0,0,.22)!important}";
+   d.head.appendChild(st);
+  }
+  var fb=d.querySelector(".feedback.good,.feedback.bad");
+  if(fb){
+   var q=d.querySelector(".q,.question,h1,h2");
+   var key=(fb.className||"")+"|"+(fb.textContent||"").trim().slice(0,160)+"|"+(q?q.textContent.trim().slice(0,120):"");
+   if(key!==lastKey){lastKey=key;award(fb.classList.contains("good"))}
+  }
+ }catch(e){}
+}
+setInterval(watch,300);
+window.__g3Rewards=function(){return JSON.parse(JSON.stringify(state))};
+})();
+</script>
 </body></html>
