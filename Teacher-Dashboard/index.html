@@ -120,7 +120,7 @@ button.clean{border:0;border-radius:999px;padding:10px 18px;font:inherit;font-we
 @keyframes avBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .avname{font-weight:900;margin:8px 0}
 .avchoose,.avremove,#avApprove,#avUploadBtn,.assignAvatarBtn{border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:900;cursor:pointer}
-.avchoose{background:#4285F4;color:#fff}.avcard.sel .avchoose{background:#34A853}
+.avchoose{background:#4285F4;color:#fff}.avpreview{background:#EA4335;color:#fff;margin-inline-start:6px}.avcard.sel .avchoose{background:#34A853}
 .avatarlibrary label{font-weight:800;display:block;margin:12px 0 4px}
 .avatarlibrary select,.avatarlibrary input[type=text]{width:100%;padding:11px 12px;border:2px solid #4285F4;border-radius:12px;font:inherit;background:#fff}
 #avSelected{font-weight:900;background:#FFF8E1;border:2px solid #F9AB00;border-radius:14px;padding:10px 12px;margin-top:12px}
@@ -649,8 +649,8 @@ function avValid(p,game,student){return !!(p&&AV_CHARS[p.character]&&p.game===ga
 var $=function(id){return document.getElementById(id);};
 var selected=null, assignments={}, poseIdx=0, poseNames=["greeting","thinking","celebrate","encourage","hurry"];
 var TXT={
- ar:{title:"📚 مكتبة الأفاتارات",intro:"اختار شخصية، اكتب اسم الطالب زي ما بيكتبه في اللعبة بالظبط، اختار اللعبة، ودوس اعتماد ✓. الشخصية هتظهر للطالب ده بس وتتفاعل معاه في الأسئلة.",choose:"اختيار",selected:"الشخصية المختارة:",none:"لسه ما اخترتش شخصية",student:"اسم الطالب (زي ما بيكتبه في اللعبة بالظبط)",game:"اللعبة",approve:"اعتماد ✓ — ركّبها على الطالب",current:"التعيينات الحالية",noAssign:"مفيش تعيينات لسه.",remove:"إزالة",upload:"⬆️ ارفع أفاتار جديد",need:"اختار شخصية واكتب اسم الطالب الأول.",sent:"اتعتمد ✅ الشخصية هتظهر للطالب أول ما يفتح اللعبة وهو أونلاين (أو يعمل تحديث).",queued:"اتحفظ وهيتبعت لوحده أول ما الاتصال يرجع ✅",removed:"اتشال التعيين ✅ الطالب هيرجع للشخصية الأصلية.",privacy:"🔒 المكتبة دي في لوحة المتابعة الخاصة بيك بس. الشخصية المعيّنة هتبقى باينة للطالب المختار في لعبته.",forStudent:"للطالب:",avatarBtn:"🖼️ أفاتار"},
- en:{title:"📚 Avatar Library",intro:"Pick a character, type the student's name exactly as they type it in the game, choose the game, then Approve ✓. The character will appear only for that student and react during questions.",choose:"Choose",selected:"Selected character:",none:"No character selected yet",student:"Student name (exactly as typed in the game)",game:"Game",approve:"Approve ✓ — assign to student",current:"Current assignments",noAssign:"No assignments yet.",remove:"Remove",upload:"⬆️ Upload a new avatar",need:"Pick a character and type the student name first.",sent:"Approved ✅ The character will appear when the student opens the game online (or refreshes).",queued:"Saved — it will send automatically once connected ✅",removed:"Assignment removed ✅ The student returns to the default character.",privacy:"🔒 This library is only in your private dashboard. The assigned character will be visible to that student in their game.",forStudent:"For student:",avatarBtn:"🖼️ Avatar"}};
+ ar:{title:"📚 مكتبة الأفاتارات",intro:"اختار شخصية، اكتب اسم الطالب زي ما بيكتبه في اللعبة بالظبط، اختار اللعبة، ودوس اعتماد ✓. الشخصية هتظهر للطالب ده بس وتتفاعل معاه في الأسئلة.",choose:"اختيار",preview:"👁 معاينة",selected:"الشخصية المختارة:",none:"لسه ما اخترتش شخصية",student:"اسم الطالب (زي ما بيكتبه في اللعبة بالظبط)",game:"اللعبة",approve:"اعتماد ✓ — ركّبها على الطالب",current:"التعيينات الحالية",noAssign:"مفيش تعيينات لسه.",remove:"إزالة",upload:"⬆️ ارفع أفاتار جديد",need:"اختار شخصية واكتب اسم الطالب الأول.",sent:"اتعتمد ✅ الشخصية هتظهر للطالب أول ما يفتح اللعبة وهو أونلاين (أو يعمل تحديث).",queued:"اتحفظ وهيتبعت لوحده أول ما الاتصال يرجع ✅",removed:"اتشال التعيين ✅ الطالب هيرجع للشخصية الأصلية.",privacy:"🔒 المكتبة دي في لوحة المتابعة الخاصة بيك بس. الشخصية المعيّنة هتبقى باينة للطالب المختار في لعبته.",forStudent:"للطالب:",avatarBtn:"🖼️ أفاتار"},
+ en:{title:"📚 Avatar Library",intro:"Pick a character, type the student's name exactly as they type it in the game, choose the game, then Approve ✓. The character will appear only for that student and react during questions.",choose:"Choose",preview:"👁 Preview",selected:"Selected character:",none:"No character selected yet",student:"Student name (exactly as typed in the game)",game:"Game",approve:"Approve ✓ — assign to student",current:"Current assignments",noAssign:"No assignments yet.",remove:"Remove",upload:"⬆️ Upload a new avatar",need:"Pick a character and type the student name first.",sent:"Approved ✅ The character will appear when the student opens the game online (or refreshes).",queued:"Saved — it will send automatically once connected ✅",removed:"Assignment removed ✅ The student returns to the default character.",privacy:"🔒 This library is only in your private dashboard. The assigned character will be visible to that student in their game.",forStudent:"For student:",avatarBtn:"🖼️ Avatar"}};
 function lang(){try{return localStorage.getItem("g4dash:lang")==="en"?"en":"ar";}catch(e){return "ar";}}
 function T(){return TXT[lang()];}
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -659,12 +659,20 @@ function renderGallery(){
  var html="";
  Object.keys(AV_CHARS).forEach(function(id){
   var c=AV_CHARS[id];
-  html+='<div class="avcard'+(selected===id?" sel":"")+'" data-char="'+id+'"><img class="avimg" data-charimg="'+id+'" alt="'+esc(c.name)+'" src="'+c.poses[poseNames[poseIdx]]+'"><div class="avname">'+esc(c.ar)+' · '+esc(c.name)+'</div><button type="button" class="avchoose" data-choose="'+id+'">'+(selected===id?"✓ ":"")+T().choose+'</button></div>';
+  html+='<div class="avcard'+(selected===id?" sel":"")+'" data-char="'+id+'"><img class="avimg" data-charimg="'+id+'" alt="'+esc(c.name)+'" src="'+c.poses[poseNames[poseIdx]]+'"><div class="avname">'+esc(c.ar)+' · '+esc(c.name)+'</div><button type="button" class="avchoose" data-choose="'+id+'">'+(selected===id?"✓ ":"")+T().choose+'</button><button type="button" class="avpreview" data-preview="'+id+'">'+T().preview+'</button></div>';
  });
  $("avGallery").innerHTML=html;
  Array.prototype.forEach.call(document.querySelectorAll("[data-choose]"),function(b){b.addEventListener("click",function(){selectChar(b.getAttribute("data-choose"));});});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-preview]"),function(b){b.addEventListener("click",function(){previewChar(b.getAttribute("data-preview"));});});
 }
 function selectChar(id){selected=id;renderGallery();updateForm();}
+function previewChar(id){
+ var game=$("avGame").value;
+ if(game==="all")game=(id==="madawi"?"g4english":"g3boys");
+ var urls={g4boys:"../",g4girls:"../Grade-4-Girls/",g3boys:"../Grade-3-Revision/",mega:"../Mega-Goal-1/",g4english:"../Grade-4-English-Revision-1/"};
+ var name=$("avStudent").value.trim()||"Teacher Preview";
+ window.open(urls[game]+"?previewAvatar="+encodeURIComponent(id)+"&previewName="+encodeURIComponent(name),"_blank");
+}
 function updateForm(){
  $("avSelected").textContent=T().selected+" "+(selected?(AV_CHARS[selected].ar+" · "+AV_CHARS[selected].name):T().none);
  $("avApprove").disabled=!(selected&&$("avStudent").value.trim());
