@@ -1,6 +1,6 @@
-// Nasser Grade 3 offline service worker — v12
-const CACHE = "nasser-grade3-v1";
-const ASSETS = ["./", "./index.html", "../avatar-voice/mohamed-clips.js"];
+// Nasser Grade 3 offline service worker — v13
+const CACHE = "nasser-grade3-v2";
+const ASSETS = ["./", "./index.html"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
