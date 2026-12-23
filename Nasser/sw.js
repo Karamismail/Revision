@@ -1,5 +1,5 @@
 // Nasser Grade 3 offline service worker — v13
-const CACHE = "nasser-grade3-v2";
+const CACHE = "nasser-grade3-v3";
 const ASSETS = ["./", "./index.html"];
 
 self.addEventListener("install", (event) => {
