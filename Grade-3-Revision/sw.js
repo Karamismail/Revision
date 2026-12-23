@@ -1,5 +1,5 @@
 // Grade 3 Revision offline service worker — v12
-const CACHE = "grade-3-revision-v36";
+const CACHE = "grade-3-revision-v37";
 const ASSETS = ["./", "./index.html", "../avatar-voice/mohamed-clips.js"];
 
 self.addEventListener("install", (event) => {
