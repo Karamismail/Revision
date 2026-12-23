@@ -227,7 +227,7 @@ function renderHome(){
   $("bankHome").innerHTML=bankIds.length?bankIds.map(id=>{const q=QUESTIONS.find(x=>x.id==id);return q?'<div class="bankitem">❓ '+esc(q.question)+'<br>✅ '+esc(q.options[q.correctIndex])+'</div>':"";}).join(""):'<div class="bankitem">Your Mistake Bank is empty. 🎉</div>';
   const histHtml=hist.length?hist.slice().reverse().map(h=>'<div class="histitem">'+esc(h.label)+' · <b>'+h.score+"/"+h.total+"</b> ("+h.percent+"%) · "+esc(h.when)+"</div>").join(""):'<div class="bankitem">No finished tests yet.</div>';
   $("historyHome").innerHTML=histHtml;$("historyEnd").innerHTML=histHtml;
-  const prog=lsGet("progress:"+student+":full",null);
+  const prog=lsGet("progress:"+student+":Full Test",null);
   $("playAllBtn").textContent=prog&&prog.answers&&prog.answers.some(Boolean)?"▶ Continue Play All":"▶ Play All";
   setMascot($("homeMascot"),$("homeSpeech"),"greeting","Hi! I'm Madawi. Let's play! 🎮");
   presence(student?"entered":"entered",{});
@@ -248,7 +248,7 @@ function startRun(sec){
   show("quizScreen");renderQuestion();
   presence("solving",{});
 }
-function saveProgress(){if(mode!=="train")lsSet("progress:"+student+":"+mode,{answers:answers});}
+function saveProgress(){if(mode!=="train"){lsSet("progress:"+student+":"+mode,{answers:answers,idx:idx,mode:mode,student:student,timerSecs:timerSecs,updatedAt:Date.now()});try{localStorage.setItem("inProgress:"+location.pathname,JSON.stringify({section:mode,selectedSection:mode,idx:idx,total:runQs.length,student:student,timerSecs:timerSecs,updatedAt:Date.now()}));}catch(e){}}}
 function clearIdle(){idleTimers.forEach(clearTimeout);idleTimers=[];}
 function armIdle(){
   clearIdle();
@@ -324,7 +324,7 @@ function nextQuestion(){
   if(idx>=runQs.length-1){finish();return;}
   idx++;viewIdx=idx;renderQuestion();
 }
-function finish(){
+function finish(){try{localStorage.removeItem("inProgress:"+location.pathname);}catch(e){}
   finished=true;clearIdle();stopTimer();
   const score=answers.filter(a=>a&&a.correct).length,total=runQs.length,percent=Math.round(score/total*100);
   const label=mode==="train"?"Mistake Bank training":mode;
@@ -744,6 +744,27 @@ window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){re
  attach();
  new MutationObserver(attach).observe(document.body,{childList:true,subtree:true});
  addEventListener('resize',function(){var w=document.getElementById('assignedAvatarWidget');var p=load().assigned;if(w&&p){w.style.left=clamp(p.x,0,Math.max(0,innerWidth-w.offsetWidth))+'px';w.style.top=clamp(p.y,0,Math.max(0,innerHeight-w.offsetHeight))+'px';}});
+})();
+</script>
+
+<script id="resume-session-v1">
+(function(){
+ try{
+  var m=JSON.parse(localStorage.getItem('inProgress:'+location.pathname)||'null');
+  if(!m||!m.section||!student||String(m.student).trim().toLowerCase()!==student.trim().toLowerCase())return;
+  var saved=lsGet('progress:'+student+':'+m.section,null);
+  if(!saved||!saved.answers||!saved.answers.some(Boolean))return;
+  var done=saved.answers.filter(Boolean).length;
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px auto';
+  var b=document.createElement('button');b.type='button';b.textContent='▶ Continue '+m.section+' ('+done+' answered)';
+  b.style.cssText='padding:15px 20px;border:0;border-radius:16px;background:#34A853;color:#fff;font:inherit;font-weight:1000;cursor:pointer';
+  b.onclick=function(){startRun(m.section);};
+  var n=document.createElement('button');n.type='button';n.textContent='↻ Start New';
+  n.style.cssText='padding:15px 20px;border:0;border-radius:16px;background:#EA4335;color:#fff;font:inherit;font-weight:1000;cursor:pointer';
+  n.onclick=function(){if(confirm('Start a new test? Your saved progress will be cleared.')){lsSet('progress:'+student+':'+m.section,null);try{localStorage.removeItem('inProgress:'+location.pathname);}catch(e){}startRun(m.section);}};
+  wrap.appendChild(b);wrap.appendChild(n);
+  var home=document.getElementById('homeScreen')||document.body;home.insertBefore(wrap,home.firstChild);
+ }catch(e){}
 })();
 </script>
 </body></html>
