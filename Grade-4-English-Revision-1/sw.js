@@ -1,5 +1,5 @@
 // Grade 4 English Revision 1 offline service worker — v1
-const CACHE = "grade-4-english-revision-1-v15";
+const CACHE = "grade-4-english-revision-1-v16";
 const ASSETS = ["./", "./index.html", "../avatar-voice/mohamed-clips.js"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
