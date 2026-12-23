@@ -1,5 +1,5 @@
 // Grade 4 English Revision 1 offline service worker — v1
-const CACHE = "kg3-language-arts-revision-2-v15";
+const CACHE = "kg3-language-arts-revision-2-v16";
 const ASSETS = ["./", "./index.html"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
