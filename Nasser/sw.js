@@ -1,5 +1,5 @@
-// Nasser Grade 3 offline service worker — v15 (force Nasser avatar visible, cache bust)
-const CACHE = "nasser-grade3-v6";
+// Nasser Grade 3 offline service worker — v16 (avatar position/size + football kit fit)
+const CACHE = "nasser-grade3-v7";
 const ASSETS = ["./", "./index.html", "./assigned-avatar.js", "./avatar-voice.js"];
 
 self.addEventListener("install", (event) => {
