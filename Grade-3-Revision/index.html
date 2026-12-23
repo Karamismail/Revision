@@ -15,21 +15,26 @@ function render(){grid.innerHTML=items.map(function(it){return '<button type="bu
 function place(){if(!cur){acc.style.display="none";return}acc.textContent=cur;acc.style.display="block";var img=document.querySelector(".aaw-img");if(img&&img.offsetParent!==null&&img.getBoundingClientRect().width>0){var r=img.getBoundingClientRect();acc.style.left=(r.left+r.width/2-22)+"px";acc.style.top=(r.top-18)+"px"}else{acc.style.left="18px";acc.style.top="auto";acc.style.bottom="110px"}}
 btn.onclick=function(){panel.classList.toggle("open")};render();place();setInterval(place,600);addEventListener("resize",place)})();</script><!--g3-paper-start--><style>
 #g3PaperBtn{position:fixed;left:12px;bottom:66px;z-index:9998;border:0;border-radius:999px;background:#1a73e8;color:#fff;font-weight:1000;padding:12px 18px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);font-family:inherit}
-#g3Paper{position:fixed;inset:0;z-index:10000;background:#f1f5f9;display:none;overflow:auto;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1B2F4A}
+#g3Paper{position:fixed;inset:0;z-index:10000;background:#0b3d91;display:none;overflow:auto;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1B2F4A}
 #g3Paper.open{display:block}
-#g3Paper .sheet{max-width:900px;margin:0 auto;background:#fff;min-height:100%;padding:18px 18px 60px;box-shadow:0 0 30px rgba(0,0,0,.12)}
-#g3Paper h2{margin:4px 0 2px;font-size:1.8rem}
-#g3Paper .sub{color:#52667E;font-weight:700;margin-bottom:14px}
-#g3Paper .bar{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:#fff;padding:10px 0;z-index:2}
-#g3Paper .bar button,#g3Paper .chip{border:0;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer;background:#e8f0fe;color:#1B2F4A;font-family:inherit}
-#g3Paper .bar button.sel{background:#1a73e8;color:#fff}
-#g3Paper .bar .close{background:#ea4335;color:#fff;margin-left:auto}
-#g3Paper .bar .print{background:#34a853;color:#fff}
-#g3Paper .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
-#g3Paper .chip{background:#fef7e0;font-size:.92rem;text-align:left}
-#g3Paper .chip.sel{background:#f9ab00;color:#fff}
-#g3Paper h3.sec{background:#1a73e8;color:#fff;border-radius:14px;padding:12px 16px;margin:26px 0 14px;font-size:1.15rem}
-#g3Paper .q{border:2px solid #e2e8f0;border-radius:16px;padding:14px 16px;margin:0 0 14px;break-inside:avoid}
+#g3Paper .wrap{max-width:980px;margin:0 auto;padding:16px 14px 60px}
+#g3Paper .card{background:#fff;border-radius:26px;padding:20px 18px 26px;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+#g3Paper h2{margin:2px 0;text-align:center;font-size:2rem}
+#g3Paper .sub{text-align:center;color:#52667E;font-weight:800;margin-bottom:16px}
+#g3Paper .top{display:flex;gap:8px;margin-bottom:14px}
+#g3Paper .top button{border:0;border-radius:999px;padding:10px 18px;font-weight:1000;cursor:pointer;font-family:inherit;color:#fff}
+#g3Paper .back{background:#f9ab00}#g3Paper .close{background:#ea4335;margin-left:auto}#g3Paper .print{background:#34a853}
+#g3Paper .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#g3Paper .tile{border:0;border-radius:22px;color:#fff;padding:26px 12px;cursor:pointer;font-family:inherit;font-weight:1000;font-size:1.25rem;box-shadow:0 8px 0 rgba(0,0,0,.22)}
+#g3Paper .tile:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,0,0,.22)}
+#g3Paper .tile .ic{display:block;font-size:2.4rem;margin-bottom:6px}
+#g3Paper .tile .n{display:block;font-size:.95rem;opacity:.92;margin-top:5px}
+#g3Paper .secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+#g3Paper .sectile{border:0;border-radius:20px;color:#fff;padding:20px 14px;cursor:pointer;font-family:inherit;font-weight:1000;font-size:1.05rem;text-align:left;box-shadow:0 7px 0 rgba(0,0,0,.22)}
+#g3Paper .sectile:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.22)}
+#g3Paper .sectile .n{display:block;font-size:.9rem;opacity:.92;margin-top:5px}
+#g3Paper h3.file{color:#fff;border-radius:16px;padding:14px 16px;margin:4px 0 16px;font-size:1.25rem}
+#g3Paper .q{border:2px solid #e2e8f0;border-radius:16px;padding:14px 16px;margin:0 0 14px;break-inside:avoid;background:#fff}
 #g3Paper .q .qt{font-weight:900;font-size:1.08rem;margin-bottom:10px;white-space:pre-wrap}
 #g3Paper .q img{max-width:340px;width:100%;border-radius:12px;display:block;margin:8px 0}
 #g3Paper .passage{background:#f8fafc;border-left:5px solid #f9ab00;padding:10px 14px;border-radius:10px;margin-bottom:10px;white-space:pre-wrap}
@@ -37,19 +42,16 @@ btn.onclick=function(){panel.classList.toggle("open")};render();place();setInter
 #g3Paper .opt.right{background:#e6f4ea;border:2px solid #34a853;color:#137333}
 #g3Paper .ans{margin-top:10px;font-weight:1000;color:#137333}
 #g3Paper .exp{color:#52667E;margin-top:4px}
-@media print{#g3PaperBtn,#g3ClothesBtn{display:none!important}#g3Paper{position:static;overflow:visible}#g3Paper .bar,#g3Paper .chips{display:none!important}#g3Paper .sheet{box-shadow:none;max-width:none}}
+@media(max-width:560px){#g3Paper .grid{grid-template-columns:1fr 1fr;gap:10px}#g3Paper .tile{font-size:1.05rem;padding:20px 8px}}
+@media print{#g3PaperBtn,#g3ClothesBtn{display:none!important}#g3Paper{position:static;overflow:visible;background:#fff}#g3Paper .top{display:none!important}#g3Paper .wrap{max-width:none;padding:0}#g3Paper .card{box-shadow:none}}
 </style>
 <button id="g3PaperBtn" type="button">📄 Paper</button>
-<div id="g3Paper" role="dialog" aria-label="Paper with answers"><div class="sheet">
-<h2>📄 Paper</h2><div class="sub">Grade 3 Revision — questions with answers · 👨‍🏫 Mr. Karam Ismail</div>
-<div class="bar" id="g3PaperSubjects"></div>
-<div class="chips" id="g3PaperSections"></div>
-<div id="g3PaperBody"></div>
-</div></div>
+<div id="g3Paper" role="dialog" aria-label="Paper with answers"><div class="wrap"><div class="card" id="g3PaperCard"></div></div></div>
 <script id="g3-paper-script">(function(){
-var SUBS=[["language-arts","📚 Language Arts"],["science","🔬 Science"],["social-studies","🌍 Social Studies"],["french","🇫🇷 French"]];
-var cache={},curSub="language-arts",curSec="__all";
-function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var SUBS=[["language-arts","📚","Language Arts","#1a73e8"],["science","🔬","Science","#34a853"],["social-studies","🌍","Social Studies","#f9ab00"],["french","🇫🇷","French","#9334e6"]];
+var COLS=["#1a73e8","#ea4335","#f9ab00","#34a853","#9334e6","#e8710a","#0097a7","#d81b60"];
+var cache={},curSub=null,curSec=null;
+function esc(t){return String(t==null?"":t).replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function questions(sub){
  if(cache[sub])return cache[sub];
  var doc=decodeDoc(DOCS[sub]),mark="const QUESTIONS = ",i=doc.indexOf(mark);
@@ -57,18 +59,37 @@ function questions(sub){
  var rest=doc.slice(i+mark.length),end=rest.indexOf(";\nconst $");
  return cache[sub]=JSON.parse(end>0?rest.slice(0,end):rest);
 }
-function sections(qs){var seen=[],map={};qs.forEach(function(q){if(!map[q.section]){map[q.section]=[];seen.push(q.section)}map[q.section].push(q)});return seen.map(function(n){return[name=n,map[n]]})}
-function render(){
- var qs=questions(curSub),secs=sections(qs);
- document.getElementById("g3PaperSubjects").innerHTML=SUBS.map(function(s){return '<button type="button" data-sub="'+s[0]+'" class="'+(s[0]===curSub?"sel":"")+'">'+s[1]+"</button>"}).join("")+'<button type="button" class="print" id="g3PaperPrint">🖨️ Print</button><button type="button" class="close" id="g3PaperClose">✕ Close</button>';
- document.querySelectorAll("#g3PaperSubjects [data-sub]").forEach(function(b){b.onclick=function(){curSub=b.getAttribute("data-sub");curSec="__all";render()}});
+function sections(qs){var seen=[],map={};qs.forEach(function(q){if(!map[q.section]){map[q.section]=[];seen.push(q.section)}map[q.section].push(q)});return seen.map(function(n){return[n,map[n]]})}
+function subInfo(id){return SUBS.filter(function(s){return s[0]===id})[0]}
+function head(title,sub){return '<h2>📄 '+esc(title)+'</h2><div class="sub">'+esc(sub)+' · 👨‍🏫 Mr. Karam Ismail</div>'}
+function top(back){return '<div class="top">'+(back?'<button type="button" class="back" id="g3PaperBack">‹ Back</button>':"")+(curSec?'<button type="button" class="print" id="g3PaperPrint">🖨️ Print</button>':"")+'<button type="button" class="close" id="g3PaperClose">✕ Close</button></div>'}
+function wire(backFn){
  document.getElementById("g3PaperClose").onclick=function(){document.getElementById("g3Paper").classList.remove("open")};
- document.getElementById("g3PaperPrint").onclick=function(){window.print()};
- document.getElementById("g3PaperSections").innerHTML='<button type="button" class="chip '+(curSec==="__all"?"sel":"")+'" data-sec="__all">📄 All sections ('+qs.length+')</button>'+secs.map(function(s){return '<button type="button" class="chip '+(curSec===s[0]?"sel":"")+'" data-sec="'+esc(s[0])+'">'+esc(s[0])+" ("+s[1].length+")</button>"}).join("");
- document.querySelectorAll("#g3PaperSections [data-sec]").forEach(function(b){b.onclick=function(){curSec=b.getAttribute("data-sec");render()}});
- var show=curSec==="__all"?secs:secs.filter(function(s){return s[0]===curSec});
- document.getElementById("g3PaperBody").innerHTML=show.map(function(s){
-  return '<h3 class="sec">'+esc(s[0])+" · "+s[1].length+" questions</h3>"+s[1].map(function(q,n){
+ var b=document.getElementById("g3PaperBack");if(b)b.onclick=backFn;
+ var p=document.getElementById("g3PaperPrint");if(p)p.onclick=function(){window.print()};
+ document.getElementById("g3Paper").scrollTop=0;
+}
+function showSubjects(){
+ curSub=null;curSec=null;
+ document.getElementById("g3PaperCard").innerHTML=top(false)+head("Paper","Choose a subject")
+ +'<div class="grid">'+SUBS.map(function(s){return '<button type="button" class="tile" data-sub="'+s[0]+'" style="background:'+s[3]+'"><span class="ic">'+s[1]+'</span>'+esc(s[2])+'<span class="n">'+questions(s[0]).length+' questions with answers</span></button>'}).join("")+"</div>";
+ wire(null);
+ document.querySelectorAll("#g3PaperCard [data-sub]").forEach(function(b){b.onclick=function(){showSections(b.getAttribute("data-sub"))}});
+}
+function showSections(sub){
+ curSub=sub;curSec=null;
+ var info=subInfo(sub),secs=sections(questions(sub));
+ document.getElementById("g3PaperCard").innerHTML=top(true)+head(info[2]+" Paper","Choose a section")
+ +'<div class="secgrid">'+secs.map(function(s,i){return '<button type="button" class="sectile" data-sec="'+esc(s[0])+'" style="background:'+COLS[i%COLS.length]+'">📄 '+esc(s[0])+'<span class="n">'+s[1].length+' questions with answers</span></button>'}).join("")+"</div>";
+ wire(showSubjects);
+ document.querySelectorAll("#g3PaperCard [data-sec]").forEach(function(b){b.onclick=function(){showFile(sub,b.getAttribute("data-sec"))}});
+}
+function showFile(sub,sec){
+ curSub=sub;curSec=sec;
+ var info=subInfo(sub),qs=sections(questions(sub)).filter(function(s){return s[0]===sec})[0][1];
+ document.getElementById("g3PaperCard").innerHTML=top(true)
+ +'<h3 class="file" style="background:'+info[3]+'">📄 '+esc(info[2])+" · "+esc(sec)+" · "+qs.length+" questions</h3>"
+ +qs.map(function(q,n){
    var opts=(q.options||[]).map(function(o,i){return '<div class="opt '+(i===q.correctIndex?"right":"")+'">'+"ABCD"[i]+". "+esc(o)+(i===q.correctIndex?" ✓":"")+"</div>"}).join("");
    return '<div class="q"><div class="qt">'+(n+1)+". "+esc(q.question)+"</div>"
     +(q.passage?'<div class="passage">'+esc(q.passage)+"</div>":"")
@@ -77,13 +98,11 @@ function render(){
     +'<div class="ans">✅ Answer: '+esc((q.options||[])[q.correctIndex])+"</div>"
     +(q.explanation?'<div class="exp">'+esc(q.explanation)+"</div>":"")
     +"</div>";
-  }).join("");
  }).join("");
+ wire(function(){showSections(sub)});
 }
 document.getElementById("g3PaperBtn").onclick=function(){
- var h=(location.hash||"").replace("#","");
- if(SUBS.some(function(s){return s[0]===h})){curSub=h;curSec="__all"}
- render();
- var el=document.getElementById("g3Paper");el.classList.add("open");el.scrollTop=0;
+ showSubjects();
+ document.getElementById("g3Paper").classList.add("open");
 };
 })();</script><!--g3-paper-end--></body></html>
