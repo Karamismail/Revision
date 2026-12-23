@@ -1100,4 +1100,20 @@ body.kg3-fixed .arrow{width:36px;height:36px;font-size:22px}
 })();
 </script>
 <!-- /kg3-sticker-v1 -->
-<div id="karamBadge" style="position:fixed;top:10px;right:10px;z-index:10000;background:#F9AB00;color:#1B2F4A;font-weight:900;padding:8px 14px;border-radius:999px;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:15px;pointer-events:none">👨‍🏫 Mr. Karam Ismail</div></body></html>
+<div id="karamBadge" style="position:fixed;top:10px;right:10px;z-index:10000;background:#F9AB00;color:#1B2F4A;font-weight:900;padding:8px 14px;border-radius:999px;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:15px;pointer-events:none">👨‍🏫 Mr. Karam Ismail</div><style id="kg3-fullwidth-laptop">
+/* Laptop/desktop: question card fills the whole width, no empty blue sides */
+html,body{width:100vw!important;max-width:none!important}
+.wrap,body.kg3-fixed .wrap{width:100vw!important;max-width:none!important;margin:0!important;padding:0!important}
+#homeScreen,#quizScreen,#endScreen{width:100vw!important;max-width:none!important}
+.card,body.kg3-fixed #quizScreen .card{width:100vw!important;max-width:none!important;margin:0!important;border-radius:0!important}
+@media(min-width:900px){
+ body.kg3-fixed #quizScreen .card{padding:18px 34px calc(var(--kg3-strip,96px) + 10px)!important}
+ body.kg3-fixed .qtext{font-size:40px!important;margin:14px 4px 12px!important}
+ body.kg3-fixed .opt{font-size:28px!important;max-height:120px!important;padding:14px 22px!important}
+ body.kg3-fixed .qimg{max-height:36dvh!important;max-width:70%!important}
+ body.kg3-fixed .secpill{font-size:16px!important;padding:8px 16px!important}
+ body.kg3-fixed .qcount{font-size:19px!important}
+ body.kg3-fixed #options{gap:14px!important}
+ .card{padding-left:34px!important;padding-right:34px!important}
+}
+</style></body></html>
