@@ -1037,29 +1037,62 @@ window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){re
  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
  function makeDraggable(handle,target,kind){
   if(!handle||handle.dataset.dragAvatar)return; handle.dataset.dragAvatar='1';
-  handle.title='Drag me anywhere! Double-tap to reset.';
+  handle.title='Drag me anywhere! Pinch with two fingers to resize. Double-tap to reset.';
   handle.setAttribute('draggable','false');
   var pos=load()[kind];
   function applyFixed(p){target.style.left=clamp(p.x,0,Math.max(0,innerWidth-target.offsetWidth))+'px';target.style.top=clamp(p.y,0,Math.max(0,innerHeight-target.offsetHeight))+'px';target.style.bottom='auto';target.style.right='auto';}
   function applyFlow(p){handle.style.animation='none';handle.style.position='relative';handle.style.zIndex='9998';handle.style.transform='translate('+p.x+'px,'+p.y+'px)';}
   if(pos){ if(kind==='assigned')applyFixed(pos); else applyFlow(pos); }
+  var baseH=handle.offsetHeight||(innerWidth<=560?96:128),baseW=handle.offsetWidth||(innerWidth<=560?70:92);
+  function applyScale(sc){
+   sc=clamp(sc,0.5,2.5);
+   handle.style.height=Math.round(baseH*sc)+'px';
+   handle.style.maxWidth=Math.round(baseW*sc)+'px';
+   handle.style.width='auto';
+   return sc;
+  }
+  var pinchScale=load()[kind+'Scale']||1;
+  if(pinchScale!==1)applyScale(pinchScale);
+  var pointers={},pinching=false,pinchDist=0,pinchBase=1;
   var sx,sy,ox,oy,moved,lastTap=0;
   handle.addEventListener('pointerdown',function(e){
    if(e.target.closest&&e.target.closest('.aaw-toggle,button'))return;
    e.preventDefault();e.stopPropagation();
-   sx=e.clientX;sy=e.clientY;moved=false;
+   pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+   if(Object.keys(pointers).length===2){
+    pinching=true;moved=true;
+    var pts=Object.values(pointers);
+    pinchDist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)||1;
+    pinchBase=pinchScale;
+   }
+   sx=e.clientX;sy=e.clientY;if(!pinching)moved=false;
    if(kind==='assigned'){var r=target.getBoundingClientRect();ox=r.left;oy=r.top;}
    else{var p=load()[kind]||{x:0,y:0};ox=p.x;oy=p.y;}
    try{handle.setPointerCapture(e.pointerId)}catch(err){}
    handle.classList.add('dragging-avatar');
   });
   handle.addEventListener('pointermove',function(e){
+   if(pointers[e.pointerId])pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+   if(pinching&&Object.keys(pointers).length>=2){
+    e.preventDefault();e.stopPropagation();
+    var pts=Object.values(pointers);
+    var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)||1;
+    pinchScale=applyScale(pinchBase*d/pinchDist);
+    return;
+   }
    if(sx==null)return; var dx=e.clientX-sx,dy=e.clientY-sy;
    if(Math.abs(dx)+Math.abs(dy)>4)moved=true; if(!moved)return;
    e.preventDefault();e.stopPropagation();
    if(kind==='assigned')applyFixed({x:ox+dx,y:oy+dy}); else applyFlow({x:ox+dx,y:oy+dy});
   });
   function end(e){
+   delete pointers[e.pointerId];
+   if(pinching){
+    e.stopPropagation();handle.classList.remove('dragging-avatar');
+    var allS=load();allS[kind+'Scale']=pinchScale;save(allS);
+    if(Object.keys(pointers).length===0){pinching=false;sx=null;}
+    return;
+   }
    if(sx==null)return; e.stopPropagation(); handle.classList.remove('dragging-avatar');
    var all=load();
    if(moved){
@@ -1069,7 +1102,8 @@ window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){re
    }else{
     var now=Date.now();
     if(now-lastTap<400){ // double-tap reset
-     delete all[kind];save(all);
+     delete all[kind];delete all[kind+'Scale'];save(all);pinchScale=1;
+     handle.style.height='';handle.style.maxWidth='';handle.style.width='';
      if(kind==='assigned'){target.style.left='10px';target.style.top='auto';target.style.bottom='10px';target.style.right='auto';}
      else{handle.style.transform='';handle.style.animation='';handle.style.position='';handle.style.zIndex='';}
      lastTap=0;
