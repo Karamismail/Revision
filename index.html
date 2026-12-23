@@ -395,4 +395,74 @@ window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){re
 
 </script>
 <!-- assigned-avatar-end -->
+
+<!-- draggable-avatar-v1 -->
+<style id="draggable-avatar-style">
+#assignedAvatarWidget .aaw-img,.mascot,.mascotimg{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+#assignedAvatarWidget .aaw-img{pointer-events:auto!important}
+.dragging-avatar{cursor:grabbing!important}
+</style>
+<script id="draggable-avatar-script">
+(function(){
+ var KEY='draggableAvatarPos:'+location.pathname;
+ function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+ function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+ function makeDraggable(handle,target,kind){
+  if(!handle||handle.dataset.dragAvatar)return; handle.dataset.dragAvatar='1';
+  handle.title='Drag me anywhere! Double-tap to reset.';
+  handle.setAttribute('draggable','false');
+  var pos=load()[kind];
+  function applyFixed(p){target.style.left=clamp(p.x,0,Math.max(0,innerWidth-target.offsetWidth))+'px';target.style.top=clamp(p.y,0,Math.max(0,innerHeight-target.offsetHeight))+'px';target.style.bottom='auto';target.style.right='auto';}
+  function applyFlow(p){handle.style.animation='none';handle.style.position='relative';handle.style.zIndex='9998';handle.style.transform='translate('+p.x+'px,'+p.y+'px)';}
+  if(pos){ if(kind==='assigned')applyFixed(pos); else applyFlow(pos); }
+  var sx,sy,ox,oy,moved,lastTap=0;
+  handle.addEventListener('pointerdown',function(e){
+   if(e.target.closest&&e.target.closest('.aaw-toggle,button'))return;
+   e.preventDefault();e.stopPropagation();
+   sx=e.clientX;sy=e.clientY;moved=false;
+   if(kind==='assigned'){var r=target.getBoundingClientRect();ox=r.left;oy=r.top;}
+   else{var p=load()[kind]||{x:0,y:0};ox=p.x;oy=p.y;}
+   try{handle.setPointerCapture(e.pointerId)}catch(err){}
+   handle.classList.add('dragging-avatar');
+  });
+  handle.addEventListener('pointermove',function(e){
+   if(sx==null)return; var dx=e.clientX-sx,dy=e.clientY-sy;
+   if(Math.abs(dx)+Math.abs(dy)>4)moved=true; if(!moved)return;
+   e.preventDefault();e.stopPropagation();
+   if(kind==='assigned')applyFixed({x:ox+dx,y:oy+dy}); else applyFlow({x:ox+dx,y:oy+dy});
+  });
+  function end(e){
+   if(sx==null)return; e.stopPropagation(); handle.classList.remove('dragging-avatar');
+   var all=load();
+   if(moved){
+    if(kind==='assigned'){var r=target.getBoundingClientRect();all[kind]={x:r.left,y:r.top};}
+    else all[kind]={x:ox+e.clientX-sx,y:oy+e.clientY-sy};
+    save(all);
+   }else{
+    var now=Date.now();
+    if(now-lastTap<400){ // double-tap reset
+     delete all[kind];save(all);
+     if(kind==='assigned'){target.style.left='10px';target.style.top='auto';target.style.bottom='10px';target.style.right='auto';}
+     else{handle.style.transform='';handle.style.animation='';handle.style.position='';handle.style.zIndex='';}
+     lastTap=0;
+    }else lastTap=now;
+   }
+   sx=null;
+  }
+  handle.addEventListener('pointerup',end);
+  handle.addEventListener('pointercancel',end);
+  handle.addEventListener('touchstart',function(e){e.stopPropagation()},{passive:true});
+  handle.addEventListener('touchmove',function(e){if(moved)e.preventDefault();e.stopPropagation()},{passive:false});
+ }
+ function attach(){
+  var w=document.getElementById('assignedAvatarWidget');
+  if(w){var img=w.querySelector('.aaw-img'); if(img)makeDraggable(img,w,'assigned');}
+  document.querySelectorAll('.mascotimg,.mascot').forEach(function(el,i){makeDraggable(el,el,'default'+(el.id||i));});
+ }
+ attach();
+ new MutationObserver(attach).observe(document.body,{childList:true,subtree:true});
+ addEventListener('resize',function(){var w=document.getElementById('assignedAvatarWidget');var p=load().assigned;if(w&&p){w.style.left=clamp(p.x,0,Math.max(0,innerWidth-w.offsetWidth))+'px';w.style.top=clamp(p.y,0,Math.max(0,innerHeight-w.offsetHeight))+'px';}});
+})();
+</script>
 </body></html>
