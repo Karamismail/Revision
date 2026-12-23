@@ -1,5 +1,5 @@
 // Nasser Grade 3 offline service worker — v14 (iPad Safari lazy-load fix)
-const CACHE = "nasser-grade3-v4";
+const CACHE = "nasser-grade3-v5";
 const ASSETS = ["./", "./index.html", "./assigned-avatar.js", "./avatar-voice.js"];
 
 self.addEventListener("install", (event) => {
