@@ -489,6 +489,7 @@ function avTopic(game,student){return AV_TOPIC+"/assign/"+game+"/"+avHash(avNorm
 function avValid(p,game,student){return !!(p&&AV_CHARS[p.character]&&p.game===game&&avNorm(p.student)===avNorm(student));}
 
 var CFG={"game": "g4english", "nameKeys": ["g4eng1:student"]};
+var __pv=new URLSearchParams(location.search);var PREVIEW_CHAR=__pv.get("previewAvatar")||"";var PREVIEW=!!AV_CHARS[PREVIEW_CHAR];var PREVIEW_NAME=(__pv.get("previewName")||"Teacher Preview").slice(0,60);
 var state={all:null,own:null},studentName="",clients=[],subscribed=[],assigned=null,currentPose="",minimized=false;
 var streakC=0,streakW=0,qKey="",qStart=0,answeredKey="",idleStage=0,screenState="",finishedKey="";
 var widget=document.createElement("div");widget.id="assignedAvatarWidget";widget.style.display="none";
@@ -507,7 +508,7 @@ function setPose(pose,line,anim){
 }
 function greetingLine(){var c=char();return "Hi "+(studentName||"champion")+"! I'm "+(c?c.name:"")+". Let's play! 🎮";}
 function applyAssigned(){
- assigned=state.own||state.all;
+ if(PREVIEW){studentName=PREVIEW_NAME;assigned={v:1,character:PREVIEW_CHAR,student:PREVIEW_NAME,game:CFG.game,ts:Date.now(),preview:true};}else assigned=state.own||state.all;
  var on=!!char();
  widget.style.display=on?"flex":"none";
  document.body.classList.toggle("assigned-avatar-on",on);
@@ -632,7 +633,7 @@ function reactAnswer(good,elapsed){
 }
 function poll(){
  var doc=activeDocument();
- var name=detectName(doc);
+ var name=PREVIEW?PREVIEW_NAME:detectName(doc);
  if(avNorm(name)!==avNorm(studentName)){
   studentName=name;streakC=0;streakW=0;qKey="";answeredKey="";screenState="";
   loadCache();applyAssigned();subscribeTopics();
@@ -669,9 +670,10 @@ function poll(){
  }
  if(screenState!=="home"){screenState="home";setPose("greeting",greetingLine());}
 }
-loadCache();applyAssigned();initMqtt();poll();
+if(PREVIEW){var __b=document.createElement("div");__b.textContent="👁 TEACHER PREVIEW — "+AV_CHARS[PREVIEW_CHAR].name;__b.style.cssText="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:10002;background:#EA4335;color:#fff;font-weight:1000;padding:10px 18px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.3);font-family:inherit";document.body.appendChild(__b);}
+loadCache();applyAssigned();if(!PREVIEW)initMqtt();poll();
 setInterval(poll,220);
-window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){return{student:studentName,assigned:assigned,streakC:streakC,streakW:streakW};},setForTest:function(p){state.own=p;applyAssigned();}};
+window.__avatarAssign={norm:avNorm,hash:avHash,topic:avTopic,state:function(){return{student:studentName,assigned:assigned,preview:PREVIEW,streakC:streakC,streakW:streakW};},setForTest:function(p){state.own=p;applyAssigned();}};
 }catch(e){}})();
 
 </script>
