@@ -86,6 +86,7 @@ button.clean{border:0;border-radius:999px;padding:10px 18px;font:inherit;font-we
   <button class="tabbtn" data-filter="g3boys" type="button"></button>
   <button class="tabbtn" data-filter="mega" type="button"></button>
   <button class="tabbtn" data-filter="g4english" type="button"></button>
+  <button class="tabbtn" data-filter="kg3" type="button"></button>
 </div>
 
 <div class="conn">
@@ -151,6 +152,7 @@ button.clean{border:0;border-radius:999px;padding:10px 18px;font:inherit;font-we
 <option value="g3boys">Grade 3 ولاد</option>
 <option value="mega">Mega Goal 1</option>
 <option value="g4english">Grade 4 English Revision 1</option>
+<option value="kg3">KG3 Language Arts Revision 2</option>
 </select>
 <div class="avlibbtns">
 <button id="avApprove" type="button" disabled>اعتماد ✓</button>
@@ -192,6 +194,7 @@ button.clean{border:0;border-radius:999px;padding:10px 18px;font:inherit;font-we
 <option value="g3">Grade 3 ولاد</option>
 <option value="mega">Mega Goal 1</option>
 <option value="g4english">📖 Grade 4 إنجليزي</option>
+<option value="kg3">🧸 KG3 لغة إنجليزية</option>
 </select>
 <label id="avNameLbl" for="avatarName">٣) اسم الأفاتار (اختياري)</label>
 <input type="text" id="avatarName" maxlength="30" placeholder="مثال: مستر كرم">
@@ -334,11 +337,11 @@ let LANG = "ar";
 try{ const saved=localStorage.getItem("g4dash:lang"); if(saved==="en"||saved==="ar")LANG=saved; }catch(e){}
 let FILTER = "all";
 try{ const f=localStorage.getItem("g4dash:section")||localStorage.getItem("g4dash:filter");
-  if(["all","g4boys","g4girls","g3boys","mega","g4english"].includes(f))FILTER=f;
+  if(["all","g4boys","g4girls","g3boys","mega","g4english","kg3"].includes(f))FILTER=f;
   else if(f==="girls")FILTER="g4girls"; }catch(e){}
 const STR={
 ar:{title:"👨‍🏫 لوحة متابعة الطلاب",subtitle:"مين دخل اللعبة، ومين بيحل دلوقتي، ومين خلّص — بتتحدث لحظيًا لوحدها من غير ما تعمل تحديث للصفحة.",
-all:"📚 الكل",g4boys:"👦 Grade 4 ولاد",g4girls:"👧 Grade 4 بنات",g3boys:"👦 Grade 3 ولاد",mega:"🎓 Mega Goal 1",g4english:"📖 Grade 4 إنجليزي",boysBadge:"👦 ولاد",girlsBadge:"👧 بنات",sectionBadge:{g4boys:"👦 Grade 4 ولاد",g4girls:"👧 Grade 4 بنات",g3boys:"👦 Grade 3 ولاد",mega:"🎓 Mega Goal 1",g4english:"📖 Grade 4 إنجليزي"},
+all:"📚 الكل",g4boys:"👦 Grade 4 ولاد",g4girls:"👧 Grade 4 بنات",g3boys:"👦 Grade 3 ولاد",mega:"🎓 Mega Goal 1",g4english:"📖 Grade 4 إنجليزي",kg3:"🧸 KG3",boysBadge:"👦 ولاد",girlsBadge:"👧 بنات",sectionBadge:{g4boys:"👦 Grade 4 ولاد",g4girls:"👧 Grade 4 بنات",g3boys:"👦 Grade 3 ولاد",mega:"🎓 Mega Goal 1",g4english:"📖 Grade 4 إنجليزي",kg3:"🧸 KG3"},
 solvingC:"🟢 بيحلوا دلوقتي",enteredC:"⚪ دخلوا ومش بيحلوا",finishedC:"✅ خلّصوا النهاردة",
 empty:"لسه مفيش طالب ظاهر.<br>أول ما طالب يفتح رابط اللعبة (GitHub) ويكتب اسمه، هيظهر هنا على طول.",
 finTitle:"🏁 اللي خلّصوا النهاردة",finEmpty:"مفيش حد خلّص النهاردة لسه.",
@@ -351,13 +354,13 @@ train:"تدريب بنك الأخطاء",full:"الاختبار الكامل",
 reached:(q,t,d,c)=>"وصل للسؤال <b>"+q+"</b> من <b>"+t+"</b> · جاوب "+d+" · صح لحد دلوقتي: <b>"+c+"</b>",
 score:"الدرجة",started:"بدأ",lastSeen:"آخر ظهور",
 now:"دلوقتي",secAgo:n=>"من "+n+" ثانية",minAgo:n=>"من "+n+" دقيقة",hourAgo:n=>"من "+n+" ساعة",
-subjects:{"Language Arts G 4":"لغة إنجليزية G4","Science G 4":"علوم G4","Social Studies G 4":"دراسات اجتماعية G4","Computer G 4":"كمبيوتر G4","Language Arts G 3":"لغة إنجليزية G3","Science G 3":"علوم G3","Social Studies G 3":"دراسات اجتماعية G3","French G 3":"فرنساوي G3","Mega Goal 1":"Mega Goal 1","English Revision 1":"مراجعة إنجليزي 1"},
+subjects:{"Language Arts G 4":"لغة إنجليزية G4","Science G 4":"علوم G4","Social Studies G 4":"دراسات اجتماعية G4","Computer G 4":"كمبيوتر G4","Language Arts G 3":"لغة إنجليزية G3","Science G 3":"علوم G3","Social Studies G 3":"دراسات اجتماعية G3","French G 3":"فرنساوي G3","Mega Goal 1":"Mega Goal 1","English Revision 1":"مراجعة إنجليزي 1","Language Arts Revision 2":"لغة إنجليزية KG3 مراجعة 2"},
 reportTitle:"تقرير متابعة الطلاب",reportDate:"تاريخ التقرير",reportFilter:"العرض",
 colName:"الاسم",colGroup:"القسم",colSubject:"المادة",colStatus:"الحالة",colProgress:"التقدم",colCorrect:"صح",colScore:"الدرجة",colStarted:"بدأ",colLast:"آخر ظهور",
 summary:(a,b,c)=>"بيحلوا دلوقتي: "+a+" · دخلوا ومش بيحلوا: "+b+" · خلّصوا النهاردة: "+c,
 noStudents:"مفيش طلاب في العرض ده."},
 en:{title:"👨‍🏫 Student Live Dashboard",subtitle:"Who entered the game, who is solving now, and who finished — updates live by itself, no refresh needed.",
-all:"📚 All",g4boys:"👦 Grade 4 Boys",g4girls:"👧 Grade 4 Girls",g3boys:"👦 Grade 3 Boys",mega:"🎓 Mega Goal 1",g4english:"📖 Grade 4 English",boysBadge:"👦 Boys",girlsBadge:"👧 Girls",sectionBadge:{g4boys:"👦 Grade 4 Boys",g4girls:"👧 Grade 4 Girls",g3boys:"👦 Grade 3 Boys",mega:"🎓 Mega Goal 1",g4english:"📖 Grade 4 English"},
+all:"📚 All",g4boys:"👦 Grade 4 Boys",g4girls:"👧 Grade 4 Girls",g3boys:"👦 Grade 3 Boys",mega:"🎓 Mega Goal 1",g4english:"📖 Grade 4 English",kg3:"🧸 KG3",boysBadge:"👦 Boys",girlsBadge:"👧 Girls",sectionBadge:{g4boys:"👦 Grade 4 Boys",g4girls:"👧 Grade 4 Girls",g3boys:"👦 Grade 3 Boys",mega:"🎓 Mega Goal 1",g4english:"📖 Grade 4 English",kg3:"🧸 KG3"},
 solvingC:"🟢 Solving now",enteredC:"⚪ Entered, not solving",finishedC:"✅ Finished today",
 empty:"No student shown yet.<br>As soon as a student opens the game link (GitHub) and writes their name, they will appear here right away.",
 finTitle:"🏁 Finished today",finEmpty:"Nobody has finished today yet.",
@@ -370,7 +373,7 @@ train:"Mistake Bank training",full:"Full test",
 reached:(q,t,d,c)=>"On question <b>"+q+"</b> of <b>"+t+"</b> · answered "+d+" · correct so far: <b>"+c+"</b>",
 score:"Score",started:"Started",lastSeen:"Last seen",
 now:"just now",secAgo:n=>n+"s ago",minAgo:n=>n+"m ago",hourAgo:n=>n+"h ago",
-subjects:{"English Revision 1":"English Revision 1"},
+subjects:{"English Revision 1":"English Revision 1","Language Arts Revision 2":"KG3 Language Arts Revision 2"},
 reportTitle:"Student Progress Report",reportDate:"Report date",reportFilter:"View",
 colName:"Name",colGroup:"Section",colSubject:"Subject",colStatus:"Status",colProgress:"Progress",colCorrect:"Correct",colScore:"Score",colStarted:"Started",colLast:"Last seen",
 summary:(a,b,c)=>"Solving now: "+a+" · Entered not solving: "+b+" · Finished today: "+c,
@@ -382,6 +385,7 @@ function sectionOf(p){
   if(/mega/i.test(String(p.grade||"")+" "+String(p.subject||"")))return "mega";
   const grade=String(p.grade||"")+" "+String(p.subject||"");
   const isG3=/\bG\s*3\b|Grade\s*3/i.test(grade);
+  if(/\bKG\s*3\b/i.test(grade))return "kg3";
   if(/english revision/i.test(grade))return "g4english";
   if(groupOf(p)==="girls")return "g4girls";
   return isG3?"g3boys":"g4boys";
@@ -640,7 +644,7 @@ var AV_CHARS={
  mohamed:{name:"Mohamed Faris",ar:"محمد فارس",poses:AV_ASSETS.mohamed},
  amer:{name:"Amer Aldosari",ar:"عامر الدوسري",poses:AV_ASSETS.amer}
 };
-var AV_GAMES={all:"الكل — كل الألعاب",g4boys:"Grade 4 ولاد",g4girls:"Grade 4 بنات",g3boys:"Grade 3 ولاد",mega:"Mega Goal 1",g4english:"Grade 4 English Revision 1"};
+var AV_GAMES={all:"الكل — كل الألعاب",g4boys:"Grade 4 ولاد",g4girls:"Grade 4 بنات",g3boys:"Grade 3 ولاد",mega:"Mega Goal 1",g4english:"Grade 4 English Revision 1",kg3:"KG3 Language Arts Revision 2"};
 function avNorm(s){return String(s||"").normalize("NFKC").trim().toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ");}
 function avHash(str){function h(seed){var x=0xdeadbeef^seed,y=0x41c6ce57^seed;for(var i=0;i<str.length;i++){var ch=str.charCodeAt(i);x=Math.imul(x^ch,2654435761);y=Math.imul(y^ch,1597334677);}x=Math.imul(x^(x>>>16),2246822507)^Math.imul(y^(y>>>13),3266489909);y=Math.imul(y^(y>>>16),2246822507)^Math.imul(x^(x>>>13),3266489909);return (y>>>0).toString(16).padStart(8,"0")+(x>>>0).toString(16).padStart(8,"0");}return h(0)+h(97);}
 function avTopic(game,student){return AV_TOPIC+"/assign/"+game+"/"+avHash(avNorm(student));}
@@ -669,7 +673,7 @@ function selectChar(id){selected=id;renderGallery();updateForm();}
 function previewChar(id){
  var game=$("avGame").value;
  if(game==="all")game=(id==="madawi"?"g4english":"g3boys");
- var urls={g4boys:"../",g4girls:"../Grade-4-Girls/",g3boys:"../Grade-3-Revision/",mega:"../Mega-Goal-1/",g4english:"../Grade-4-English-Revision-1/"};
+ var urls={g4boys:"../",g4girls:"../Grade-4-Girls/",g3boys:"../Grade-3-Revision/",mega:"../Mega-Goal-1/",g4english:"../Grade-4-English-Revision-1/",kg3:"../KG3-Language-Arts-Revision-2/"};
  var name=$("avStudent").value.trim()||"Teacher Preview";
  window.open(urls[game]+"?previewAvatar="+encodeURIComponent(id)+"&previewName="+encodeURIComponent(name),"_blank");
 }
@@ -731,7 +735,8 @@ function hookClients(){
 }
 function inferGame(text){
  if(/Mega Goal/i.test(text))return "mega";
- if(/Grade 4 English|إنجليزي|English Revision/i.test(text))return "g4english";
+ if(/KG3/i.test(text))return "kg3";
+  if(/Grade 4 English|إنجليزي|English Revision/i.test(text))return "g4english";
  if(/Grade 3/i.test(text))return "g3boys";
  if(/بنات|Girls/i.test(text))return "g4girls";
  if(/Grade 4|ولاد/i.test(text))return "g4boys";
