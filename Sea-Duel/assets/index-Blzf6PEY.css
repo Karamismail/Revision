@@ -41,3 +41,74 @@
  .sd-pk-view .sd-pk-caption{max-width:calc(100% - 138px)}
 }
 @media (prefers-reduced-motion:reduce){.sd-pk-cam,.sd-pk-cam-body{animation:none!important}}
+
+/* Sea Duel responsive any-screen v14: phone / tablet / laptop / projector / landscape */
+@media screen{
+html,body,#root{width:100%;height:100%;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow:hidden;overscroll-behavior:none}
+#root{display:flex;min-width:0}
+.duel{flex:1 1 auto;width:100%;max-width:100%;min-width:0;height:100vh;height:100svh;height:100dvh;min-height:0!important;box-sizing:border-box;overflow:hidden!important;gap:clamp(5px,1.1dvh,12px);padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.duel *,.duel *::before,.duel *::after{box-sizing:border-box}
+.duel img,.duel video,.duel canvas{max-width:100%}
+.duel-bar{flex:0 1 auto;min-width:0;max-width:100%;flex-wrap:wrap;row-gap:6px}
+.duel-bar>*{min-width:0;max-width:100%}
+.duel-title{font-size:clamp(17px,2.4vw,30px);line-height:1.1;overflow-wrap:anywhere}
+.duel-btn,.duel-seg button,.duel-mini,.duel-mute{min-height:40px;touch-action:manipulation}
+.duel .duel-stage{flex:1 1 auto!important;min-height:0!important;max-height:none!important;width:100%;min-width:0;max-width:100%}
+.duel-bottom{flex:0 1 auto;min-height:0;width:100%;min-width:0;max-width:100%;max-height:46dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.duel-q{max-width:100%;min-width:0;overflow-wrap:anywhere}
+.duel-qtext{font-size:clamp(16px,2vw,26px);line-height:1.35;overflow-wrap:anywhere}
+.duel-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(6px,1vw,12px);min-width:0}
+.duel-opt{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.duel-side{min-width:0;max-width:49%}
+.duel-seats{min-width:0;max-width:100%}
+.duel-seat{min-width:0}
+.duel-face{max-width:100%}
+.duel-name{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.duel-drawer{max-width:min(94vw,600px);max-height:94dvh;overflow-y:auto;overscroll-behavior:contain}
+.duel-ws-dialog,.dec-revision-dialog,.sd-lc-dialog{width:min(96vw,980px);max-width:96vw;max-height:94dvh;overflow-y:auto;overscroll-behavior:contain}
+.duel-league-table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.duel input,.duel select,.duel textarea{max-width:100%}
+.duel-sidetab{max-height:70dvh}
+}
+@media screen and (max-width:1024px){
+.duel-bottom{max-height:50dvh}
+.duel-qtext{font-size:clamp(16px,2.6vw,24px)}
+}
+@media screen and (max-width:640px){
+.duel{gap:6px;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+.duel-title{font-size:clamp(16px,5vw,22px)}
+.duel-bar{gap:6px}
+.duel-btn{padding-inline:9px}
+.duel-bottom{max-height:54dvh}
+.duel-opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.duel input,.duel select,.duel textarea{font-size:16px}
+.duel-drawer{width:min(96vw,600px)}
+}
+@media screen and (max-width:420px){
+.duel-opts{grid-template-columns:1fr}
+.duel-bottom{max-height:56dvh}
+.duel-btn,.duel-seg button{min-height:38px}
+}
+@media screen and (max-width:340px){
+.duel-title{font-size:15px}
+.duel-qtext{font-size:15px}
+.duel-bottom{max-height:58dvh}
+}
+@media screen and (orientation:landscape) and (max-height:520px){
+.duel{gap:4px;padding:max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.duel-bar{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.duel-bar::-webkit-scrollbar{display:none}
+.duel-bar>*{flex:0 0 auto}
+.duel-title{font-size:clamp(15px,2.4vw,21px);white-space:nowrap}
+.duel-btn,.duel-seg button,.duel-mini,.duel-mute{min-height:34px}
+.duel-bottom{max-height:46dvh}
+.duel-qtext{font-size:clamp(15px,2vw,21px)}
+.duel-opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+}
+@media screen and (min-width:1600px){
+.duel{padding:max(14px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+.duel-qtext{font-size:clamp(22px,1.6vw,32px)}
+.duel-bottom{max-height:42dvh}
+}
