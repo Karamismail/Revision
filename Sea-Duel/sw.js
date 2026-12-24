@@ -1,5 +1,5 @@
 
-const CACHE='sea-duel-v1';
+const CACHE='sea-duel-v2';
 const MIME={jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',png:'image/png',mp4:'video/mp4',mp3:'audio/mpeg',zip:'application/zip'};
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim())});
