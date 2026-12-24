@@ -54,7 +54,7 @@ function data(sub){
 }
 function questions(sub){return data(sub).qs}
 function imgSrc(sub,q){if(!q.image)return "";if(String(q.image).indexOf("data:")===0)return q.image;return data(sub).imgs[q.image]||""}
-function sections(sub){var d=data(sub),seen=[],map={};d.qs.forEach(function(q){var s=d.groups[q.id]||d.groups[String(q.id)]||q.section||"Questions";if(!map[s]){map[s]=[];seen.push(s)}map[s].push(q)});var ordered=(d.order||[]).filter(function(n){return map[n]});seen.forEach(function(n){if(ordered.indexOf(n)<0)ordered.push(n)});return ordered.map(function(n){return[n,map[n]]})}
+function sections(sub){var qs=data(sub).qs,n=qs.length,base=Math.floor(n/4),rem=n%4,out=[],i=0;for(var k=0;k<4;k++){var size=base+(k<rem?1:0);out.push(["Part "+(k+1),qs.slice(i,i+size)]);i+=size}return out}
 function secIcon(n){n=String(n||"").toLowerCase();if(n.indexOf("grammar")>=0)return "✏️";if(n.indexOf("phonics")>=0)return "🔊";if(n.indexOf("vocab")>=0)return "🖼️";if(n.indexOf("reading")>=0)return "📖";return "📄"}
 function subInfo(id){return SUBS.filter(function(s){return s[0]===id})[0]}
 function head(title,sub){return '<h2>📄 '+esc(title)+'</h2><div class="sub">'+esc(sub)+' · 👨‍🏫 Mr. Karam Ismail</div>'}
@@ -75,7 +75,7 @@ function showSubjects(){
 function showSections(sub){
  curSub=sub;curSec=null;
  var info=subInfo(sub),secs=sections(sub);
- document.getElementById("g4PaperCard").innerHTML=top(true)+head(info[2]+" Paper","Choose a section")
+ document.getElementById("g4PaperCard").innerHTML=top(true)+head(info[2]+" Paper","Choose a part")
  +'<div class="secgrid">'+secs.map(function(s,i){return '<button type="button" class="sectile" data-sec="'+esc(s[0])+'" style="background:'+COLS[i%COLS.length]+'">'+secIcon(s[0])+' '+esc(s[0])+'<span class="n">'+s[1].length+' questions with answers</span></button>'}).join("")+"</div>";
  wire(showSubjects);
  document.querySelectorAll("#g4PaperCard [data-sec]").forEach(function(b){b.onclick=function(){showFile(sub,b.getAttribute("data-sec"))}});
