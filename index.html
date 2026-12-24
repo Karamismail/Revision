@@ -99,4 +99,38 @@ document.getElementById("g4PaperBtn").onclick=function(){
 if(/[?&]paper=1/.test(location.search)){showSubjects();document.getElementById("g4Paper").classList.add("open")}
 window.__g4Paper={subjects:function(){return SUBS.map(function(s){return[s[0],questions(s[0]).length,sections(questions(s[0])).length]})}};
 })();</script><!--g4-paper-end-->
-</body></html>
+<!--g4-adam-no-french-start--><script id="g4-adam-no-french">(function(){
+function norm(v){return String(v||"").toLowerCase().replace(/[\u064b-\u065f\u0670]/g,"").replace(/[\u0622\u0623\u0625]/g,"\u0627").replace(/[^a-z0-9\u0600-\u06ff]/g,"")}
+function isAdamName(v){var n=norm(v);return n.indexOf("adam")===0||n.indexOf("\u0627\u062f\u0645")>=0}
+function nameFromValue(v){if(!v)return "";try{var o=JSON.parse(v);return typeof o==="string"?o:(o&&o.name)||""}catch(e){return v}}
+function currentNames(){
+ var q=new URLSearchParams(location.search);
+ if(q.get("previewName"))return[q.get("previewName")];
+ var names=[],keys=["g4rev:student","g4la:student","scienceg4:student","socialstudiesg4:student","computerg4:student","g4fr:student"];
+ keys.forEach(function(k){try{var n=nameFromValue(localStorage.getItem(k));if(n)names.push(n)}catch(e){}});
+ try{var pill=document.getElementById("playingPill");if(pill){var m=pill.textContent.match(/Playing as:\s*(.+)/);if(m)names.push(m[1])}}catch(e){}
+ try{var f=document.getElementById("frame"),d=f&&f.contentDocument;if(d){var inp=d.getElementById("nameInput");if(inp&&inp.value)names.push(inp.value);var pp=d.getElementById("playingPill");if(pp){var m2=pp.textContent.match(/Playing as:\s*(.+)/);if(m2)names.push(m2[1])}}}catch(e){}
+ return names;
+}
+function isAdam(){return currentNames().some(isAdamName)}
+function apply(){
+ var adam=isAdam();
+ document.body.classList.toggle("adam-no-french",adam);
+ var tile=document.querySelector('button.subject[data-prefix="frenchg4:v1:"]');
+ if(tile)tile.style.display=adam?"none":"";
+ var sub=document.querySelector("p.sub");
+ if(sub)sub.textContent=adam?"Language Arts \u00b7 Science \u00b7 Social Studies \u00b7 Computer \u2014 266 questions!":"Language Arts \u00b7 Science \u00b7 Social Studies \u00b7 Computer \u00b7 French \u2014 310 questions!";
+ document.querySelectorAll('#g4PaperCard [data-sub="french"]').forEach(function(b){b.style.display=adam?"none":""});
+ if(adam){
+   var card=document.getElementById("g4PaperCard");
+   if(card&&/French G 4/.test(card.textContent)&&document.getElementById("g4Paper").classList.contains("open")){
+     var back=document.getElementById("g4PaperBack");if(back)back.click();
+   }
+   if(location.hash==="#french"&&typeof goHome==="function")goHome();
+ }
+ return adam;
+}
+if(typeof openTest==="function"){var _openTest=openTest;openTest=function(z){if(z==="french"&&isAdam()){apply();if(typeof goHome==="function")goHome();return}return _openTest(z)}}
+apply();setInterval(apply,700);
+window.__g4AdamNoFrench={isAdamName:isAdamName,isAdam:isAdam,apply:apply,currentNames:currentNames};
+})();</script><!--g4-adam-no-french-end--></body></html>
