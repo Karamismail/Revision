@@ -1,8 +1,8 @@
 
-const CACHE='sea-duel-v2';
+const CACHE='sea-duel-v3';
 const MIME={jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',png:'image/png',mp4:'video/mp4',mp3:'audio/mpeg',zip:'application/zip'};
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest'])).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim())});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 function b64bytes(t){const bin=atob(t.trim());const b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return b;}
 async function decoded(url){
   const cache=await caches.open(CACHE);
