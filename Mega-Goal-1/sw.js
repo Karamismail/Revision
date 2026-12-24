@@ -1,5 +1,5 @@
 // Mega Goal 1 offline service worker — v12
-const CACHE = "mega-goal-1-v27";
+const CACHE = "mega-goal-1-v28";
 const ASSETS = ["./", "./index.html", "../avatar-voice/mohamed-clips.js"];
 
 self.addEventListener("install", (event) => {
