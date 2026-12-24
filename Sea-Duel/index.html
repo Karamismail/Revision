@@ -1,17 +1,35 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/><meta name="robots" content="noindex,nofollow"/><meta name="theme-color" content="#050b1d"/><link rel="manifest" href="manifest.webmanifest?v=14"/><link rel="icon" href="icon-192.png"/><title>Sea Duel Classroom</title></head><body><div id="root"></div><p id="loading" style="font:18px system-ui;text-align:center;margin-top:40vh">Loading Sea Duel…</p><script>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/><meta name="robots" content="noindex,nofollow"/><meta name="theme-color" content="#050b1d"/><link rel="manifest" href="manifest.webmanifest?v=15"/><link rel="icon" href="icon-192.png"/><title>Sea Duel Classroom</title></head><body><div id="root"></div><p id="loading" style="font:18px system-ui;text-align:center;margin-top:40vh">Loading Sea Duel…</p><script>
 (async()=>{
- const V='14';
+ const V='15', PV='13'; // app parts unchanged since v13: reuse cached copies, do not re-download 12MB
+ const load=document.getElementById('loading');
  try{ if('serviceWorker' in navigator){
-   const hadController=!!navigator.serviceWorker.controller;
-   navigator.serviceWorker.addEventListener('controllerchange',()=>{
-     if(hadController&&!sessionStorage.getItem('sd-reloaded-'+V)){sessionStorage.setItem('sd-reloaded-'+V,'1');location.reload();}
-   });
-   const reg=await navigator.serviceWorker.register('sw.js?v='+V,{updateViaCache:'none'});
-   reg.update().catch(()=>{});
-   if(!navigator.serviceWorker.controller) await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}));
+   // Never block opening on the service worker, and never force a reload:
+   // register in the background, wait at most 2s for control, then continue either way.
+   const regP=navigator.serviceWorker.register('sw.js?v='+V,{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});return r;}).catch(()=>null);
+   if(!navigator.serviceWorker.controller){
+     await Promise.race([regP,new Promise(r=>setTimeout(r,2000))]);
+     if(!navigator.serviceWorker.controller)
+       await Promise.race([new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true})),new Promise(r=>setTimeout(r,2000))]);
+   }
  } }catch(e){}
- const l=document.createElement('link');l.rel='stylesheet';l.href='assets/index-Blzf6PEY.css?v='+V;document.head.appendChild(l);
- const parts=await Promise.all(Array.from({length:5},(_,i)=>fetch('assets/app.js.part'+i+'.txt?v='+V).then(r=>r.text())));
- const s=document.createElement('script');s.type='module';s.src=URL.createObjectURL(new Blob([parts.join('')],{type:'text/javascript'}));s.onload=()=>document.getElementById('loading')?.remove();document.body.appendChild(s);
+ const l=document.createElement('link');l.rel='stylesheet';l.href='assets/index-Blzf6PEY.css?v=14';document.head.appendChild(l);
+ let done=0;
+ const fetchPart=async i=>{
+   for(let a=0;a<3;a++){
+     try{ const r=await fetch('assets/app.js.part'+i+'.txt?v='+PV); if(!r.ok) throw new Error(r.status);
+       const t=await r.text(); done++; if(load) load.textContent='Loading Sea Duel… '+Math.round(done/5*100)+'%'; return t;
+     }catch(e){ if(a===2) throw e; await new Promise(r=>setTimeout(r,800)); }
+   }
+ };
+ try{
+   const parts=await Promise.all(Array.from({length:5},(_,i)=>fetchPart(i)));
+   const s=document.createElement('script');s.type='module';
+   s.src=URL.createObjectURL(new Blob([parts.join('')],{type:'text/javascript'}));
+   s.onload=()=>load?.remove();
+   s.onerror=()=>{ if(load) load.innerHTML='Sea Duel could not start. <button onclick="location.reload()" style="font-size:18px;padding:8px 18px">Retry</button>'; };
+   document.body.appendChild(s);
+ }catch(e){
+   if(load) load.innerHTML='Sea Duel could not load. Check the internet, then <button onclick="location.reload()" style="font-size:18px;padding:8px 18px">Retry</button>';
+ }
  })();
 </script></body></html>
