@@ -45,11 +45,17 @@ function data(sub){
  var qs=parseArr(doc,"const QUESTIONS = ")||[];
  var imgs={},mi=doc.indexOf("const IMAGES = ");
  if(mi>=0){var r=doc.slice(mi+15),e=r.indexOf(";\nconst QUESTIONS");try{imgs=JSON.parse(e>0?r.slice(0,e):r)}catch(err){}}
- return cache[sub]={qs:qs,imgs:imgs};
+ var groups={},order=[];
+ var gi=doc.indexOf("const SECTION_GROUP_OF = ");
+ if(gi>=0){var gr=doc.slice(gi+25),ge=gr.indexOf("; const SECTION_ORDER");try{groups=JSON.parse(ge>0?gr.slice(0,ge):gr)}catch(err){}}
+ var oi=doc.indexOf("const SECTION_ORDER = ");
+ if(oi>=0){var orr=doc.slice(oi+22),oe=orr.indexOf("; let selectedSection");try{order=JSON.parse(oe>0?orr.slice(0,oe):orr)}catch(err){}}
+ return cache[sub]={qs:qs,imgs:imgs,groups:groups,order:order};
 }
 function questions(sub){return data(sub).qs}
 function imgSrc(sub,q){if(!q.image)return "";if(String(q.image).indexOf("data:")===0)return q.image;return data(sub).imgs[q.image]||""}
-function sections(qs){var seen=[],map={};qs.forEach(function(q){var s=q.section||"Questions";if(!map[s]){map[s]=[];seen.push(s)}map[s].push(q)});return seen.map(function(n){return[n,map[n]]})}
+function sections(sub){var d=data(sub),seen=[],map={};d.qs.forEach(function(q){var s=d.groups[q.id]||d.groups[String(q.id)]||q.section||"Questions";if(!map[s]){map[s]=[];seen.push(s)}map[s].push(q)});var ordered=(d.order||[]).filter(function(n){return map[n]});seen.forEach(function(n){if(ordered.indexOf(n)<0)ordered.push(n)});return ordered.map(function(n){return[n,map[n]]})}
+function secIcon(n){n=String(n||"").toLowerCase();if(n.indexOf("grammar")>=0)return "✏️";if(n.indexOf("phonics")>=0)return "🔊";if(n.indexOf("vocab")>=0)return "🖼️";if(n.indexOf("reading")>=0)return "📖";return "📄"}
 function subInfo(id){return SUBS.filter(function(s){return s[0]===id})[0]}
 function head(title,sub){return '<h2>📄 '+esc(title)+'</h2><div class="sub">'+esc(sub)+' · 👨‍🏫 Mr. Karam Ismail</div>'}
 function top(back){return '<div class="top">'+(back?'<button type="button" class="back" id="g4PaperBack">‹ Back</button>':"")+(curSec?'<button type="button" class="print" id="g4PaperPrint">🖨️ Print</button>':"")+'<button type="button" class="close" id="g4PaperClose">✕ Close</button></div>'}
@@ -68,15 +74,15 @@ function showSubjects(){
 }
 function showSections(sub){
  curSub=sub;curSec=null;
- var info=subInfo(sub),secs=sections(questions(sub));
+ var info=subInfo(sub),secs=sections(sub);
  document.getElementById("g4PaperCard").innerHTML=top(true)+head(info[2]+" Paper","Choose a section")
- +'<div class="secgrid">'+secs.map(function(s,i){return '<button type="button" class="sectile" data-sec="'+esc(s[0])+'" style="background:'+COLS[i%COLS.length]+'">📄 '+esc(s[0])+'<span class="n">'+s[1].length+' questions with answers</span></button>'}).join("")+"</div>";
+ +'<div class="secgrid">'+secs.map(function(s,i){return '<button type="button" class="sectile" data-sec="'+esc(s[0])+'" style="background:'+COLS[i%COLS.length]+'">'+secIcon(s[0])+' '+esc(s[0])+'<span class="n">'+s[1].length+' questions with answers</span></button>'}).join("")+"</div>";
  wire(showSubjects);
  document.querySelectorAll("#g4PaperCard [data-sec]").forEach(function(b){b.onclick=function(){showFile(sub,b.getAttribute("data-sec"))}});
 }
 function showFile(sub,sec){
  curSub=sub;curSec=sec;
- var info=subInfo(sub),qs=sections(questions(sub)).filter(function(s){return s[0]===sec})[0][1];
+ var info=subInfo(sub),qs=sections(sub).filter(function(s){return s[0]===sec})[0][1];
  document.getElementById("g4PaperCard").innerHTML=top(true)
  +'<h3 class="file" style="background:'+info[3]+'">📄 '+esc(info[2])+" · "+esc(sec)+" · "+qs.length+" questions</h3>"
  +qs.map(function(q,n){
@@ -97,7 +103,7 @@ document.getElementById("g4PaperBtn").onclick=function(){
  document.getElementById("g4Paper").classList.add("open");
 };
 if(/[?&]paper=1/.test(location.search)){showSubjects();document.getElementById("g4Paper").classList.add("open")}
-window.__g4Paper={subjects:function(){return SUBS.map(function(s){return[s[0],questions(s[0]).length,sections(questions(s[0])).length]})}};
+window.__g4Paper={subjects:function(){return SUBS.map(function(s){return[s[0],questions(s[0]).length,sections(s[0]).map(function(x){return[x[0],x[1].length]})]})},sections:sections,showSections:showSections,showFile:showFile};
 })();</script><!--g4-paper-end-->
 <!--g4-adam-no-french-start--><script id="g4-adam-no-french">(function(){
 function norm(v){return String(v||"").toLowerCase().replace(/[\u064b-\u065f\u0670]/g,"").replace(/[\u0622\u0623\u0625]/g,"\u0627").replace(/[^a-z0-9\u0600-\u06ff]/g,"")}
