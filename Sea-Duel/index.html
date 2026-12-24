@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><meta name="robots" content="noindex,nofollow"/><meta name="theme-color" content="#075b56"/><link rel="manifest" href="manifest.webmanifest"/><link rel="icon" href="icon-192.png"/><title>Sea Duel Classroom</title></head><body><div id="root"></div><p id="loading" style="font:18px system-ui;text-align:center;margin-top:40vh">Loading Sea Duel…</p><script>
+(async()=>{
+ try{ if('serviceWorker' in navigator){ await navigator.serviceWorker.register('sw.js'); if(!navigator.serviceWorker.controller) await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true})); } }catch(e){}
+ const l=document.createElement('link');l.rel='stylesheet';l.href='assets/index-Cslxb0pC.css';document.head.appendChild(l);
+ const parts=await Promise.all(Array.from({length:5},(_,i)=>fetch('assets/app.js.part'+i+'.txt').then(r=>r.text())));
+ const s=document.createElement('script');s.type='module';s.src=URL.createObjectURL(new Blob([parts.join('')],{type:'text/javascript'}));s.onload=()=>document.getElementById('loading')?.remove();document.body.appendChild(s);
+ })();
+</script></body></html>
