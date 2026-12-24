@@ -27,3 +27,28 @@ html,body,#root{background:#eaf6ff!important;color:#12304a!important}
 .duel.theme-space .duel-stage,.duel.theme-deep .duel-stage{background:linear-gradient(180deg,#cfeaff,#e8f7ff 60%,#cdeffd)!important}
 .duel :is(select,input,textarea){background:#ffffff!important;border-color:#a9cfe4!important}
 .duel ::placeholder{color:#6a8aa0!important}
+
+/* Qatar World Cup football screen — realistic stadium, light colors */
+.duel.theme-football{background:#fff7e8!important;color:#3d1420!important}
+.theme-football .duel-bar{background:#ffffff!important;border-color:#e8cfa0!important;border-top:4px solid #8a1538!important;box-shadow:0 4px 18px #8a153822!important}
+.theme-football .duel-title{color:#5c0e28!important}.theme-football .sd-match-tag{color:#8a1538!important;letter-spacing:.14em}
+.theme-football .duel-title small,.theme-football .duel-teacher-tag{color:#7a5a3a!important}
+.duel.theme-football .duel-stage.has-art{background:#bfe6f7!important;border:2px solid #e8cfa0!important;border-radius:14px!important;box-shadow:0 10px 28px #8a153826!important}
+.theme-football .sd-foot-lineup-stadium{object-position:center 52%!important;filter:saturate(1.06) brightness(1.04)!important}
+.theme-football .sd-foot-stadium-shade,.theme-football .sd-foot-scene:has(.sd-foot-lineup-stadium) .sd-foot-stadium-shade{background:linear-gradient(180deg,transparent 58%,#3d14201f)!important}
+.theme-football .sd-foot-board{background:#fffffff2!important;border:2px solid #d9a441!important;border-radius:10px!important;color:#5c0e28!important;box-shadow:0 6px 20px #3d142033!important;overflow:hidden}
+.theme-football .sd-foot-board-side strong{background:#fff1d6!important;color:#8a1538!important}
+.theme-football .sd-foot-board-mid{background:#8a1538!important;color:#ffe9b8!important}
+.theme-football .sd-foot-shots{background:#fffffff0!important;border:2px solid #d9a441!important;border-radius:12px!important;color:#5c0e28!important;box-shadow:0 8px 22px #3d14202e!important}
+.theme-football .sd-foot-shootout-head{color:#8a1538!important}
+.theme-football .sd-foot-shotbox>b{color:#5c0e28!important}
+.theme-football .sd-foot-tally dt{color:#7a5a3a!important}.theme-football .sd-foot-tally dd{color:#5c0e28!important}
+.theme-football .duel-empty{background:#ffffffef!important;border-color:#e8cfa0!important;color:#5c0e28!important}
+.theme-football .duel-q,.theme-football .duel-win{background:#ffffff!important;border-color:#e8cfa0!important;color:#3d1420!important}
+.theme-football .duel-opt{background:#fffaf0!important;border-color:#e8cfa0!important;color:#3d1420!important}
+.theme-football .duel-opt .k{background:#ffe9b8!important;color:#8a1538!important}
+.theme-football .duel-opt:hover:not(:disabled){background:#fff1d6!important;border-color:#d9a441!important}
+.duel.theme-football :is(.duel-seg button.on,.duel-btn.random,.duel-btn.show,.duel-btn.ok){background:#8a1538!important;color:#fff7e8!important;border-color:#d9a441!important}
+.theme-football .sd-foot-player{background:#fff7e8!important;border:2px solid #ffffff!important;box-shadow:0 6px 16px #3d142040!important}
+.sd-pk-crowd{background:url('../class-assets/football-stadium-daytime-realistic.webp') center 34%/cover!important;filter:none!important}
+.sd-pk-grass{background:url('../class-assets/football-stadium-daytime-realistic.webp') center 84%/cover!important;filter:none!important}
