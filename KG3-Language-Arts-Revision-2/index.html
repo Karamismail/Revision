@@ -74,4 +74,77 @@
 })();
 </script>
 <!-- /kg3-jelaan-panel-v1 -->
+
+<!-- subject-visibility-v1 : teacher opens/closes subjects from the dashboard -->
+<script id="subject-visibility-v1">
+(function(){
+  var TOPIC="karam-g4rev-dcc78d435d666af1b0076885/subjects/kg3";
+  var KEY="kg3la2:subjectVisibility";
+  var preview=/[?&]previewAvatar=/.test(location.search);
+  var state={english:true,math:true};
+  try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved){state.english=saved.english!==false;state.math=saved.math!==false;}}catch(e){}
+  function note(){
+    var el=document.getElementById("subjectClosedNote");
+    if(!el){
+      el=document.createElement("div");el.id="subjectClosedNote";
+      el.style.cssText="display:none;margin:10px 0;padding:14px;border-radius:18px;background:#fff3cd;color:#17233b;font-weight:900;text-align:center;font-size:18px";
+      el.textContent="🔒 Ask your teacher";
+      var play=document.getElementById("playAllBtn");
+      if(play&&play.parentNode)play.parentNode.insertBefore(el,play);
+    }
+    return el;
+  }
+  function apply(){
+    if(preview)return; /* teacher preview always sees every subject */
+    var btns=document.querySelectorAll(".subjectBtn[data-subj]");
+    btns.forEach(function(b){
+      var open=state[b.dataset.subj]!==false;
+      b.style.display=open?"":"none";
+      b.setAttribute("aria-hidden",open?"false":"true");
+    });
+    var grid=btns.length?btns[0].parentNode:null;
+    if(grid)grid.style.gridTemplateColumns=(state.english&&state.math)?"1fr 1fr":"1fr";
+    var anyOpen=state.english||state.math;
+    var play=document.getElementById("playAllBtn");
+    if(play)play.style.display=anyOpen?"":"none";
+    note().style.display=anyOpen?"none":"block";
+    /* if the open subject was just closed, move to the one still open */
+    try{
+      if(anyOpen&&typeof subject!=="undefined"&&state[subject]===false&&typeof setSubject==="function"){
+        setSubject(state.english?"english":"math");
+      }
+    }catch(e){}
+    try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+  }
+  function onMsg(topic,payload){
+    if(topic!==TOPIC)return;
+    try{
+      var d=JSON.parse(payload.toString());
+      if(d&&typeof d==="object"){state.english=d.english!==false;state.math=d.math!==false;apply();}
+    }catch(e){}
+  }
+  apply();
+  document.addEventListener("DOMContentLoaded",apply);
+  function connect(){
+    if(typeof mqtt==="undefined"){setTimeout(connect,800);return;}
+    ["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"].forEach(function(url){
+      try{
+        var c=mqtt.connect(url,{reconnectPeriod:3000,connectTimeout:8000});
+        c.on("connect",function(){try{c.subscribe(TOPIC,{qos:1});}catch(e){}});
+        c.on("message",onMsg);
+        c.on("error",function(){});
+      }catch(e){}
+    });
+  }
+  if(typeof mqtt!=="undefined")connect();
+  else{
+    var sc=document.createElement("script");
+    sc.src="https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js";
+    sc.onload=connect;
+    sc.onerror=function(){var s2=document.createElement("script");s2.src="https://unpkg.com/mqtt@5/dist/mqtt.min.js";s2.onload=connect;document.head.appendChild(s2);};
+    document.head.appendChild(sc);
+  }
+  window.__kg3SubjectVisibility={get:function(){return {english:state.english,math:state.math};},apply:apply};
+})();
+</script>
 </body></html>
