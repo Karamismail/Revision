@@ -113,55 +113,25 @@ body{overflow:hidden;overscroll-behavior:none}
 .duel-bottom{max-height:42dvh}
 }
 
-/* v16 Motion Glass — submarine (Deep Sea) theme only, no added text */
-.duel.theme-deep{background:radial-gradient(120% 90% at 50% 0%,#9a3fd055 0%,#22063f 46%,#1a0130 100%);color:#fff}
-.duel.theme-deep .duel-stage{background:radial-gradient(90% 70% at 50% 18%,#f2aaf066 0%,#9a3fd04d 34%,#22063f00 72%),linear-gradient(180deg,#2a0a52 0%,#22063f 55%,#1a0130 100%);border:1px solid #f2aaf099;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -30px 60px #1a0130cc,0 18px 44px #1a013099}
-.duel.theme-deep .duel-bgvid{opacity:.5;filter:hue-rotate(38deg) saturate(1.35) brightness(.82)}
-.duel.theme-deep .duel-stage::before{content:"";position:absolute;left:50%;top:46%;width:min(74vw,760px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:1;background:radial-gradient(circle,transparent 58%,#f2aaf02e 59%,transparent 61%,transparent 70%,#c995ff26 71%,transparent 73%);animation:mgWaves 5.2s ease-out infinite}
-.duel.theme-deep .duel-stage::after{content:"";position:absolute;left:50%;top:54%;width:min(54%,620px);height:24%;transform:translate(-50%,-50%);border-radius:999px;pointer-events:none;z-index:1;background:linear-gradient(105deg,#ffffff00 42%,#ffffff40 50%,#ffffff00 58%),linear-gradient(180deg,#f2aaf04d,#9a3fd033 55%,#22063f66);background-size:220% 100%,100% 100%;border:1px solid #f2aaf08c;box-shadow:inset 0 2px 3px #ffffff8c,inset 0 -14px 24px #22063f80,0 18px 34px #1a013080;backdrop-filter:blur(7px) saturate(1.5);-webkit-backdrop-filter:blur(7px) saturate(1.5);animation:mgCapsule 3.6s ease-in-out infinite,mgGlint 6s ease-in-out infinite}
-@keyframes mgWaves{0%{transform:translate(-50%,-50%) scale(.72);opacity:0}18%{opacity:1}100%{transform:translate(-50%,-50%) scale(1.08);opacity:.25}}
-@keyframes mgCapsule{0%,100%{transform:translate(-50%,-50%) scaleX(.985)}50%{transform:translate(-50%,-52%) scaleX(1.015)}}
-@keyframes mgGlint{0%,55%{background-position:130% 0,0 0}85%,100%{background-position:-30% 0,0 0}}
-.duel.theme-deep .duel-side{position:relative;z-index:2}
-.duel.theme-deep .duel-boatart{filter:drop-shadow(0 10px 18px #1a0130b3) drop-shadow(0 0 14px #c995ff59)}
-.duel.theme-deep .duel-hp{background:#22063fb8;border:1px solid #f2aaf073;border-radius:999px;box-shadow:inset 0 1px 0 #ffffff59,0 10px 24px #1a013066;backdrop-filter:blur(8px) saturate(1.5);-webkit-backdrop-filter:blur(8px) saturate(1.5)}
-.duel.theme-deep .duel-name{color:#fff;text-shadow:0 1px 8px #1a0130}
-.duel.theme-deep .duel-q{background:#22063fd9;color:#fff;border:1px solid #f2aaf08c;border-radius:28px;box-shadow:inset 0 1px 0 #ffffff59,0 18px 40px #1a013080;backdrop-filter:blur(10px) saturate(1.5);-webkit-backdrop-filter:blur(10px) saturate(1.5)}
-.duel.theme-deep .duel-opt{background:#f2aaf01f;color:#fff;border:1px solid #c995ff8c;border-radius:999px;box-shadow:inset 0 1px 0 #ffffff40}
-.duel.theme-deep .duel-opt:hover:not(:disabled){background:#f2aaf038;border-color:#f2aaf0}
-.duel.theme-deep .duel-opt .k{background:#9a3fd0;box-shadow:inset 0 1px 0 #ffffff73}
-.duel.theme-deep .duel-opt.right{background:#22a06b59;border-color:#4ade80}
-.duel.theme-deep .duel-opt.wrong{background:#dc262659;border-color:#f87171}
-.duel.theme-deep .duel-btn{background:#9a3fd0b8;border:1px solid #f2aaf080;border-radius:999px;box-shadow:inset 0 1px 0 #ffffff59,0 10px 24px #1a013066;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.duel.theme-deep .duel-ball{background:linear-gradient(#f2aaf0,#c995ff 55%,#9a3fd0);border-right-color:#fff;box-shadow:0 0 14px 3px #c995ff99}
-.duel.theme-deep .duel-trail.bub{background:radial-gradient(circle,#ffffff1f 45%,#f2aaf0f2 58%,#0000 66%)}
-@media (max-width:640px){.duel.theme-deep .duel-stage::after{width:82%;height:20%}.duel.theme-deep .duel-stage::before{width:130vw}}
-@media (prefers-reduced-motion:reduce){.duel.theme-deep .duel-stage::before,.duel.theme-deep .duel-stage::after{animation:none}}
-
-/* v17 Motion Glass — whole game, every theme, no added text. Scene imagery kept; glass layer + UI unified. */
-.duel{background:radial-gradient(120% 90% at 50% 0%,#9a3fd055 0%,#22063f 46%,#1a0130 100%);color:#fff}
-.duel .duel-stage{border:1px solid #f2aaf099;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -30px 60px #1a013066,0 18px 44px #1a013099}
-.duel .duel-bgvid{filter:saturate(1.15) brightness(.94)}
-.duel .duel-stage::before{content:"";position:absolute;left:50%;top:46%;width:min(74vw,760px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:1;background:radial-gradient(circle,transparent 58%,#f2aaf02e 59%,transparent 61%,transparent 70%,#c995ff26 71%,transparent 73%);animation:mgWaves 5.2s ease-out infinite}
-.duel .duel-stage::after{content:"";position:absolute;left:50%;top:54%;width:min(54%,620px);height:24%;transform:translate(-50%,-50%);border-radius:999px;pointer-events:none;z-index:1;background:linear-gradient(105deg,#ffffff00 42%,#ffffff33 50%,#ffffff00 58%),linear-gradient(180deg,#f2aaf033,#9a3fd026 55%,#22063f4d);background-size:220% 100%,100% 100%;border:1px solid #f2aaf08c;box-shadow:inset 0 2px 3px #ffffff8c,inset 0 -14px 24px #22063f66,0 18px 34px #1a013066;backdrop-filter:blur(3px) saturate(1.4);-webkit-backdrop-filter:blur(3px) saturate(1.4);animation:mgCapsule 3.6s ease-in-out infinite,mgGlint 6s ease-in-out infinite}
-.duel .duel-side{position:relative;z-index:2}
-.duel .duel-boatart{filter:drop-shadow(0 10px 18px #1a0130b3) drop-shadow(0 0 14px #c995ff59)}
-.duel .duel-bar{background:#22063fb8;border:1px solid #f2aaf073;border-radius:999px;box-shadow:inset 0 1px 0 #ffffff59,0 10px 24px #1a013066;backdrop-filter:blur(8px) saturate(1.5);-webkit-backdrop-filter:blur(8px) saturate(1.5);padding:4px 10px}
-.duel .duel-title{color:#fff;text-shadow:0 1px 8px #1a0130}
-.duel .duel-hp{background:#22063fb8;border:1px solid #f2aaf073;border-radius:999px;box-shadow:inset 0 1px 0 #ffffff59,0 10px 24px #1a013066;backdrop-filter:blur(8px) saturate(1.5);-webkit-backdrop-filter:blur(8px) saturate(1.5)}
-.duel .duel-name{color:#fff;text-shadow:0 1px 8px #1a0130}
-.duel .duel-q{background:#22063fd9;color:#fff;border:1px solid #f2aaf08c;border-radius:28px;box-shadow:inset 0 1px 0 #ffffff59,0 18px 40px #1a013080;backdrop-filter:blur(10px) saturate(1.5);-webkit-backdrop-filter:blur(10px) saturate(1.5)}
-.duel .duel-qtext{color:#fff}
-.duel .duel-opt{background:#f2aaf01f;color:#fff;border:1px solid #c995ff8c;border-radius:999px;box-shadow:inset 0 1px 0 #ffffff40}
-.duel .duel-opt:hover:not(:disabled){background:#f2aaf038;border-color:#f2aaf0}
-.duel .duel-opt .k{background:#9a3fd0;color:#fff;box-shadow:inset 0 1px 0 #ffffff73}
-.duel .duel-opt.right{background:#22a06b59;border-color:#4ade80;color:#fff}
-.duel .duel-opt.wrong{background:#dc262659;border-color:#f87171;color:#fff}
-.duel .duel-btn,.duel .duel-mini,.duel .duel-mute{background:#9a3fd0b8;color:#fff;border:1px solid #f2aaf080;border-radius:999px;box-shadow:inset 0 1px 0 #ffffff59,0 10px 24px #1a013066;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.duel .duel-seg{background:#22063fb8;border:1px solid #f2aaf073;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.duel .duel-seg button{background:transparent;color:#fff;border-radius:999px}
-.duel .duel-seg button.on{background:#9a3fd0;color:#fff;box-shadow:inset 0 1px 0 #ffffff73,0 6px 16px #1a013080}
-.duel .duel-card,.duel .duel-drawer,.duel .duel-ws-dialog,.duel .dec-revision-dialog,.duel .duel-lc-dialog{background:#22063fe6;color:#fff;border:1px solid #f2aaf08c;box-shadow:inset 0 1px 0 #ffffff59,0 18px 40px #1a013099;backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5)}
-.duel .duel-drawer input,.duel .duel-drawer select,.duel .duel-drawer textarea{background:#1a0130cc;color:#fff;border:1px solid #c995ff8c;border-radius:12px}
-@media (max-width:640px){.duel .duel-stage::after{width:82%;height:20%}.duel .duel-stage::before{width:130vw}}
-@media (prefers-reduced-motion:reduce){.duel .duel-stage::before,.duel .duel-stage::after{animation:none}}
+/* v18 Motion graphics only — original Sea Duel colors restored.
+   This layer changes NO background, text or border colors of the game or any theme.
+   It only adds motion: expanding waves, a clear glass capsule with a travelling
+   glint, spring-in cards/questions, and hover/press movement on controls. */
+@keyframes mgWave{0%{transform:translate(-50%,-50%) scale(.55);opacity:.55}70%{opacity:.18}100%{transform:translate(-50%,-50%) scale(1.15);opacity:0}}
+@keyframes mgCapsuleIn{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}55%{transform:translate(-50%,-50%) scale(1.04);opacity:.6}75%{transform:translate(-50%,-50%) scale(.985);opacity:.55}100%{transform:translate(-50%,-50%) scale(1);opacity:.5}}
+@keyframes mgGlint{0%{background-position:130% 0}100%{background-position:-130% 0}}
+@keyframes mgRise{0%{transform:translateY(14px) scale(.985);opacity:0}60%{transform:translateY(-2px) scale(1.005);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes mgPop{0%{transform:scale(.92);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1);opacity:1}}
+.duel .duel-stage::before{content:"";position:absolute;left:50%;top:50%;width:min(88vw,760px);aspect-ratio:1;border:2px solid #ffffff59;border-radius:50%;box-shadow:0 0 0 26px #ffffff14,0 0 0 58px #ffffff0d,inset 0 0 0 26px #ffffff0d;pointer-events:none;z-index:1;animation:mgWave 4.2s ease-out infinite}
+.duel .duel-stage::after{content:"";position:absolute;left:50%;top:54%;width:54%;height:24%;border-radius:999px;border:1px solid #ffffff80;background:linear-gradient(115deg,#ffffff00 32%,#ffffff59 48%,#ffffff00 64%),linear-gradient(#ffffff2e,#ffffff0f);background-size:220% 100%,100% 100%;box-shadow:inset 0 1px 0 #ffffff8c,inset 0 -10px 22px #00000014,0 16px 34px #0000002e;backdrop-filter:blur(3px) saturate(1.08);-webkit-backdrop-filter:blur(3px) saturate(1.08);pointer-events:none;z-index:1;animation:mgCapsuleIn .9s cubic-bezier(.2,1.4,.3,1) both,mgGlint 3.6s ease-in-out 1s infinite}
+.duel .duel-bar{animation:mgRise .5s cubic-bezier(.2,1.3,.3,1) both}
+.duel .duel-q{animation:mgRise .5s cubic-bezier(.2,1.3,.3,1) both;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.duel .duel-opt{transition:transform .18s ease,box-shadow .18s ease;animation:mgPop .38s cubic-bezier(.2,1.4,.3,1) both}
+.duel .duel-opt:hover:not(:disabled){transform:translateY(-2px) scale(1.012);box-shadow:0 10px 22px #0000002e}
+.duel .duel-opt:active:not(:disabled){transform:scale(.98)}
+.duel .duel-btn,.duel .duel-mini,.duel .duel-mute,.duel .duel-seg button{transition:transform .16s ease,box-shadow .16s ease}
+.duel .duel-btn:hover,.duel .duel-mini:hover,.duel .duel-mute:hover,.duel .duel-seg button:hover{transform:translateY(-1px) scale(1.02)}
+.duel .duel-btn:active,.duel .duel-mini:active,.duel .duel-mute:active,.duel .duel-seg button:active{transform:scale(.96)}
+.duel .duel-card,.duel .duel-drawer,.duel .duel-ws-dialog,.duel .dec-revision-dialog,.duel .duel-lc-dialog{animation:mgRise .45s cubic-bezier(.2,1.3,.3,1) both;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media (max-width:640px){.duel .duel-stage::after{width:82%;height:20%}}
+@media (prefers-reduced-motion:reduce){.duel .duel-stage::before,.duel .duel-stage::after,.duel .duel-bar,.duel .duel-q,.duel .duel-opt,.duel .duel-card,.duel .duel-drawer{animation:none}.duel .duel-opt,.duel .duel-btn,.duel .duel-mini,.duel .duel-mute,.duel .duel-seg button{transition:none}}
