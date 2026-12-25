@@ -1,5 +1,5 @@
 
-const CACHE='sea-duel-v19';
+const CACHE='sea-duel-v20';
 const MIME={jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',png:'image/png',mp4:'video/mp4',mp3:'audio/mpeg',zip:'application/zip'};
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest'].map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&!k.startsWith('sea-duel-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

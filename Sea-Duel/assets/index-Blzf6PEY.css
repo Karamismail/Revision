@@ -146,3 +146,11 @@ body{overflow:hidden;overscroll-behavior:none}
 @keyframes airSmoke{from{opacity:.75;scale:1 .82}to{opacity:1;scale:1.04 1.08}}
 @keyframes airFlame{from{opacity:.8;scale:.92 .85}to{opacity:1;scale:1.08 1.15}}
 @media (prefers-reduced-motion:reduce){.theme-air .duel-ball::before,.theme-air .duel-ball::after{animation:none}}
+
+/* v20 realistic scale: jets and missiles smaller, proportional */
+.theme-air .duel-boatart.sprite.air-jet{width:min(74%,340px)!important;height:clamp(40px,19cqh,96px)!important;max-height:96px!important;object-fit:contain!important;margin-inline:auto!important}
+.theme-air .duel-ball{width:clamp(54px,7.5vw,96px)!important;filter:drop-shadow(0 2px 3px rgba(4,32,64,.45)) drop-shadow(0 0 4px rgba(255,150,50,.65))!important}
+.theme-air .duel-ball::before{width:95%!important;height:34%!important;right:80%!important}
+.theme-air .duel-ball::after{width:24%!important;height:20%!important;right:88%!important}
+.theme-air .duel-ball.air-laser-beam{width:clamp(38px,6vw,76px)!important}
+@media (max-width:640px){.theme-air .duel-boatart.sprite.air-jet{width:min(80%,240px)!important;height:clamp(36px,16cqh,72px)!important;max-height:72px!important}.theme-air .duel-ball{width:clamp(46px,14vw,72px)!important}}
