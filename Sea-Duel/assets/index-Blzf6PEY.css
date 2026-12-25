@@ -112,3 +112,28 @@ body{overflow:hidden;overscroll-behavior:none}
 .duel-qtext{font-size:clamp(22px,1.6vw,32px)}
 .duel-bottom{max-height:42dvh}
 }
+
+/* v16 Motion Glass — submarine (Deep Sea) theme only, no added text */
+.duel.theme-deep{background:radial-gradient(120% 90% at 50% 0%,#9a3fd055 0%,#22063f 46%,#1a0130 100%);color:#fff}
+.duel.theme-deep .duel-stage{background:radial-gradient(90% 70% at 50% 18%,#f2aaf066 0%,#9a3fd04d 34%,#22063f00 72%),linear-gradient(180deg,#2a0a52 0%,#22063f 55%,#1a0130 100%);border:1px solid #f2aaf099;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -30px 60px #1a0130cc,0 18px 44px #1a013099}
+.duel.theme-deep .duel-bgvid{opacity:.5;filter:hue-rotate(38deg) saturate(1.35) brightness(.82)}
+.duel.theme-deep .duel-stage::before{content:"";position:absolute;left:50%;top:46%;width:min(74vw,760px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:1;background:radial-gradient(circle,transparent 58%,#f2aaf02e 59%,transparent 61%,transparent 70%,#c995ff26 71%,transparent 73%);animation:mgWaves 5.2s ease-out infinite}
+.duel.theme-deep .duel-stage::after{content:"";position:absolute;left:50%;top:54%;width:min(54%,620px);height:24%;transform:translate(-50%,-50%);border-radius:999px;pointer-events:none;z-index:1;background:linear-gradient(105deg,#ffffff00 42%,#ffffff40 50%,#ffffff00 58%),linear-gradient(180deg,#f2aaf04d,#9a3fd033 55%,#22063f66);background-size:220% 100%,100% 100%;border:1px solid #f2aaf08c;box-shadow:inset 0 2px 3px #ffffff8c,inset 0 -14px 24px #22063f80,0 18px 34px #1a013080;backdrop-filter:blur(7px) saturate(1.5);-webkit-backdrop-filter:blur(7px) saturate(1.5);animation:mgCapsule 3.6s ease-in-out infinite,mgGlint 6s ease-in-out infinite}
+@keyframes mgWaves{0%{transform:translate(-50%,-50%) scale(.72);opacity:0}18%{opacity:1}100%{transform:translate(-50%,-50%) scale(1.08);opacity:.25}}
+@keyframes mgCapsule{0%,100%{transform:translate(-50%,-50%) scaleX(.985)}50%{transform:translate(-50%,-52%) scaleX(1.015)}}
+@keyframes mgGlint{0%,55%{background-position:130% 0,0 0}85%,100%{background-position:-30% 0,0 0}}
+.duel.theme-deep .duel-side{position:relative;z-index:2}
+.duel.theme-deep .duel-boatart{filter:drop-shadow(0 10px 18px #1a0130b3) drop-shadow(0 0 14px #c995ff59)}
+.duel.theme-deep .duel-hp{background:#22063fb8;border:1px solid #f2aaf073;border-radius:999px;box-shadow:inset 0 1px 0 #ffffff59,0 10px 24px #1a013066;backdrop-filter:blur(8px) saturate(1.5);-webkit-backdrop-filter:blur(8px) saturate(1.5)}
+.duel.theme-deep .duel-name{color:#fff;text-shadow:0 1px 8px #1a0130}
+.duel.theme-deep .duel-q{background:#22063fd9;color:#fff;border:1px solid #f2aaf08c;border-radius:28px;box-shadow:inset 0 1px 0 #ffffff59,0 18px 40px #1a013080;backdrop-filter:blur(10px) saturate(1.5);-webkit-backdrop-filter:blur(10px) saturate(1.5)}
+.duel.theme-deep .duel-opt{background:#f2aaf01f;color:#fff;border:1px solid #c995ff8c;border-radius:999px;box-shadow:inset 0 1px 0 #ffffff40}
+.duel.theme-deep .duel-opt:hover:not(:disabled){background:#f2aaf038;border-color:#f2aaf0}
+.duel.theme-deep .duel-opt .k{background:#9a3fd0;box-shadow:inset 0 1px 0 #ffffff73}
+.duel.theme-deep .duel-opt.right{background:#22a06b59;border-color:#4ade80}
+.duel.theme-deep .duel-opt.wrong{background:#dc262659;border-color:#f87171}
+.duel.theme-deep .duel-btn{background:#9a3fd0b8;border:1px solid #f2aaf080;border-radius:999px;box-shadow:inset 0 1px 0 #ffffff59,0 10px 24px #1a013066;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.duel.theme-deep .duel-ball{background:linear-gradient(#f2aaf0,#c995ff 55%,#9a3fd0);border-right-color:#fff;box-shadow:0 0 14px 3px #c995ff99}
+.duel.theme-deep .duel-trail.bub{background:radial-gradient(circle,#ffffff1f 45%,#f2aaf0f2 58%,#0000 66%)}
+@media (max-width:640px){.duel.theme-deep .duel-stage::after{width:82%;height:20%}.duel.theme-deep .duel-stage::before{width:130vw}}
+@media (prefers-reduced-motion:reduce){.duel.theme-deep .duel-stage::before,.duel.theme-deep .duel-stage::after{animation:none}}
