@@ -1,6 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/><meta name="robots" content="noindex,nofollow"/><meta name="theme-color" content="#0b1b3a"/><link rel="manifest" href="manifest.webmanifest?v=18"/><link rel="icon" href="icon-192.png"/><title>Sea Duel Classroom</title></head><body><div id="root"></div><p id="loading" style="font:18px system-ui;text-align:center;margin-top:40vh">Loading Sea Duel…</p><script>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/><meta name="robots" content="noindex,nofollow"/><meta name="theme-color" content="#0b1b3a"/><link rel="manifest" href="manifest.webmanifest?v=19"/><link rel="icon" href="icon-192.png"/><title>Sea Duel Classroom</title></head><body><div id="root"></div><p id="loading" style="font:18px system-ui;text-align:center;margin-top:40vh">Loading Sea Duel…</p><script>
 (async()=>{
- const V='18', PV='13'; // app parts unchanged since v13: reuse cached copies, do not re-download 12MB
+ const V='19', PV='13'; // app parts unchanged since v13: reuse cached copies, do not re-download 12MB
  const load=document.getElementById('loading');
  try{ if('serviceWorker' in navigator){
    // Never block opening on the service worker, and never force a reload:
@@ -12,7 +12,7 @@
        await Promise.race([new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true})),new Promise(r=>setTimeout(r,2000))]);
    }
  } }catch(e){}
- const l=document.createElement('link');l.rel='stylesheet';l.href='assets/index-Blzf6PEY.css?v=18';document.head.appendChild(l);
+ const l=document.createElement('link');l.rel='stylesheet';l.href='assets/index-Blzf6PEY.css?v=19';document.head.appendChild(l);
  let done=0;
  const fetchPart=async i=>{
    for(let a=0;a<3;a++){

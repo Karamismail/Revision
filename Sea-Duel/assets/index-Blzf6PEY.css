@@ -135,3 +135,14 @@ body{overflow:hidden;overscroll-behavior:none}
 .duel .duel-card,.duel .duel-drawer,.duel .duel-ws-dialog,.duel .dec-revision-dialog,.duel .duel-lc-dialog{animation:mgRise .45s cubic-bezier(.2,1.3,.3,1) both;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 @media (max-width:640px){.duel .duel-stage::after{width:82%;height:20%}}
 @media (prefers-reduced-motion:reduce){.duel .duel-stage::before,.duel .duel-stage::after,.duel .duel-bar,.duel .duel-q,.duel .duel-opt,.duel .duel-card,.duel .duel-drawer{animation:none}.duel .duel-opt,.duel .duel-btn,.duel .duel-mini,.duel .duel-mute,.duel .duel-seg button{transition:none}}
+
+/* v19 realistic air battle: photographic sky, realistic jets, own-missile launch smoke/flame */
+.theme-air .duel-stage{background-color:#0b5fa5!important;background-image:url(../class-assets/air-sky-real.webp)!important;background-size:cover!important;background-position:center 62%!important}
+.theme-air .duel-boatart.sprite.air-jet{filter:contrast(1.08) saturate(1.05) drop-shadow(0 10px 10px rgba(4,32,64,.45))}
+.theme-air .duel-ball{overflow:visible;width:clamp(120px,17vw,230px)!important;height:auto!important;aspect-ratio:280/80;margin:0!important;translate:-50% -50%;filter:drop-shadow(0 4px 5px rgba(4,32,64,.5)) drop-shadow(0 0 7px rgba(255,150,50,.75))}
+.theme-air .duel-ball::before{content:'';position:absolute;right:78%;top:50%;width:150%;height:46%;translate:0 -50%;border-radius:999px;background:radial-gradient(ellipse at right,rgba(255,190,90,.95),rgba(255,120,40,.55) 22%,rgba(240,240,240,.75) 45%,rgba(210,215,220,.35) 70%,transparent 78%);filter:blur(3px);z-index:-1;animation:airSmoke .28s ease-in-out infinite alternate}
+.theme-air .duel-ball::after{content:'';position:absolute;right:86%;top:50%;width:34%;height:26%;translate:0 -50%;border-radius:999px;background:radial-gradient(ellipse at right,#fff8d6,#ffb13d 45%,rgba(255,90,20,0) 75%);filter:blur(1px);z-index:-1;animation:airFlame .12s ease-in-out infinite alternate}
+.theme-air .duel-ball.air-laser-beam::before,.theme-air .duel-ball.air-laser-beam::after{display:none}
+@keyframes airSmoke{from{opacity:.75;scale:1 .82}to{opacity:1;scale:1.04 1.08}}
+@keyframes airFlame{from{opacity:.8;scale:.92 .85}to{opacity:1;scale:1.08 1.15}}
+@media (prefers-reduced-motion:reduce){.theme-air .duel-ball::before,.theme-air .duel-ball::after{animation:none}}
