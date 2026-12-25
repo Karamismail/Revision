@@ -154,3 +154,10 @@ body{overflow:hidden;overscroll-behavior:none}
 .theme-air .duel-ball::after{width:24%!important;height:20%!important;right:88%!important}
 .theme-air .duel-ball.air-laser-beam{width:clamp(38px,6vw,76px)!important}
 @media (max-width:640px){.theme-air .duel-boatart.sprite.air-jet{width:min(80%,240px)!important;height:clamp(36px,16cqh,72px)!important;max-height:72px!important}.theme-air .duel-ball{width:clamp(46px,14vw,72px)!important}}
+
+/* v21 missile a bit smaller */
+.theme-air .duel-ball{width:clamp(42px,5.8vw,74px)!important}
+.theme-air .duel-ball::before{width:80%!important;height:28%!important;right:82%!important}
+.theme-air .duel-ball::after{width:20%!important;height:16%!important;right:90%!important}
+.theme-air .duel-ball.air-laser-beam{width:clamp(30px,4.6vw,58px)!important}
+@media (max-width:640px){.theme-air .duel-ball{width:clamp(36px,11vw,56px)!important}}
