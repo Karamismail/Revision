@@ -46,7 +46,16 @@ window.__g4WritingPaper={show:showWriting,pages:imgs.length};}();</script><!--g4
 #g4Exams .x{position:absolute;top:10px;left:12px;border:0;border-radius:999px;background:#ea4335;color:#fff;font-weight:1000;font-size:1rem;width:42px;height:42px;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.3)}
 #g4ExamsBtn{border:0;background:#fff;color:#1b2f4a;font-weight:900;border-radius:16px;padding:10px 15px;box-shadow:0 6px 16px rgba(0,0,0,.18);font:inherit;font-size:1.05rem;cursor:pointer}
 @media(max-width:420px){#g4Exams{padding:50px 8px 14px}#g4Exams .card{padding:16px 10px 14px}#g4Exams .day{font-size:1rem}#g4Exams .subj{font-size:1rem;margin:7px 6px;padding:9px 4px}}
-@media(prefers-reduced-motion:reduce){#g4Exams .card,#g4Exams .row{animation:none}}
+#g4Exams .row.done{background:#eef1f4!important;color:#93a1af}
+#g4Exams .row.done .day small,#g4Exams .row.done .day .hijri{color:#a7b2bd}
+#g4Exams .row.done .subj{background:#c3ccd4!important;color:#eef1f4!important;box-shadow:none;filter:grayscale(1)}
+#g4Exams .donebadge{display:inline-block;background:#c3ccd4;color:#66727e;border-radius:999px;padding:1px 10px;font-size:.75rem;font-weight:1000;margin-top:2px}
+#g4Exams .row.next{position:relative;z-index:1;background:#fff8e1;animation:g4ExamGlow 1s ease-in-out infinite alternate}
+#g4Exams .row.next .subj{animation:g4ExamSubjGlow 1s ease-in-out infinite alternate}
+@keyframes g4ExamGlow{from{box-shadow:inset 0 0 0 3px #f9ab00,0 0 4px 1px rgba(249,171,0,.45)}to{box-shadow:inset 0 0 0 5px #f9ab00,0 0 22px 7px rgba(249,171,0,.95)}}
+@keyframes g4ExamSubjGlow{from{filter:brightness(1);transform:scale(1)}to{filter:brightness(1.35);transform:scale(1.06)}}
+#g4Exams .nextbadge{display:inline-block;background:#f9ab00;color:#1b2f4a;border-radius:999px;padding:1px 10px;font-size:.75rem;font-weight:1000;margin-top:2px;animation:g4ExamSubjGlow 1s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){#g4Exams .card,#g4Exams .row{animation:none}#g4Exams .row.next{animation:g4ExamGlow 1s ease-in-out infinite alternate}#g4Exams .row.next .subj,#g4Exams .nextbadge{animation:g4ExamSubjGlow 1s ease-in-out infinite alternate}}
 </style>
 <div id="g4Exams" role="dialog" aria-label="Exam Schedule"><button class="x" type="button" id="g4ExamsX" aria-label="Close">✕</button><div class="card">
 <h2>📅 <span class="a">Exam</span> <span class="b">Schedule</span> 🎓</h2>
@@ -60,14 +69,14 @@ window.__g4WritingPaper={show:showWriting,pages:imgs.length};}();</script><!--g4
 <div class="row" data-date="2027-01-03"><div class="day">Sunday<small>03/01/2027</small><small class="hijri">25/07/1448</small></div><div class="subj" style="background:#9334e6">🔢 Math</div></div>
 <button class="go" type="button" id="g4ExamsGo">▶ Start Revision</button>
 </div></div>
-<script id="g4-exam-schedule-script">!function(){var box=document.getElementById("g4Exams");function open(){box.classList.add("open");box.scrollTop=0}function close(){box.classList.remove("open")}
+<script id="g4-exam-schedule-script">!function(){var box=document.getElementById("g4Exams");function open(){if(window.__g4ExamsMark)window.__g4ExamsMark();box.classList.add("open");box.scrollTop=0}function close(){box.classList.remove("open")}
 document.getElementById("g4ExamsGo").onclick=close;document.getElementById("g4ExamsX").onclick=close;
 box.addEventListener("click",function(e){if(e.target===box)close()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
-var now=new Date(),today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
-box.querySelectorAll(".row").forEach(function(r,i){r.style.animationDelay=(i*0.07)+"s";if(r.getAttribute("data-date")===today){r.classList.add("today");var b=document.createElement("span");b.className="todaybadge";b.textContent="⭐ TODAY";r.querySelector(".day").appendChild(b)}});
+function mark(){var now=new Date(),today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");var pm=/[?&]examDate=(\d{4}-\d{2}-\d{2})/.exec(location.search);if(pm)today=pm[1];var rows=[].slice.call(box.querySelectorAll(".row")),next=null;rows.forEach(function(r){if(!next&&r.getAttribute("data-date")>=today)next=r});rows.forEach(function(r,i){r.style.animationDelay=(i*0.07)+"s";r.classList.remove("today","done","next");r.querySelectorAll(".todaybadge,.donebadge,.nextbadge").forEach(function(b){b.remove()});var d=r.getAttribute("data-date"),b=document.createElement("span");if(d<today){r.classList.add("done");b.className="donebadge";b.textContent="✓ DONE";r.querySelector(".day").appendChild(b)}else if(r===next){r.classList.add("next");if(d===today){r.classList.add("today");b.className="todaybadge";b.textContent="⭐ TODAY"}else{b.className="nextbadge";b.textContent="⭐ NEXT"}r.querySelector(".day").appendChild(b)}})}
+mark();setInterval(mark,60000);
 var top=document.querySelector(".toprow");if(top&&!document.getElementById("g4ExamsBtn")){var btn=document.createElement("button");btn.id="g4ExamsBtn";btn.type="button";btn.textContent="📅 Exams";btn.onclick=open;top.appendChild(btn)}
 var direct=/^#(computer|french|language-arts|science|social-studies)$/.test(location.hash)||/[?&]paper=/.test(location.search);
 if(/[?&]exams=1/.test(location.search)||!direct)open();
-window.__g4Exams={open:open,close:close};}();</script><!--g4-exam-schedule-end-->
+window.__g4ExamsMark=mark;window.__g4Exams={open:open,close:close,mark:mark};}();</script><!--g4-exam-schedule-end-->
 </body></html>
