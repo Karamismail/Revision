@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grade 3 Language Arts Final Test</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:#1746c8;color:#122}
+body{background:#1746c8}.dot{position:fixed;border-radius:50%;z-index:0}.wrap{position:relative;z-index:1}
+#badge{position:fixed;top:8px;right:10px;background:#fff;color:#1746c8;font-weight:800;padding:7px 12px;border-radius:999px;z-index:5;font-size:14px;box-shadow:0 2px 8px #0005}
+.wrap{max-width:760px;margin:0 auto;padding:52px 12px 16px;min-height:100dvh;display:flex;flex-direction:column}
+.card{background:#fff;border-radius:24px;padding:18px;box-shadow:0 8px 28px #0006;flex:1;display:flex;flex-direction:column}
+h1{margin:2px 0 4px;text-align:center;font-size:clamp(24px,6vw,38px);color:#1746c8}
+.sub{text-align:center;font-weight:700;color:#444;margin-bottom:12px}
+.nameRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+input{font-size:18px;padding:11px 14px;border:3px solid #1746c8;border-radius:14px;max-width:260px;width:100%}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;font-weight:800}
+.small{background:#1746c8;color:#fff;padding:11px 16px}
+.msg{background:#fff8e1;border:3px solid #f9ab00;border-radius:16px;padding:10px 14px;margin:8px 0;font-weight:700;text-align:center}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.tile{color:#fff;padding:18px 10px;font-size:19px;min-height:92px;box-shadow:0 4px 0 #0004}
+.tile span{display:block;font-size:14px;margin-top:5px;font-weight:700}
+.full{grid-column:1/-1;background:#34a853;font-size:24px;min-height:78px}
+.c1{background:#ea4335}.c2{background:#f9ab00}.c3{background:#00acc1}.c4{background:#7b1fa2}.c5{background:#fb8c00}
+.row{display:flex;gap:10px;margin-top:12px}.row button{flex:1;padding:14px;color:#fff;font-size:17px}
+.paperBtn{background:#455a64}.bankBtn{background:#d81b60}
+.hidden{display:none!important}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:800;color:#1746c8;flex-wrap:wrap}
+.bar{height:14px;background:#e3e8f5;border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:#34a853;width:0;transition:width .3s}
+.passage{background:#e8f5e9;border-left:6px solid #34a853;border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.45;max-height:24dvh;overflow:auto;margin-bottom:10px}
+.qtext{font-size:clamp(21px,5.4vw,30px);font-weight:800;line-height:1.35;margin:8px 0 14px}
+.opts{display:grid;gap:11px}
+.opt{padding:15px;text-align:left;font-size:19px;color:#122;background:#eef3ff;border:3px solid #1746c8}
+.opt:nth-child(2){border-color:#ea4335;background:#fff0ef}.opt:nth-child(3){border-color:#34a853;background:#ecf8ef}
+.opt:nth-child(4){border-color:#f9ab00;background:#fff8e1}.opt:nth-child(5){border-color:#7b1fa2;background:#f6ecfb}.opt:nth-child(6){border-color:#00acc1;background:#e6f7fa}
+.opt.right{background:#34a853!important;color:#fff;border-color:#1b5e20}.opt.wrong{background:#ea4335!important;color:#fff;border-color:#8e0000}
+.opt:disabled{opacity:.92}
+.feed{margin-top:12px;font-size:18px;font-weight:800;min-height:28px}
+.feed.good{color:#1b7a2e}.feed.bad{color:#c62828}
+.nav{display:flex;gap:10px;margin-top:auto;padding-top:14px}.nav button{flex:1;padding:13px;color:#fff;background:#1746c8}
+.nav .exit{background:#ea4335}.nav .cont{background:#34a853}
+.score{font-size:52px;text-align:center;color:#1746c8;font-weight:900;margin:10px}
+.mist{text-align:left;font-size:16px;line-height:1.5;max-height:38dvh;overflow:auto}
+.paperItem{border-bottom:2px solid #e0e0e0;padding:10px 2px}.paperItem b{color:#1b7a2e}
+@media(max-width:480px){.tiles{gap:9px}.tile{min-height:82px;font-size:17px;padding:13px 6px}.card{padding:14px}}
+@media print{#badge,.row,.nav{display:none}body{background:#fff}.wrap{padding:0}.card{box-shadow:none}}
+</style></head><body>
+<div class="dot" style="width:84px;height:84px;background:#f9ab00;left:4%;top:10%"></div><div class="dot" style="width:68px;height:68px;background:#34a853;right:5%;top:7%"></div><div class="dot" style="width:92px;height:92px;background:#ea4335;right:3%;bottom:6%"></div><div class="dot" style="width:72px;height:72px;background:#00acc1;left:3%;bottom:8%"></div><div id="badge">👨‍🏫 Mr. Karam Ismail</div>
+<div class="wrap"><div class="card">
+<section id="home">
+<h1>⭐ Grade 3 ⭐</h1><div class="sub">Language Arts Final Test · 29 Questions</div>
+<div class="nameRow"><input id="nameIn" placeholder="e.g. Ahmed" autocomplete="name"><button class="small" id="saveName">Save Name</button><button class="small hidden" id="changeName">Change Student</button></div>
+<div class="msg" id="msg"></div>
+<div class="tiles" id="tiles"></div>
+<div class="row"><button class="paperBtn" id="paperBtn">📄 Paper</button><button class="bankBtn" id="bankBtn">🧠 Mistake Bank</button></div>
+<div class="row hidden" id="continueRow"><button style="background:#f9ab00;color:#122" id="continueBtn">▶ Continue</button></div>
+</section>
+<section id="quiz" class="hidden">
+<div class="top"><span id="secLbl"></span><span id="progLbl"></span><span id="scoreLbl"></span></div>
+<div class="bar"><i id="barFill"></i></div>
+<div class="passage hidden" id="passage"></div>
+<div class="qtext" id="qtext"></div><div class="opts" id="opts"></div>
+<div class="feed" id="feed"></div>
+<div class="nav"><button id="prevBtn">‹ Review</button><button class="exit" id="exitBtn">Save &amp; Exit</button><button id="nextBtn">Review ›</button><button class="cont hidden" id="contBtn">Continue ›</button></div>
+</section>
+<section id="finish" class="hidden">
+<h1>🎉 Finished!</h1><div class="score" id="finalScore"></div><div class="msg" id="finishMsg"></div>
+<div class="mist" id="mistList"></div>
+<div class="row"><button style="background:#34a853" id="againBtn">▶ Play Again</button><button style="background:#1746c8" id="homeBtn">🏠 Home</button></div>
+</section>
+<section id="paper" class="hidden">
+<h1>📄 Paper</h1><div class="sub">Language Arts Final Test · Answered</div><div class="mist" id="paperList" style="max-height:none"></div>
+<div class="nav"><button id="paperBack">‹ Back</button><button class="cont" onclick="window.print()">🖨️ Print</button></div>
+</section>
+</div></div>
+<script>
+const QUESTIONS=[{"s": "Vocabulary", "q": "The rubber ball will __________ when it hits the floor.", "o": ["inventor", "unique", "bounce", "globe", "support", "watchful"], "a": "bounce", "w": "A rubber ball bounces when it hits the floor.", "p": ""}, {"s": "Vocabulary", "q": "The __________ built a new machine that washes dishes.", "o": ["inventor", "unique", "bounce", "globe", "support", "watchful"], "a": "inventor", "w": "An inventor builds new machines.", "p": ""}, {"s": "Vocabulary", "q": "We spun the __________ to find our country.", "o": ["inventor", "unique", "bounce", "globe", "support", "watchful"], "a": "globe", "w": "A globe shows the countries of the world.", "p": ""}, {"s": "Vocabulary", "q": "No two snowflakes are the same; each one is __________.", "o": ["inventor", "unique", "bounce", "globe", "support", "watchful"], "a": "unique", "w": "Unique means one of a kind.", "p": ""}, {"s": "Vocabulary", "q": "The guard stayed __________ all night.", "o": ["inventor", "unique", "bounce", "globe", "support", "watchful"], "a": "watchful", "w": "Watchful means watching carefully.", "p": ""}, {"s": "Vocabulary", "q": "We cheered loudly to __________ our team.", "o": ["inventor", "unique", "bounce", "globe", "support", "watchful"], "a": "support", "w": "Cheering supports our team.", "p": ""}, {"s": "Literature", "q": "Who is teaching the narrator to cook?", "o": ["Mama", "Abuelita", "A neighbor"], "a": "Abuelita", "w": "Abuelita is teaching the narrator to cook.", "p": ""}, {"s": "Literature", "q": "What does the inventor make in “Cold Feet”?", "o": ["socks", "boots", "a blanket"], "a": "socks", "w": "In “Cold Feet”, the inventor makes socks.", "p": ""}, {"s": "Literature", "q": "What did Galileo use to study the sky?", "o": ["a rocket", "a satellite", "a telescope"], "a": "a telescope", "w": "Galileo used a telescope to study the sky.", "p": ""}, {"s": "Literature", "q": "What kind of animal is Anansi?", "o": ["a spider", "a turtle", "a lizard"], "a": "a spider", "w": "Anansi is a spider.", "p": ""}, {"s": "Literature", "q": "“Anansi Learns a Lesson” is a __________.", "o": ["poem", "folktale", "biography"], "a": "folktale", "w": "“Anansi Learns a Lesson” is a folktale.", "p": ""}, {"s": "Literature", "q": "“Round and golden as the sun” is a __________.", "o": ["rhyme", "heading", "simile"], "a": "simile", "w": "It compares using the word “as”, so it is a simile.", "p": ""}, {"s": "Comprehension", "q": "Where was Sam when he saw the tiny bird?", "o": ["In his bedroom", "On the porch", "At school"], "a": "On the porch", "w": "Sam was sitting on the porch.", "p": "Sam was sitting on the porch when he noticed a tiny bird flutter down to the grass. It seemed to have a small injury on its wing and couldn't fly properly. Sam called his big sister, Maya, to help. Maya gently scooped up the bird using a soft cloth. Together, they brought the bird to Mrs. Gable, a neighbor who cared for injured wildlife. Mrs. Gable carefully examined the bird's wing and placed it in a warm box. She promised to nurse it back to health."}, {"s": "Comprehension", "q": "What did Maya use to scoop up the bird?", "o": ["A net", "A box", "A soft cloth"], "a": "A soft cloth", "w": "Maya used a soft cloth.", "p": "Sam was sitting on the porch when he noticed a tiny bird flutter down to the grass. It seemed to have a small injury on its wing and couldn't fly properly. Sam called his big sister, Maya, to help. Maya gently scooped up the bird using a soft cloth. Together, they brought the bird to Mrs. Gable, a neighbor who cared for injured wildlife. Mrs. Gable carefully examined the bird's wing and placed it in a warm box. She promised to nurse it back to health."}, {"s": "Comprehension", "q": "What does Mrs. Gable do?", "o": ["She cares for injured wildlife.", "She runs a pet shop.", "She trains dogs."], "a": "She cares for injured wildlife.", "w": "Mrs. Gable cared for injured wildlife.", "p": "Sam was sitting on the porch when he noticed a tiny bird flutter down to the grass. It seemed to have a small injury on its wing and couldn't fly properly. Sam called his big sister, Maya, to help. Maya gently scooped up the bird using a soft cloth. Together, they brought the bird to Mrs. Gable, a neighbor who cared for injured wildlife. Mrs. Gable carefully examined the bird's wing and placed it in a warm box. She promised to nurse it back to health."}, {"s": "Comprehension", "q": "Who noticed the injured bird first?", "o": ["Sam", "Maya", "Mrs. Gable"], "a": "Sam", "w": "Sam noticed the bird first.", "p": "Sam was sitting on the porch when he noticed a tiny bird flutter down to the grass. It seemed to have a small injury on its wing and couldn't fly properly. Sam called his big sister, Maya, to help. Maya gently scooped up the bird using a soft cloth. Together, they brought the bird to Mrs. Gable, a neighbor who cared for injured wildlife. Mrs. Gable carefully examined the bird's wing and placed it in a warm box. She promised to nurse it back to health."}, {"s": "Comprehension", "q": "Who nursed the bird in a warm box?", "o": ["Sam", "Maya", "Mrs. Gable"], "a": "Mrs. Gable", "w": "Mrs. Gable placed it in a warm box and promised to nurse it.", "p": "Sam was sitting on the porch when he noticed a tiny bird flutter down to the grass. It seemed to have a small injury on its wing and couldn't fly properly. Sam called his big sister, Maya, to help. Maya gently scooped up the bird using a soft cloth. Together, they brought the bird to Mrs. Gable, a neighbor who cared for injured wildlife. Mrs. Gable carefully examined the bird's wing and placed it in a warm box. She promised to nurse it back to health."}, {"s": "Grammar", "q": "Write the plural: city", "o": ["citys", "cities", "cityes"], "a": "cities", "w": "City changes y to i and adds es: cities.", "p": ""}, {"s": "Grammar", "q": "Write the plural: child", "o": ["childs", "childes", "children"], "a": "children", "w": "The plural of child is children.", "p": ""}, {"s": "Grammar", "q": "Write the plural: tooth", "o": ["tooths", "teeth", "toothes"], "a": "teeth", "w": "The plural of tooth is teeth.", "p": ""}, {"s": "Grammar", "q": "Rewrite correctly: the tail of the cat", "o": ["the cats tail", "the cat's tail", "the cats' tail"], "a": "the cat's tail", "w": "One cat owns the tail: the cat's tail.", "p": ""}, {"s": "Grammar", "q": "Rewrite correctly: I bought milk eggs and apples.", "o": ["I bought milk, eggs, and apples.", "I bought milk eggs, and apples", "I bought, milk eggs and apples."], "a": "I bought milk, eggs, and apples.", "w": "Use commas between the things in the list.", "p": ""}, {"s": "Grammar", "q": "Combine: We saw seagulls. We saw pelicans.", "o": ["We saw seagulls and pelicans.", "We saw seagulls, we saw pelicans.", "We saw seagulls pelicans."], "a": "We saw seagulls and pelicans.", "w": "Join the two ideas with “and”.", "p": ""}, {"s": "Phonics", "q": "Circle the word that rhymes: seal", "o": ["sail", "real", "sell"], "a": "real", "w": "Seal and real rhyme.", "p": ""}, {"s": "Phonics", "q": "Circle the word that rhymes: knee", "o": ["tree", "new", "net"], "a": "tree", "w": "Knee and tree rhyme.", "p": ""}, {"s": "Phonics", "q": "Complete with (ch – sh – wh): ___ eel", "o": ["ch", "sh", "wh"], "a": "wh", "w": "Wh + eel = wheel.", "p": ""}, {"s": "Phonics", "q": "Complete with (ch – sh – wh): fi___", "o": ["ch", "sh", "wh"], "a": "sh", "w": "Fi + sh = fish.", "p": ""}, {"s": "Phonics", "q": "Complete with (ch – sh – wh): ___ eese", "o": ["ch", "sh", "wh"], "a": "ch", "w": "Ch + eese = cheese.", "p": ""}, {"s": "Phonics", "q": "Correct the underlined word: I heard a nock at the door.", "o": ["knock", "noke", "nok"], "a": "knock", "w": "The correct spelling is knock.", "p": ""}];
+const COLLECTOR={"endpoint": "https://docs.google.com/forms/d/e/1FAIpQLSdiher4PIKwFREj5M1Pk21PxWyE5P4lNOWo1gKVLbANNU5jvA/formResponse", "fields": [{"title": "Student name", "questionId": "0a65ce32", "entry": "entry.174444082"}, {"title": "Class", "questionId": "31fcc5fe", "entry": "entry.838649342"}, {"title": "Score (out of 29)", "questionId": "360c1a9e", "entry": "entry.906762910"}, {"title": "Percent", "questionId": "40300a3a", "entry": "entry.1076890170"}, {"title": "Mistakes (question, student answer, correct answer)", "questionId": "0b94e231", "entry": "entry.194306609"}, {"title": "All answers", "questionId": "210409c3", "entry": "entry.553912771"}, {"title": "Finished at", "questionId": "6f261376", "entry": "entry.1864766326"}]};
+const SECTIONS=[["Vocabulary","📚","c1"],["Literature","📖","c2"],["Comprehension","🔎","c3"],["Grammar","✏️","c4"],["Phonics","🔤","c5"]];
+const $=id=>document.getElementById(id);
+let studentName="",queue=[],idx=0,viewIdx=0,answers=[],score=0,mode="full",answeredCurrent=false,touchX=null;
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function show(id){["home","quiz","finish","paper"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo(0,0)}
+function attempts(){return ls("g3lafinal:attempts")||[]}
+function msgText(){const a=attempts();if(!studentName)return "✍️ Write your name first!";if(!a.length)return "📩 Message for you, "+studentName+"! No attempts yet — play now!";
+ const last=a[a.length-1],best=Math.max(...a.map(x=>x.percent));
+ return "📩 Message for you, "+studentName+"! Language Arts Final Test: Answered "+a.length+(a.length===1?" time":" times")+" · Last: "+last.score+"/"+last.total+" ("+last.percent+"%) · Best: "+best+"%";}
+function refreshHome(){$("msg").textContent=msgText();$("nameIn").value=studentName;$("changeName").classList.toggle("hidden",!studentName);
+ const saved=ls("g3lafinal:progress");$("continueRow").classList.toggle("hidden",!saved);
+ if(saved)$("continueBtn").textContent="▶ Continue — "+saved.mode+" · Question "+(saved.idx+1)+"/"+saved.queue.length;
+ const bank=ls("g3lafinal:bank")||{};$("bankBtn").textContent="🧠 Mistake Bank ("+Object.keys(bank).length+")";}
+function buildTiles(){const t=$("tiles");t.innerHTML="";
+ const full=document.createElement("button");full.className="tile full";full.innerHTML="▶ Play All<span>29 questions</span>";full.onclick=()=>start("Full Test",QUESTIONS.map((_,i)=>i));t.appendChild(full);
+ SECTIONS.forEach(([name,icon,cls])=>{const ids=QUESTIONS.map((q,i)=>q.s===name?i:-1).filter(i=>i>=0);
+  const b=document.createElement("button");b.className="tile "+cls;b.innerHTML=icon+" "+name+"<span>"+ids.length+" questions</span>";b.onclick=()=>start(name,ids);t.appendChild(b);});}
+function needName(){studentName=$("nameIn").value.trim();if(!studentName){alert("Write your name first!");$("nameIn").focus();return false}
+ ls("g3lafinal:student",{name:studentName});presenceSet({status:"entered",event:"entered"});refreshHome();return true}
+$("saveName").onclick=needName;
+$("changeName").onclick=()=>{presenceSet({status:"exited",event:"exited"});presenceSession="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);studentName="";ls("g3lafinal:student",null);try{localStorage.removeItem("g3lafinal:student")}catch(e){}refreshHome();$("nameIn").focus()};
+function start(m,ids,resume){if(!needName())return;mode=m;queue=ids.slice();idx=resume?resume.idx:0;answers=resume?resume.answers:[];score=answers.filter(a=>a.ok).length;viewIdx=idx;answeredCurrent=answers.length>idx;
+ show("quiz");render();presenceSet({status:"solving",event:"started",q:idx+1,done:answers.length,total:queue.length,correct:score,score:null,startedAt:Date.now()});}
+function saveProgress(){ls("g3lafinal:progress",{mode,queue,idx:Math.min(idx+(answeredCurrent?1:0),queue.length-1),answers})}
+function render(){const qi=queue[viewIdx],q=QUESTIONS[qi],done=answers[viewIdx];
+ $("secLbl").textContent=q.s;$("progLbl").textContent="Question "+(viewIdx+1)+" / "+queue.length;$("scoreLbl").textContent="⭐ "+score;
+ $("barFill").style.width=(answers.length/queue.length*100)+"%";
+ $("passage").classList.toggle("hidden",!q.p);$("passage").textContent=q.p||"";
+ $("qtext").textContent=q.q;$("feed").textContent="";$("feed").className="feed";$("contBtn").classList.add("hidden");
+ const box=$("opts");box.innerHTML="";
+ q.o.forEach(opt=>{const b=document.createElement("button");b.className="opt";b.textContent=opt;
+  if(done){b.disabled=true;if(opt===q.a)b.classList.add("right");else if(opt===done.picked)b.classList.add("wrong")}
+  else b.onclick=()=>answer(opt,b);
+  box.appendChild(b);});
+ if(done){$("feed").textContent=(done.ok?"✅ Correct! ":"❌ Correct answer: "+q.a+". ")+q.w;$("feed").classList.add(done.ok?"good":"bad");
+  if(viewIdx===idx&&!done.ok)$("contBtn").classList.remove("hidden");}
+ $("prevBtn").disabled=viewIdx===0;$("nextBtn").disabled=viewIdx>=Math.min(idx,queue.length-1);}
+function coin(){try{const C=new(window.AudioContext||window.webkitAudioContext)();[988,1319].forEach((f,i)=>{const o=C.createOscillator(),g=C.createGain();o.frequency.value=f;o.connect(g);g.connect(C.destination);g.gain.setValueAtTime(.18,C.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+i*.09+.22);o.start(C.currentTime+i*.09);o.stop(C.currentTime+i*.09+.24)})}catch(e){}}
+function answer(picked,btn){const qi=queue[viewIdx],q=QUESTIONS[qi],ok=picked===q.a;
+ answers[viewIdx]={qi,picked,ok};answeredCurrent=true;if(ok){score++;coin()}
+ const bank=ls("g3lafinal:bank")||{};
+ if(mode==="Mistake Bank"){if(ok){bank[qi]=(bank[qi]||0)+1;if(bank[qi]>=3)delete bank[qi]}else bank[qi]=0}
+ else if(!ok)bank[qi]=0;
+ ls("g3lafinal:bank",bank);saveProgress();render();
+ presenceSet({status:"solving",event:"answered",q:Math.min(idx+2,queue.length),done:answers.filter(Boolean).length,total:queue.length,correct:score});
+ if(ok)setTimeout(()=>{if(viewIdx===idx)advance()},750);}
+function advance(){if(idx>=queue.length-1)return finish();idx++;viewIdx=idx;answeredCurrent=!!answers[idx];saveProgress();render()}
+$("contBtn").onclick=advance;
+$("prevBtn").onclick=()=>{if(viewIdx>0){viewIdx--;render()}};
+$("nextBtn").onclick=()=>{if(viewIdx<idx){viewIdx++;render()}};
+document.addEventListener("touchstart",e=>touchX=e.touches[0].clientX,{passive:true});
+document.addEventListener("touchend",e=>{if(touchX===null||$("quiz").classList.contains("hidden"))return;const d=e.changedTouches[0].clientX-touchX;touchX=null;
+ if(d>60)$("prevBtn").click();else if(d<-60)$("nextBtn").click()},{passive:true});
+$("exitBtn").onclick=()=>{saveProgress();presenceSet({status:"entered",event:"exited-test",done:answers.filter(Boolean).length,total:queue.length,correct:score});refreshHome();show("home")};
+$("continueBtn").onclick=()=>{const s=ls("g3lafinal:progress");if(s)start(s.mode,s.queue,s)};
+$("bankBtn").onclick=()=>{const ids=Object.keys(ls("g3lafinal:bank")||{}).map(Number);if(!ids.length){alert("Mistake Bank is empty. Great job! 🎉");return}start("Mistake Bank",ids)};
+$("paperBtn").onclick=()=>{const box=$("paperList");box.innerHTML="";let last="";
+ QUESTIONS.forEach((q,i)=>{if(q.s!==last){last=q.s;const h=document.createElement("h2");h.textContent=q.s;box.appendChild(h)}
+  const d=document.createElement("div");d.className="paperItem";d.innerHTML=(i+1)+". "+q.q+"<br>✅ <b></b><br><small></small>";
+  d.querySelector("b").textContent=q.a;d.querySelector("small").textContent=q.w;box.appendChild(d);});
+ show("paper")};
+$("paperBack").onclick=()=>{refreshHome();show("home")};
+function sendResult(payload){const q=ls("g3lafinal:queue")||[];q.push(payload);ls("g3lafinal:queue",q);flushQueue()}
+function flushQueue(){if(!navigator.onLine)return;let q=ls("g3lafinal:queue")||[];if(!q.length)return;
+ const item=q[0],data=new URLSearchParams();Object.entries(item).forEach(([k,v])=>data.append(k,v));
+ fetch(COLLECTOR.endpoint,{method:"POST",mode:"no-cors",body:data}).then(()=>{q.shift();ls("g3lafinal:queue",q);flushQueue()}).catch(()=>{})}
+window.addEventListener("online",flushQueue);
+function finish(){try{localStorage.removeItem("g3lafinal:progress")}catch(e){}
+ const total=queue.length,percent=Math.round(score/total*100),mistakes=answers.filter(a=>a&&!a.ok);
+ const a=attempts();a.push({mode,score,total,percent,at:new Date().toISOString()});ls("g3lafinal:attempts",a);
+ $("finalScore").textContent=score+" / "+total+" · "+percent+"%";$("finishMsg").textContent=msgText();
+ $("mistList").innerHTML=mistakes.length?"<h3>❌ Mistakes</h3>"+mistakes.map(m=>{const q=QUESTIONS[m.qi];return "<p>"+q.q+"<br>Your answer: "+m.picked+"<br>✅ Correct: <b>"+q.a+"</b></p>"}).join(""):"<p>🌟 Perfect! No mistakes!</p>";
+ show("finish");presenceSet({status:"finished",event:"finished",q:total,done:total,total,correct:score,score});
+ const all=answers.map(m=>{const q=QUESTIONS[m.qi];return q.s+": "+q.q+" = "+m.picked+(m.ok?" ✓":" ✗ (correct: "+q.a+")")}).join("\n");
+ const mist=mistakes.map(m=>{const q=QUESTIONS[m.qi];return q.q+" | student: "+m.picked+" | correct: "+q.a}).join("\n")||"No mistakes";
+ const vals={"Student name":studentName,"Class":mode,"Score (out of 29)":score+"/"+total,"Percent":String(percent),
+  "Mistakes (question, student answer, correct answer)":mist,"All answers":all,"Finished at":new Date().toISOString()};
+ const payload={};COLLECTOR.fields.forEach(f=>payload[f.entry]=vals[f.title]??"");sendResult(payload);refreshHome();}
+$("againBtn").onclick=()=>start(mode,queue);
+$("homeBtn").onclick=()=>{refreshHome();show("home")};
+/* Live presence for teacher dashboard (MQTT, best-effort) */
+const PRESENCE_TOPIC="karam-g4rev-dcc78d435d666af1b0076885",PRESENCE_SUBJECT="Language Arts G 3 Final Test";
+let presenceSession="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,10),presenceClients=[];
+let presenceState={status:"entered",event:"entered",q:0,done:0,total:29,correct:0,score:null,startedAt:null};
+function presencePublish(){try{if(!studentName.trim())return;const msg=JSON.stringify({sessionId:presenceSession,name:studentName.trim(),subject:PRESENCE_SUBJECT,status:presenceState.status,event:presenceState.event,mode,q:presenceState.q,done:presenceState.done,total:presenceState.total,correct:presenceState.correct,score:presenceState.score,startedAt:presenceState.startedAt,ts:Date.now()});
+ presenceClients.forEach(c=>{try{if(c.connected)c.publish(PRESENCE_TOPIC+"/"+presenceSession,msg,{retain:true,qos:1})}catch(e){}})}catch(e){}}
+function presenceSet(p){Object.assign(presenceState,p);presencePublish()}
+function presenceInit(){const brokers=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"];
+ const connectAll=()=>{if(!window.mqtt||presenceClients.length)return;brokers.forEach((url,i)=>{try{const c=window.mqtt.connect(url,{clientId:"g3lafinal-"+presenceSession+"-"+i,connectTimeout:8000,reconnectPeriod:4000,clean:true});presenceClients.push(c);c.on("connect",presencePublish);c.on("error",()=>{})}catch(e){}})};
+ if(window.mqtt)connectAll();else{const cdns=["https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js","https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"];let ci=0;
+  const load=()=>{if(ci>=cdns.length)return;const s=document.createElement("script");s.src=cdns[ci++];s.async=true;s.onload=connectAll;s.onerror=load;document.head.appendChild(s)};load()}
+ setInterval(()=>{if(!document.hidden)presencePublish()},15000);
+ window.addEventListener("pagehide",()=>{presenceState.status="exited";presenceState.event="exited";presencePublish()});}
+const savedStudent=ls("g3lafinal:student");if(savedStudent&&savedStudent.name)studentName=savedStudent.name;
+const params=new URLSearchParams(location.search);if(params.get("previewName"))studentName=params.get("previewName");
+buildTiles();refreshHome();presenceInit();flushQueue();
+if(studentName)presenceSet({status:"entered",event:"entered"});
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
