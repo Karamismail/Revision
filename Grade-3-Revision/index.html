@@ -81,12 +81,12 @@ window.__g3ExamsMark=mark;window.__g3Exams={open:open,close:close,mark:mark};}()
 #g3Empty button{border:0;border-radius:999px;background:#c3ccd4;color:#52667e;font-family:inherit;font-weight:1000;font-size:1.1rem;padding:13px 30px;cursor:pointer}
 #g3Paper .tile.examdone{background:#c3ccd4!important;color:#eef1f4!important;box-shadow:none;filter:grayscale(1)}
 </style>
-<div id="g3Empty" role="dialog" aria-label="Exam finished"><div class="card"><div class="ic" id="g3EmptyIc">📚</div><h2 id="g3EmptyTitle">Language Arts</h2><p>✓ Exam finished<br>This revision is empty now.</p><button type="button" id="g3EmptyBack">← Exam Schedule</button></div></div>
+<div id="g3Empty" role="dialog" aria-label="Empty revision"><div class="card"><div class="ic" id="g3EmptyIc">📚</div><h2 id="g3EmptyTitle">Language Arts</h2><p>This revision is empty now.</p><button type="button" id="g3EmptyBack">← Exam Schedule</button></div></div>
 <script id="g3-auto-empty-script">!function(){
-var DATES={"language-arts":"2026-12-27","french":"2026-12-28","science":"2026-12-29","social-studies":"2026-12-30"};
+var DATES={"french":"2026-12-28"};
 var NAMES={"language-arts":["📚","Language Arts"],"french":["🇫🇷","French"],"science":["🔬","Science"],"social-studies":["🌍","Social Studies"]};
 function today(){var pm=/[?&]examDate=(\d{4}-\d{2}-\d{2})/.exec(location.search);if(pm)return pm[1];var n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")}
-function done(k){return !!DATES[k]&&DATES[k]<today()}
+function done(k){return k==="french"}
 var box=document.getElementById("g3Empty");
 function showEmpty(k){var n=NAMES[k]||["📄",k];document.getElementById("g3EmptyIc").textContent=n[0];document.getElementById("g3EmptyTitle").textContent=n[1];
 var app=document.getElementById("app");if(app)app.style.display="none";var fr=document.getElementById("frame");if(fr)fr.srcdoc="";
@@ -96,7 +96,7 @@ box.classList.add("open");box.scrollTop=0;document.title=n[1]+" · Grade 3"}
 document.getElementById("g3EmptyBack").onclick=function(){box.classList.remove("open");if(typeof goHome==="function")goHome();else{var ex=document.getElementById("g3Exams");if(ex)ex.classList.add("open")}};
 if(typeof openTest==="function"){var _openTest=openTest;openTest=function(k){if(done(k)){showEmpty(k);return}_openTest(k)}}
 document.addEventListener("click",function(ev){var t=ev.target.closest?ev.target.closest("[data-sub]"):null;if(t&&done(t.getAttribute("data-sub"))){ev.preventDefault();ev.stopPropagation();showEmpty(t.getAttribute("data-sub"))}},true);
-function markPaper(){document.querySelectorAll("#g3Paper .tile[data-sub]").forEach(function(t){var k=t.getAttribute("data-sub"),d=done(k);t.classList.toggle("examdone",d);var n=t.querySelector(".n");if(n&&d)n.textContent="✓ Exam finished";})}
+function markPaper(){document.querySelectorAll("#g3Paper .tile[data-sub]").forEach(function(t){var k=t.getAttribute("data-sub"),d=done(k);t.classList.toggle("examdone",d);var n=t.querySelector(".n");if(n&&d)n.textContent="Empty";})}
 var card=document.getElementById("g3PaperCard");if(card&&window.MutationObserver)new MutationObserver(markPaper).observe(card,{childList:true});
 function tick(){markPaper();var h=location.hash.replace("#","");if(done(h)&&!box.classList.contains("open"))showEmpty(h);
 var paper=document.getElementById("g3Paper");if(paper&&paper.classList.contains("open")){var head=paper.querySelector("h3.file,h2");if(head){var txt=head.textContent;for(var k in NAMES){if(done(k)&&txt.indexOf(NAMES[k][1])>=0&&txt.indexOf("Paper")>=0){showEmpty(k);break}}}}}
