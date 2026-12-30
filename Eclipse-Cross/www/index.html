@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Eclipse Cross Ultimate 2024</title>
+<style>
+:root{--bg:#16181b;--card:#23272c;--line:#3a4047;--tx:#eef0f2;--mu:#9aa3ad;--red:#d8172b;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,"Noto Sans Arabic",sans-serif;padding:env(safe-area-inset-top) 14px 170px}
+header{padding:16px 0 12px;border-bottom:3px solid var(--red)}h1{margin:0;font-size:19px}h2{font-size:17px;margin:22px 0 8px}
+#odo{direction:ltr;text-align:right;font-size:46px;font-weight:200;letter-spacing:4px;font-variant-numeric:tabular-nums}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+small{color:var(--mu);display:block}.bad{color:#ff6b78;font-weight:700}
+input,select,button{font:inherit;width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:8px}
+button{background:var(--red);border-color:var(--red);font-weight:700}button.g{background:var(--card);border-color:var(--line)}
+.row button{width:auto;min-height:36px;padding:2px 10px}label{display:block;margin-top:8px;color:var(--mu)}
+nav{position:fixed;bottom:0;inset-inline:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#000;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav button{min-height:36px;padding:2px;font-size:13px;background:none;border:0;color:var(--mu)}nav button.on{color:#fff;border-bottom:3px solid var(--red);border-radius:0}
+.bar{height:10px;background:var(--red);border-radius:3px}#msg{min-height:26px;color:#ffb4bb}
+#paint{width:56px;height:14px;border-radius:7px;background:linear-gradient(100deg,#f7f5f0,#fff 30%,#e6e9f0 55%,#f4ece9 75%,#fbfbf8)}#paint[hidden]{display:none}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tiles>div{background:linear-gradient(160deg,#2b3138,#1e2226);border-radius:14px;padding:12px;border-inline-start:3px solid var(--red)}.tiles b{font-size:20px}
+header{background:linear-gradient(180deg,#24282e,var(--bg));margin:0 -14px;padding-inline:14px}
+.row.item{background:var(--card);border:0;border-radius:12px;padding:12px;margin-top:8px}.item button{background:var(--bg)}
+h2{border-inline-start:4px solid var(--red);padding-inline-start:8px}
+.bar{background:linear-gradient(270deg,var(--red),#ff5a69);height:12px;border-radius:6px;margin-bottom:8px}
+button{transition:transform .12s,filter .12s}button:active{transform:scale(.97);filter:brightness(1.2)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid #ff6b78;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<header><h1>Mitsubishi Eclipse Cross 2024</h1><div id="odo"></div><div style="display:flex;gap:8px;align-items:center"><span id="paint"></span><span id="color"></span></div><small>قراءة العداد بالكيلومتر (إدخال يدوي)</small></header>
+<div id="msg" role="status"></div>
+<main id="view"></main>
+<nav id="nav"></nav>
+<script>
+const KEY='eclipse-v1',$=id=>document.getElementById(id);
+const F=(k,l,t='text',o)=>({k,l,t,o});
+const date=F('date','التاريخ','date'),odo=F('odo','العداد (كم)','number'),cost=F('cost','التكلفة (ريال)','number'),note=F('note','ملاحظات');
+const S={
+ fuel:['الوقود',[date,odo,F('liters','اللترات','number'),cost,F('full','تعبئة كاملة؟','select',['نعم','لا'])]],
+ maint:['الصيانة',[F('type','النوع','select',['زيت المحرك','فلتر الزيت','فلتر الهواء','فلتر المكيف','فحص الفرامل','تدوير الإطارات','فحص البطارية','صيانة دورية','إصلاح']),date,odo,cost,F('nextDate','الموعد القادم (تاريخ)','date'),F('nextOdo','الموعد القادم (كم)','number'),note]],
+ exp:['المصروفات',[F('type','النوع','select',['غسيل','تأمين','إطارات','إصلاح','أخرى']),date,cost,note]],
+ tires:['الإطارات',[date,F('size','المقاس (من ملصق باب السائق)'),F('psi','الضغط (PSI)','number'),cost,note]],
+ battery:['البطارية',[date,F('kind','السجل','select',['قراءة جهد','تركيب أو استبدال','فحص']),F('volt','الجهد (فولت، قراءة يدوية)','number'),cost,note]],
+ docs:['الوثائق',[F('type','الوثيقة','select',['الاستمارة','التأمين','الفحص الدوري','رخصة القيادة']),F('expiry','تاريخ الانتهاء','date'),note]],
+ trips:['الرحلات',[date,F('km','المسافة (كم)','number'),F('min','المدة (دقيقة)','number'),note]]
+};
+let period='',db={car:{plate:'',vin:'',reg:'',odo:0}},editing=null,tab='home',canSave=true;
+const valid=d=>d&&typeof d.car==='object'&&Object.keys(S).every(k=>d[k]===undefined||Array.isArray(d[k]));
+const fill=d=>{Object.keys(S).forEach(k=>d[k]??=[]);return d};
+try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(!valid(d))throw 0;db=d}}catch{canSave=false}
+fill(db);
+const msg=t=>$('msg').textContent=t;
+function save(){if(!canSave)return msg('تعذر الحفظ. صدّر نسخة احتياطية.');try{localStorage.setItem(KEY,JSON.stringify(db));notify()}catch{msg('تعذر الحفظ على الجهاز')}}
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const n=v=>Number(v)||0,money=v=>n(v).toFixed(2)+' ريال';
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const days=d=>Math.round((Date.parse(d)-Date.parse(today()))/864e5);
+function fuelStats(){
+  const a=[...db.fuel].sort((x,y)=>x.odo-y.odo);let start=null,l=0,c=0,L=0,C=0,K=0;const hist=[];
+  for(const r of a){if(start!==null){l+=n(r.liters);c+=n(r.cost)}
+    if(r.full==='نعم'){if(start!==null&&r.odo>start){L+=l;C+=c;K+=r.odo-start;hist.push([r.date,l/(r.odo-start)*100])}start=n(r.odo);l=c=0}}
+  return K?{per100:L/K*100,perKm:C/K,hist}:null;
+}
+const allCosts=()=>['fuel','maint','exp','tires','battery'].flatMap(k=>db[k]).filter(r=>n(r.cost)>0);
+function sums(len){const m={};allCosts().forEach(r=>{const k=r.date.slice(0,len);m[k]=(m[k]||0)+n(r.cost)});return Object.entries(m).sort().reverse().slice(0,12)}
+const chart=(title,d)=>{const max=Math.max(...d.map(x=>x[1]),1);return`<h2>${title}</h2>`+(d.map(([k,v])=>`<div>${k} — ${money(v)}<div class="bar" style="width:${v/max*100}%"></div></div>`).join('')||'<small>لا توجد مصروفات بعد.</small>')};
+function answer(q){
+  const has=(...w)=>w.some(x=>q.includes(x));
+  if(has('استهلاك','وقود','بنزين')){const f=fuelStats();return f?`متوسط الاستهلاك ${f.per100.toFixed(1)} لتر لكل 100 كم، وتكلفة الكيلومتر ${f.perKm.toFixed(2)} ريال (محسوب من تعبئاتك الكاملة).`:'لا تكفي البيانات. سجّل تعبئتين كاملتين.'}
+  if(has('مصروف','صرفت','تكلفة','فلوس')){const m=today().slice(0,7),y=m.slice(0,4),t=p=>money(allCosts().filter(r=>String(r.date).startsWith(p)).reduce((a,r)=>a+n(r.cost),0));return`مصروفات هذا الشهر ${t(m)}، وهذه السنة ${t(y)} (من سجلاتك).`}
+  if(has('صيانة','موعد','زيت','القادم','تأمين','استمارة','فحص','رخصة'))return'المواعيد القريبة المسجلة:'+alerts();
+  if(has('لمبة','تحذير','حرارة'))return'القاعدة العامة: اللمبة الحمراء تعني توقف في مكان آمن وأطفئ المحرك إذا كانت للحرارة أو ضغط الزيت، والصفراء تعني افحص قريبًا. هذه معلومة عامة وليست من دليل سيارتك، فارجع إلى دليل المالك.';
+  return'أقدر أجيب عن: استهلاك الوقود، المصروفات، مواعيد الصيانة والوثائق، ولمبات التحذير.';
+}
+function reports(){
+  const m=period||today().slice(0,7),f=fuelStats();
+  const cats=['fuel','maint','exp','tires','battery'].map(k=>[S[k][0],db[k].filter(r=>String(r.date).startsWith(m)).reduce((a,r)=>a+n(r.cost),0)]).filter(x=>x[1]>0);
+  const h=f?f.hist.slice(-10):[],max=Math.max(...h.map(x=>x[1]),1);
+  return`<h2>تقرير الشهر</h2><input type="month" id="period" value="${esc(m)}"><div>الإجمالي: ${money(cats.reduce((a,x)=>a+x[1],0))}</div>${chart('حسب الفئة',cats)}
+  <h2>الاستهلاك بين التعبئات الكاملة (لتر لكل 100 كم)</h2>${h.map(([d,v])=>`<div>${esc(d)} — ${v.toFixed(1)}<div class="bar" style="width:${v/max*100}%"></div></div>`).join('')||'<small>سجّل تعبئتين كاملتين أولًا.</small>'}
+  ${f&&f.hist.length>2&&f.hist.at(-1)[1]>f.per100*1.15?'<p class="bad">آخر استهلاك أعلى من متوسطك بأكثر من 15%. راجع ضغط الإطارات وصحة القراءات.</p>':''}
+  <h2>التذكيرات</h2><p><button data-act="notify">تفعيل إشعارات الجوال</button></p><p><button class="g" data-act="ics">إضافة المواعيد إلى تقويم الجوال</button></p><small>يصدّر ملف تقويم للمواعيد المؤرخة القادمة، مع تنبيه قبلها بأسبوع. مواعيد الكيلومترات تظهر داخل التطبيق فقط.</small>`;
+}
+function ics(){
+  const latest={};[...db.maint].sort((a,b)=>String(a.date).localeCompare(b.date)).forEach(r=>latest[r.type]=r);
+  const list=[...db.docs.map(r=>[r.type,r.expiry]),...Object.values(latest).map(r=>[r.type,r.nextDate])].filter(([,d])=>/^\d{4}-\d\d-\d\d$/.test(d)&&days(d)>=0);
+  if(!list.length)return msg('لا توجد مواعيد قادمة بتاريخ');
+  const stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const ev=list.map(([t,d])=>{const x=String(t).replace(/[\r\n,;\\]/g,' ');return['BEGIN:VEVENT',`UID:${encodeURIComponent(x)}-${d}@eclipse`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${d.replaceAll('-','')}`,`SUMMARY:${x}`,'BEGIN:VALARM','TRIGGER:-P7D','ACTION:DISPLAY',`DESCRIPTION:${x}`,'END:VALARM','END:VEVENT'].join('\r\n')});
+  download('eclipse-reminders.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//eclipse//ar',...ev,'END:VCALENDAR'].join('\r\n'),'text/calendar');
+}
+function restore(text){
+  try{const d=JSON.parse(text);if(!valid(d))throw 0;db=fill(d);db.car.odo=n(db.car.odo);canSave=true;save();render();msg('تمت الاستعادة')}
+  catch{msg('النسخة غير صالحة ولم يتغير شيء')}
+}
+async function shrink(file){
+  const im=await createImageBitmap(file),k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7);
+}
+/* إشعارات النظام: تعمل داخل تطبيق APK فقط */
+const LN=()=>window.Capacitor?.Plugins?.LocalNotifications;
+async function notify(ask){
+  const p=LN();if(!p){if(ask)msg('الإشعارات تعمل داخل تطبيق APK فقط');return}
+  try{
+    let st=await p.checkPermissions();if(ask&&st.display!=='granted')st=await p.requestPermissions();
+    if(st.display!=='granted'){if(ask)msg('اسمح بالإشعارات من إعدادات الجوال');return}
+    const old=await p.getPending();if(old.notifications.length)await p.cancel({notifications:old.notifications.map(x=>({id:x.id}))});
+    const latest={};[...db.maint].sort((a,b)=>String(a.date).localeCompare(b.date)).forEach(r=>latest[r.type]=r);
+    const list=[];
+    [...db.docs.map(r=>[r.type,r.expiry]),...Object.values(latest).map(r=>[r.type,r.nextDate])].forEach(([t,d])=>{
+      if(!d)return;
+      [7,0].forEach(before=>{const at=new Date(d+'T09:00:00');at.setDate(at.getDate()-before);
+        if(at>new Date())list.push({id:list.length+1,title:'Eclipse Cross',body:`${t}: ${before?'بعد أسبوع':'اليوم'} (${d})`,schedule:{at,allowWhileIdle:true}})});
+    });
+    if(list.length)await p.schedule({notifications:list});
+    if(ask)msg(`تمت جدولة ${list.length} إشعار`);
+  }catch{msg('تعذرت جدولة الإشعارات')}
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function alerts(){
+  const out=[],add=(t,d,km)=>{const due=(d!==null&&d<=30)||(km!==null&&km<=500);if(!due)return;
+    const p=[];if(d!==null)p.push(d<0?`متأخر ${-d} يوم`:`بعد ${d} يوم`);if(km!==null)p.push(km<0?`تجاوزت ${-km} كم`:`بعد ${km} كم`);out.push(`<div class="row"><span class="bad">${esc(t)}</span><span>${p.join('، ')}</span></div>`)};
+  db.docs.forEach(r=>add(r.type,days(r.expiry),null));
+  const latest={};[...db.maint].sort((a,b)=>a.date.localeCompare(b.date)).forEach(r=>latest[r.type]=r);
+  Object.values(latest).forEach(r=>add(r.type,r.nextDate?days(r.nextDate):null,r.nextOdo?r.nextOdo-db.car.odo:null));
+  return out.join('')||'<small>لا توجد مواعيد قريبة مسجلة (خلال 30 يومًا أو 500 كم).</small>';
+}
+const input=(f,v)=>`<label>${f.l}${f.t==='select'?`<select name="${f.k}">${f.o.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`:`<input name="${f.k}" type="${f.t}" ${f.t==='number'?'min="0" step="any" inputmode="decimal"':''} value="${esc(v)}">`}</label>`;
+function render(){
+  $('color').textContent=db.car.color||'أبيض لؤلؤي';$('paint').hidden=$('color').textContent!=='أبيض لؤلؤي';
+  $('odo').textContent=String(db.car.odo).padStart(6,'0');
+  $('nav').innerHTML=[['home','الرئيسية'],['reports','التقارير'],['ask','المساعد'],...Object.entries(S).map(([k,v])=>[k,v[0]]),['car','السيارة']].map(([k,l])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${l}</button>`).join('');
+  let h='';
+  if(tab==='home'){const f=fuelStats();
+    const mo=today().slice(0,7),spent=allCosts().filter(r=>String(r.date).startsWith(mo)).reduce((a,r)=>a+n(r.cost),0);
+    const next=db.docs.map(r=>[r.type,days(r.expiry)]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1])[0];
+    h=`<div class="tiles">${[['مصروفات الشهر',money(spent)],['لتر لكل 100 كم',f?f.per100.toFixed(1):'—'],['أقرب وثيقة تنتهي',next?`${esc(next[0])}، بعد ${next[1]} يوم`:'—'],['رحلات الشهر',db.trips.filter(r=>String(r.date).startsWith(mo)).length]].map(([l,v])=>`<div><small>${l}</small><b>${v}</b></div>`).join('')}</div>
+    <p><button data-tab="fuel">إضافة تعبئة وقود</button></p><h2>التنبيهات</h2>${alerts()}<h2>الوقود</h2>${f?`<div>${f.per100.toFixed(1)} لتر لكل 100 كم</div><div>${f.perKm.toFixed(2)} ريال وقود لكل كم</div>`:'<small>سجّل تعبئتين كاملتين لحساب الاستهلاك.</small>'}${chart('المصروفات الشهرية',sums(7))}${chart('المصروفات السنوية',sums(4))}`;
+  }else if(tab==='reports'){h=reports();
+  }else if(tab==='ask'){h='<h2>اسأل عن سيارتك</h2><form id="ask"><input name="q" placeholder="مثال: كم مصروفي هذا الشهر؟"><p><button>اسأل</button></p></form>'+['استهلاك الوقود','مصروفاتي','مواعيد الصيانة','لمبة تحذير'].map(x=>`<p><button class="g" data-ask="${x}">${x}</button></p>`).join('')+'<div id="reply" role="status"></div>';
+  }else if(tab==='car'){
+    h=`<h2>بيانات السيارة</h2><form id="car">${[F('color','لون السيارة'),F('plate','رقم اللوحة'),F('vin','رقم الهيكل'),F('reg','بيانات الاستمارة'),F('odo','العداد الحالي (كم)','number')].map(f=>input(f,db.car[f.k]??(f.k==='color'?'أبيض لؤلؤي':''))).join('')}<p><button>حفظ البيانات</button></p></form>
+    <h2>صور السيارة (حتى 3)</h2>${(db.car.photos||[]).map((p,i)=>String(p).startsWith('data:image/')?`<img src="${esc(p)}" alt="صورة السيارة ${i+1}" style="width:100%;border-radius:8px"><p><button class="g" data-photo="${i}">حذف الصورة</button></p>`:'').join('')}<input type="file" id="photo" accept="image/*" aria-label="إضافة صورة">
+    <h2>النسخ الاحتياطي</h2><p><button class="g" data-act="export">تصدير ملف JSON</button></p><p><button class="g" data-act="show">عرض النسخة كنص للنسخ</button></p><textarea id="txt" rows="5" style="width:100%" placeholder="أو الصق هنا نص نسخة سابقة"></textarea><p><button class="g" data-act="paste">استعادة من النص</button></p><label>استعادة من ملف<input type="file" id="import" accept=".json,application/json"></label>`;
+  }else{
+    const [title,fields]=S[tab],old=db[tab][editing]||{},f=fuelStats();
+    h=`<h2>${editing===null?'إضافة سجل':'تعديل السجل'} — ${title}</h2><form id="rec">${fields.map(x=>input(x,old[x.k]??(x.k==='date'?today():''))).join('')}<p><button>حفظ السجل</button></p></form>${tab==='trips'?`<div>هذا الشهر: ${db.trips.filter(r=>String(r.date).startsWith(today().slice(0,7))).length} رحلة، ${db.trips.filter(r=>String(r.date).startsWith(today().slice(0,7))).reduce((a,r)=>a+n(r.km),0)} كم</div>`:''}<input id="q" type="search" placeholder="بحث في السجل"><div id="list">`+
+    (db[tab].map((r,i)=>[r,i]).reverse().map(([r,i])=>`<div class="row item"><div>${fields.filter(x=>r[x.k]).map(x=>`<small>${x.l}: ${esc(r[x.k])}</small>`).join('')}${tab==='trips'&&f?`<small>تقدير الوقود: ${money(r.km*f.perKm)}</small>`:''}${tab==='docs'?(String(r.img||'').startsWith('data:image/')?`<img src="${esc(r.img)}" alt="صورة المستند" style="max-width:100%">`:'')+`<label>صورة المستند<input type="file" accept="image/*" data-doc="${i}"></label>`:''}</div><div><button class="g" data-edit="${i}">تعديل</button> <button class="g" data-del="${i}">حذف</button></div></div>`).join('')||'<small>لا توجد سجلات. أضف أول سجل من النموذج.</small>')+'</div>';
+  }
+  $('view').innerHTML=h;
+}
+document.addEventListener('submit',e=>{
+  e.preventDefault();const v=Object.fromEntries(new FormData(e.target));
+  if(e.target.id==='ask'){$('reply').innerHTML=answer(v.q);return}
+  if(Object.values(v).some(x=>String(x).startsWith('-')))return msg('لا تُقبل القيم السالبة');
+  if(e.target.id==='car'){v.odo=n(v.odo);db.car={...db.car,...v}}
+  else{
+    const need={fuel:['date','odo','liters','cost'],maint:['date','odo'],exp:['date','cost'],tires:['date'],battery:['date'],docs:['expiry'],trips:['date','km']}[tab];
+    if(need.some(k=>!v[k]))return msg('أكمل الحقول: '+S[tab][1].filter(f=>need.includes(f.k)).map(f=>f.l).join('، '));
+    if(tab==='fuel'&&n(v.liters)<=0)return msg('اللترات يجب أن تكون أكبر من صفر');
+    if(editing!==null&&db[tab][editing].img)v.img=db[tab][editing].img;
+    if(editing===null)db[tab].push(v);else db[tab][editing]=v;
+    if(v.odo)db.car.odo=Math.max(db.car.odo,n(v.odo));
+    editing=null;
+  }
+  msg('تم الحفظ');save();render();
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.photo){db.car.photos.splice(+d.photo,1);save();render();return}
+  if(d.ask){$('reply').innerHTML=answer(d.ask);return}
+  if(d.tab){tab=d.tab;editing=null;msg('');render()}
+  if(d.edit){editing=+d.edit;render();scrollTo(0,0)}
+  if(d.del){if(b.textContent!=='تأكيد الحذف'){b.textContent='تأكيد الحذف';return}db[tab].splice(+d.del,1);editing=null;save();render()}
+  if(d.act==='export')download(`eclipse-backup-${today()}.json`,JSON.stringify(db),'application/json');
+  if(d.act==='ics')ics();
+  if(d.act==='notify')notify(true);
+  if(d.act==='show'){$('txt').value=JSON.stringify(db);$('txt').select()}
+  if(d.act==='paste')restore($('txt').value);
+});
+document.addEventListener('input',e=>{if(e.target.id==='q')document.querySelectorAll('.item').forEach(x=>x.hidden=!x.textContent.includes(e.target.value))});
+document.addEventListener('change',async e=>{
+  if(e.target.id==='photo'&&e.target.files[0]){
+    if((db.car.photos||[]).length>=3)return msg('احذف صورة أولًا');
+    try{const im=await createImageBitmap(e.target.files[0]),k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      (db.car.photos??=[]).push(c.toDataURL('image/jpeg',.7));save();render();msg('أضيفت الصورة')}
+    catch{msg('تعذر قراءة الصورة')}
+    return;
+  }
+  if(e.target.dataset.doc&&e.target.files[0]){
+    try{db.docs[+e.target.dataset.doc].img=await shrink(e.target.files[0]);save();render()}catch{msg('تعذر قراءة الصورة')}return;
+  }
+  if(e.target.id==='period'){period=e.target.value;return render()}
+  if(e.target.id!=='import'||!e.target.files[0])return;
+  restore(await e.target.files[0].text());
+});
+const st=document.createElement('style');st.textContent='.item[hidden]{display:none}';document.head.append(st);
+render();if(!canSave)msg('تعذر قراءة البيانات المحفوظة ولن نكتب فوقها.');
+</script>
+</body>
+</html>
